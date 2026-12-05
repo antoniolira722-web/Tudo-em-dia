@@ -780,7 +780,10 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#e8efe8] py-6 text-center text-[12px] text-[#6d7c73]">
-        Tudo em Dia · Controle financeiro pessoal na nuvem e instalável no celular.
+        <span>Tudo em Dia · Controle financeiro pessoal na nuvem e instalável no celular.</span>
+        <span className="mt-1 block text-[#5a6b62]">
+          Desenvolvido por <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
+        </span>
       </footer>
 
       <TransactionModal

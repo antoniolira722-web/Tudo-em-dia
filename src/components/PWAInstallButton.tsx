@@ -46,14 +46,22 @@ export function PWAInstallButton() {
         >
           <div className="w-full max-w-sm rounded-[18px] border border-[#dce4dc] bg-white p-6 shadow-[0_24px_60px_rgba(32,53,45,0.2)]">
             <div className="flex items-start justify-between gap-3">
-              <h3 id="pwa-guide-title" className="text-[17px] font-bold text-[#20352d]">
-                Instalar o Tudo em Dia no celular
-              </h3>
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/aistudio/image_d09b9079.png"
+                  alt="Ícone do app Tudo em Dia"
+                  referrerPolicy="no-referrer"
+                  className="h-12 w-12 shrink-0 rounded-[12px] border border-[#e4ebe4] object-cover"
+                />
+                <h3 id="pwa-guide-title" className="text-[17px] font-bold leading-snug text-[#20352d]">
+                  Instalar o Tudo em Dia no celular
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="Fechar instruções"
-                className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#5a6b62] hover:bg-[#f1f5f1]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] text-[#5a6b62] hover:bg-[#f1f5f1]"
               >
                 <X className="h-4 w-4" />
               </button>

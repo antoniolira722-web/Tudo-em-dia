@@ -12,7 +12,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['apple-touch-icon.png', 'favicon.png'],
+        includeAssets: ['logo-apple-touch-icon.png', 'favicon.png'],
         manifest: {
           id: '/',
           name: 'Tudo em Dia — Controle Financeiro',
@@ -20,7 +20,7 @@ export default defineConfig(() => {
           description:
             'Controle financeiro pessoal com gráficos intuitivos, leitura de contas por foto e sincronização em nuvem.',
           theme_color: '#2d7255',
-          background_color: '#f5f7f3',
+          background_color: '#f3f6f0',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -28,19 +28,19 @@ export default defineConfig(() => {
           lang: 'pt-BR',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/logo-icon-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/logo-icon-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/logo-icon-maskable-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

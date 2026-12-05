@@ -121,7 +121,10 @@ export function AuthGate({
       </main>
 
       <footer className="mx-auto w-full max-w-[960px] text-center text-[12px] text-[#6d7c73]">
-        Tudo em Dia · Controle financeiro pessoal na nuvem.
+        <span>Tudo em Dia · Controle financeiro pessoal na nuvem.</span>
+        <span className="mt-1 block text-[#5a6b62]">
+          Desenvolvido por <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
+        </span>
       </footer>
     </div>
   );
