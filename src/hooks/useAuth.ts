@@ -67,6 +67,10 @@ export function useAuth() {
         setAuthError(null);
       } else if (code === 'auth/popup-blocked') {
         setAuthError('O navegador bloqueou a janela de login. Permita pop-ups e tente novamente.');
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          'Este domínio ainda não foi autorizado no Firebase. Adicione-o em Authentication > Settings > Authorized domains.',
+        );
       } else {
         setAuthError('Não foi possível entrar com o Google agora. Tente novamente.');
       }

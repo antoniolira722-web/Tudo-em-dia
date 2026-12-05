@@ -1,6 +1,7 @@
 import { Camera, Check, ChevronLeft, ChevronRight, Cloud, LogIn, Plus } from 'lucide-react';
 import { ChangeEvent, useMemo, useRef, useState } from 'react';
 import { AccountPanel } from './components/AccountPanel';
+import { AuthGate } from './components/AuthGate';
 import { BillScannerModal } from './components/BillScannerModal';
 import { BillsView } from './components/BillsView';
 import { BudgetsGoalsView } from './components/BudgetsGoalsView';
@@ -74,6 +75,7 @@ export default function App() {
   const [view, setView] = useState<AppView>('overview');
   const [includePending, setIncludePending] = useState<boolean>(true);
   const [categoryJump, setCategoryJump] = useState<CategoryId | 'all'>('all');
+  const [guestMode, setGuestMode] = useState<boolean>(false);
 
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
@@ -205,6 +207,28 @@ export default function App() {
     { id: 'bills', label: 'Contas a pagar' },
     { id: 'budgets', label: 'Metas e limites' },
   ];
+
+  if (!authReady) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f5f7f3] text-[14px] font-medium text-[#5a6b62]">
+        Carregando Tudo em Dia...
+      </div>
+    );
+  }
+
+  if (!user && !guestMode) {
+    return (
+      <>
+        <OfflineBanner />
+        <AuthGate
+          signingIn={signingIn}
+          authError={authError}
+          onSignInWithGoogle={() => void signInWithGoogle()}
+          onContinueLocal={() => setGuestMode(true)}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f5f7f3] text-[#20352d]">

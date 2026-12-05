@@ -1,0 +1,118 @@
+import { Camera, Cloud, LogIn, PieChart } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
+
+interface AuthGateProps {
+  signingIn: boolean;
+  authError: string | null;
+  onSignInWithGoogle: () => void;
+  onContinueLocal: () => void;
+}
+
+export function AuthGate({
+  signingIn,
+  authError,
+  onSignInWithGoogle,
+  onContinueLocal,
+}: AuthGateProps) {
+  return (
+    <div className="flex min-h-screen flex-col justify-between bg-[#f5f7f3] px-4 py-8 text-[#20352d] sm:px-8">
+      <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <span
+            className="grid h-9 w-9 place-items-center rounded-[12px] bg-[#2d7255] text-[17px] font-bold text-white"
+            aria-hidden="true"
+          >
+            ✓
+          </span>
+          <span className="font-display text-[18px] font-extrabold tracking-[-0.03em]">
+            Tudo em Dia
+          </span>
+        </div>
+        <PWAInstallButton />
+      </header>
+
+      <main className="mx-auto my-10 grid w-full max-w-[960px] grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_400px]">
+        <div className="space-y-6">
+          <div>
+            <p className="text-[13px] font-semibold text-[#2d7255]">
+              Controle financeiro pessoal
+            </p>
+            <h1 className="mt-2 text-[32px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#20352d] sm:text-[42px]">
+              Suas contas e gastos organizados com calma.
+            </h1>
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#5a6b62]">
+              Acompanhe receitas, despesas, vencimentos e metas mensais em gráficos claros — com
+              leitura automática de boletos, cupons fiscais e comprovantes de cartão por foto.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 border-t border-[#e4ebe4] pt-6 sm:grid-cols-3">
+            <div>
+              <PieChart className="h-4 w-4 text-[#2d7255]" aria-hidden="true" />
+              <p className="mt-2 text-[14px] font-bold text-[#20352d]">Gráficos claros</p>
+              <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+                Fluxo de 6 meses, saldo diário e gastos por categoria.
+              </p>
+            </div>
+            <div>
+              <Camera className="h-4 w-4 text-[#2d7255]" aria-hidden="true" />
+              <p className="mt-2 text-[14px] font-bold text-[#20352d]">Leitura por foto</p>
+              <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+                Fotografe cupons, boletos e cartões para lançar na hora.
+              </p>
+            </div>
+            <div>
+              <Cloud className="h-4 w-4 text-[#2d7255]" aria-hidden="true" />
+              <p className="mt-2 text-[14px] font-bold text-[#20352d]">Salvo na nuvem</p>
+              <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+                Acesse sua conta sincronizada no celular e no computador.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-6 sm:p-7">
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#20352d]">
+            Acesse sua conta
+          </h2>
+          <p className="mt-1 text-[13px] text-[#5a6b62]">
+            Entre com seu e-mail Google para salvar seus lançamentos na nuvem com privacidade.
+          </p>
+
+          <button
+            type="button"
+            disabled={signingIn}
+            onClick={onSignInWithGoogle}
+            className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-[11px] bg-[#2d7255] px-4 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60"
+          >
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            {signingIn ? 'Abrindo login do Google...' : 'Entrar com e-mail Google'}
+          </button>
+
+          {authError && (
+            <p
+              role="alert"
+              className="mt-3 rounded-[10px] border border-[#efd2cf] bg-[#fdf0ef] px-3.5 py-2.5 text-[12px] font-medium text-[#a7433d]"
+            >
+              {authError}
+            </p>
+          )}
+
+          <div className="mt-5 border-t border-[#eef2ee] pt-4 text-center">
+            <button
+              type="button"
+              onClick={onContinueLocal}
+              className="text-[13px] font-medium text-[#5a6b62] hover:text-[#20352d] hover:underline"
+            >
+              Testar sem conta (salvo apenas neste aparelho)
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer className="mx-auto w-full max-w-[960px] text-center text-[12px] text-[#6d7c73]">
+        Tudo em Dia · Controle financeiro pessoal na nuvem.
+      </footer>
+    </div>
+  );
+}
