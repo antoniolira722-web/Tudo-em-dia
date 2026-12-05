@@ -127,20 +127,20 @@ export function CashFlowChart({
   }, [mode, monthlyData, dailyData]);
 
   return (
-    <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
+    <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
             {mode === '6m' ? 'Evolução mensal de receitas e despesas' : 'Saldo acumulado dia a dia'}
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#55697b]">
+          <p className="mt-0.5 text-[13px] text-[#5a6b62]">
             {mode === '6m' ? (
               averageSavings !== null ? (
                 <>
                   Resultado médio de{' '}
                   <span
                     className={`font-semibold tabular-nums ${
-                      averageSavings >= 0 ? 'text-[#165b94]' : 'text-[#a7433d]'
+                      averageSavings >= 0 ? 'text-[#205840]' : 'text-[#a7433d]'
                     }`}
                   >
                     {averageSavings >= 0 ? '+' : ''}
@@ -158,7 +158,7 @@ export function CashFlowChart({
         </div>
 
         <div
-          className="inline-flex shrink-0 items-center gap-1 self-start rounded-[10px] bg-[#edf3f8] p-1"
+          className="inline-flex shrink-0 items-center gap-1 self-start rounded-[10px] bg-[#eff3ef] p-1"
           role="tablist"
           aria-label="Modo de visualização do fluxo de caixa"
         >
@@ -169,8 +169,8 @@ export function CashFlowChart({
             onClick={() => setMode('6m')}
             className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
               mode === '6m'
-                ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
-                : 'text-[#55697b] hover:text-[#172a3a]'
+                ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+                : 'text-[#5a6b62] hover:text-[#20352d]'
             }`}
           >
             Últimos 6 meses
@@ -182,8 +182,8 @@ export function CashFlowChart({
             onClick={() => setMode('daily')}
             className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
               mode === 'daily'
-                ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
-                : 'text-[#55697b] hover:text-[#172a3a]'
+                ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+                : 'text-[#5a6b62] hover:text-[#20352d]'
             }`}
           >
             Saldo no mês
@@ -193,11 +193,11 @@ export function CashFlowChart({
 
       {/* Inline legend */}
       {hasAnyData && (
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#55697b]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#5a6b62]">
           {mode === '6m' ? (
             <>
               <span className="inline-flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-[3px] bg-[#52a8ea]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2d7255]" aria-hidden="true" />
                 Receitas
               </span>
               <span className="inline-flex items-center gap-2">
@@ -205,13 +205,13 @@ export function CashFlowChart({
                 Despesas
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-[2px] w-3.5 bg-[#172a3a]" aria-hidden="true" />
+                <span className="h-[2px] w-3.5 bg-[#20352d]" aria-hidden="true" />
                 Saldo líquido
               </span>
             </>
           ) : (
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#52a8ea]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2d7255]" aria-hidden="true" />
               Saldo acumulado no mês
             </span>
           )}
@@ -220,11 +220,11 @@ export function CashFlowChart({
 
       <div className="mt-4 h-[280px] w-full">
         {!hasAnyData ? (
-          <div className="flex h-full flex-col items-center justify-center rounded-[12px] bg-[#f8fbfe] px-6 text-center">
-            <p className="text-[14px] font-semibold text-[#172a3a]">
+          <div className="flex h-full flex-col items-center justify-center rounded-[12px] bg-[#f8faf7] px-6 text-center">
+            <p className="text-[14px] font-semibold text-[#20352d]">
               Sem movimentações neste período
             </p>
-            <p className="mt-1 max-w-sm text-[13px] text-[#55697b]">
+            <p className="mt-1 max-w-sm text-[13px] text-[#5a6b62]">
               Adicione receitas ou despesas para visualizar a evolução do seu dinheiro mês a mês.
             </p>
           </div>
@@ -242,48 +242,48 @@ export function CashFlowChart({
               }}
               style={{ cursor: 'pointer' }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#edf3f8" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eff3ef" vertical={false} />
               <XAxis
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#55697b', fontSize: 12 }}
+                tick={{ fill: '#5a6b62', fontSize: 12 }}
                 dy={8}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#55697b', fontSize: 11 }}
+                tick={{ fill: '#5a6b62', fontSize: 11 }}
                 tickFormatter={(v) => formatBRLCompact(Number(v))}
                 width={68}
               />
-              <ReferenceLine y={0} stroke="#c8d7e5" />
+              <ReferenceLine y={0} stroke="#d5dfd6" />
               <Tooltip
-                cursor={{ fill: '#eff6fd' }}
+                cursor={{ fill: '#f2f8f4' }}
                 content={({ active, payload }) => {
                   if (!active || !payload || !payload.length) return null;
                   const p = payload[0].payload as MonthlyPoint;
                   return (
-                    <div className="rounded-[12px] border border-[#d6e2ed] bg-white px-3.5 py-2.5 shadow-[0_10px_28px_rgba(23,42,58,0.12)]">
-                      <p className="text-[12px] font-bold text-[#172a3a]">{p.fullLabel}</p>
+                    <div className="rounded-[12px] border border-[#dce4dc] bg-white px-3.5 py-2.5 shadow-[0_10px_28px_rgba(32,53,45,0.12)]">
+                      <p className="text-[12px] font-bold text-[#20352d]">{p.fullLabel}</p>
                       <div className="mt-2 space-y-1 text-[12px]">
                         <div className="flex items-center justify-between gap-6">
-                          <span className="text-[#55697b]">Receitas</span>
-                          <span className="font-mono font-semibold tabular-nums text-[#165b94]">
+                          <span className="text-[#5a6b62]">Receitas</span>
+                          <span className="font-mono font-semibold tabular-nums text-[#205840]">
                             {formatBRL(p.receitas)}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-6">
-                          <span className="text-[#55697b]">Despesas</span>
+                          <span className="text-[#5a6b62]">Despesas</span>
                           <span className="font-mono font-semibold tabular-nums text-[#a7433d]">
                             {formatBRL(p.despesas)}
                           </span>
                         </div>
-                        <div className="mt-1.5 flex items-center justify-between gap-6 border-t border-[#edf3f8] pt-1.5">
-                          <span className="font-semibold text-[#172a3a]">Saldo</span>
+                        <div className="mt-1.5 flex items-center justify-between gap-6 border-t border-[#eff3ef] pt-1.5">
+                          <span className="font-semibold text-[#20352d]">Saldo</span>
                           <span
                             className={`font-mono font-bold tabular-nums ${
-                              p.saldo >= 0 ? 'text-[#165b94]' : 'text-[#a7433d]'
+                              p.saldo >= 0 ? 'text-[#205840]' : 'text-[#a7433d]'
                             }`}
                           >
                             {p.saldo >= 0 ? '+' : ''}
@@ -298,7 +298,7 @@ export function CashFlowChart({
               <Bar
                 dataKey="receitas"
                 name="Receitas"
-                fill="#52a8ea"
+                fill="#2d7255"
                 radius={[5, 5, 0, 0]}
                 maxBarSize={26}
               />
@@ -313,10 +313,10 @@ export function CashFlowChart({
                 type="monotone"
                 dataKey="saldo"
                 name="Saldo líquido"
-                stroke="#172a3a"
+                stroke="#20352d"
                 strokeWidth={2.2}
-                dot={{ r: 3.5, fill: '#172a3a', strokeWidth: 2, stroke: '#ffffff' }}
-                activeDot={{ r: 5.5, fill: '#52a8ea', stroke: '#ffffff', strokeWidth: 2 }}
+                dot={{ r: 3.5, fill: '#20352d', strokeWidth: 2, stroke: '#ffffff' }}
+                activeDot={{ r: 5.5, fill: '#2d7255', stroke: '#ffffff', strokeWidth: 2 }}
               />
             </ComposedChart>
           </ResponsiveContainer>
@@ -325,42 +325,42 @@ export function CashFlowChart({
             <AreaChart data={dailyData} margin={{ top: 8, right: 8, left: -6, bottom: 0 }}>
               <defs>
                 <linearGradient id="saldoGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#52a8ea" stopOpacity={0.22} />
-                  <stop offset="95%" stopColor="#52a8ea" stopOpacity={0.01} />
+                  <stop offset="5%" stopColor="#2d7255" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#2d7255" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#edf3f8" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eff3ef" vertical={false} />
               <XAxis
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#55697b', fontSize: 11 }}
+                tick={{ fill: '#5a6b62', fontSize: 11 }}
                 interval={3}
                 dy={8}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#55697b', fontSize: 11 }}
+                tick={{ fill: '#5a6b62', fontSize: 11 }}
                 tickFormatter={(v) => formatBRLCompact(Number(v))}
                 width={68}
               />
-              <ReferenceLine y={0} stroke="#c8d7e5" strokeDasharray="4 4" />
+              <ReferenceLine y={0} stroke="#d5dfd6" strokeDasharray="4 4" />
               <Tooltip
                 content={({ active, payload }) => {
                   if (!active || !payload || !payload.length) return null;
                   const d = payload[0].payload as DailyPoint;
                   return (
-                    <div className="rounded-[12px] border border-[#d6e2ed] bg-white px-3.5 py-2.5 shadow-[0_10px_28px_rgba(23,42,58,0.12)]">
-                      <p className="text-[12px] font-bold text-[#172a3a]">
+                    <div className="rounded-[12px] border border-[#dce4dc] bg-white px-3.5 py-2.5 shadow-[0_10px_28px_rgba(32,53,45,0.12)]">
+                      <p className="text-[12px] font-bold text-[#20352d]">
                         Dia {d.label} · {formatMonthShort(selectedMonth)}
                       </p>
                       <div className="mt-2 space-y-1 text-[12px]">
                         <div className="flex items-center justify-between gap-6">
-                          <span className="text-[#55697b]">Saldo acumulado</span>
+                          <span className="text-[#5a6b62]">Saldo acumulado</span>
                           <span
                             className={`font-mono font-bold tabular-nums ${
-                              d.acumulado >= 0 ? 'text-[#165b94]' : 'text-[#a7433d]'
+                              d.acumulado >= 0 ? 'text-[#205840]' : 'text-[#a7433d]'
                             }`}
                           >
                             {formatBRL(d.acumulado)}
@@ -368,15 +368,15 @@ export function CashFlowChart({
                         </div>
                         {d.entradasDia > 0 && (
                           <div className="flex items-center justify-between gap-6">
-                            <span className="text-[#55697b]">Entradas no dia</span>
-                            <span className="font-mono font-medium tabular-nums text-[#165b94]">
+                            <span className="text-[#5a6b62]">Entradas no dia</span>
+                            <span className="font-mono font-medium tabular-nums text-[#205840]">
                               +{formatBRL(d.entradasDia)}
                             </span>
                           </div>
                         )}
                         {d.saidasDia > 0 && (
                           <div className="flex items-center justify-between gap-6">
-                            <span className="text-[#55697b]">Saídas no dia</span>
+                            <span className="text-[#5a6b62]">Saídas no dia</span>
                             <span className="font-mono font-medium tabular-nums text-[#a7433d]">
                               -{formatBRL(d.saidasDia)}
                             </span>
@@ -390,10 +390,10 @@ export function CashFlowChart({
               <Area
                 type="monotone"
                 dataKey="acumulado"
-                stroke="#52a8ea"
+                stroke="#2d7255"
                 strokeWidth={2.2}
                 fill="url(#saldoGradient)"
-                activeDot={{ r: 5, fill: '#52a8ea', stroke: '#ffffff', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: '#2d7255', stroke: '#ffffff', strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>

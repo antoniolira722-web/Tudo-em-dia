@@ -64,21 +64,21 @@ export interface CategoryMeta {
 }
 
 export const EXPENSE_CATEGORIES: Record<ExpenseCategoryId, CategoryMeta> = {
-  moradia: { id: 'moradia', label: 'Moradia', type: 'expense', color: '#52A8EA' },
-  alimentacao: { id: 'alimentacao', label: 'Alimentação', type: 'expense', color: '#2B7FC4' },
+  moradia: { id: 'moradia', label: 'Moradia', type: 'expense', color: '#2d7255' },
+  alimentacao: { id: 'alimentacao', label: 'Alimentação', type: 'expense', color: '#4d8b6f' },
   transporte: { id: 'transporte', label: 'Transporte', type: 'expense', color: '#8a6b43' },
   saude: { id: 'saude', label: 'Saúde', type: 'expense', color: '#3b7a8c' },
   lazer: { id: 'lazer', label: 'Lazer', type: 'expense', color: '#b8763e' },
   educacao: { id: 'educacao', label: 'Educação', type: 'expense', color: '#5d6b8a' },
   assinaturas: { id: 'assinaturas', label: 'Assinaturas', type: 'expense', color: '#a75951' },
-  outros: { id: 'outros', label: 'Outros', type: 'expense', color: '#7A8E9F' },
+  outros: { id: 'outros', label: 'Outros', type: 'expense', color: '#7e8c84' },
 };
 
 export const INCOME_CATEGORIES: Record<IncomeCategoryId, CategoryMeta> = {
-  salario: { id: 'salario', label: 'Salário', type: 'income', color: '#52A8EA' },
-  freelance: { id: 'freelance', label: 'Freelance', type: 'income', color: '#2B7FC4' },
-  investimentos: { id: 'investimentos', label: 'Rendimentos', type: 'income', color: '#1E66A3' },
-  outros_ganhos: { id: 'outros_ganhos', label: 'Outras receitas', type: 'income', color: '#6F8FA8' },
+  salario: { id: 'salario', label: 'Salário', type: 'income', color: '#2d7255' },
+  freelance: { id: 'freelance', label: 'Freelance', type: 'income', color: '#498b6c' },
+  investimentos: { id: 'investimentos', label: 'Rendimentos', type: 'income', color: '#3b7a8c' },
+  outros_ganhos: { id: 'outros_ganhos', label: 'Outras receitas', type: 'income', color: '#718d7d' },
 };
 
 export const ALL_CATEGORIES: Record<CategoryId, CategoryMeta> = {

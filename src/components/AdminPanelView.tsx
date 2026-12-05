@@ -244,17 +244,17 @@ export function AdminPanelView({
   return (
     <div className="space-y-6">
       {/* Header strip */}
-      <section className="rounded-[18px] border border-[#d6e2ed] bg-white p-5 sm:p-6">
+      <section className="rounded-[18px] border border-[#dce4dc] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#1e73b8]">
+            <p className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#2d7255]">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               Painel Administrativo
             </p>
-            <h2 className="mt-1 text-[22px] font-extrabold tracking-[-0.02em] text-[#172a3a]">
+            <h2 className="mt-1 text-[22px] font-extrabold tracking-[-0.02em] text-[#20352d]">
               Controle de assinaturas, usuários e brindes
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#55697b]">
+            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
               Aprove acessos gratuitos como brinde, confirme pagamentos Pix e ajuste os preços dos
               planos em tempo real.
             </p>
@@ -264,9 +264,9 @@ export function AdminPanelView({
               <button
                 type="button"
                 onClick={onPreviewLanding}
-                className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6e2ed] bg-white px-3 py-2 text-[12px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc]"
+                className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] hover:bg-[#f5f7f3]"
               >
-                <ExternalLink className="h-3.5 w-3.5 text-[#1e73b8]" aria-hidden="true" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#2d7255]" aria-hidden="true" />
                 Ver página de divulgação
               </button>
             )}
@@ -279,7 +279,7 @@ export function AdminPanelView({
                   .then(() => onNotify('Link da página de divulgação copiado!'))
                   .catch(() => onNotify(shareUrl));
               }}
-              className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#b8dcf6] bg-[#eff6fd] px-3 py-2 text-[12px] font-semibold text-[#165b94] hover:bg-[#e6f3fc]"
+              className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#cde0d3] bg-[#f2f8f4] px-3 py-2 text-[12px] font-semibold text-[#205840] hover:bg-[#e8f2eb]"
             >
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               Copiar link de divulgação
@@ -288,33 +288,33 @@ export function AdminPanelView({
         </div>
 
         {/* 4 architectural KPI blocks */}
-        <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#edf3f8] pt-5 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#eff3ef] pt-5 lg:grid-cols-4">
           <div>
-            <p className="text-[12px] font-medium text-[#55697b]">Usuários cadastrados</p>
-            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#172a3a]">
+            <p className="text-[12px] font-medium text-[#5a6b62]">Usuários cadastrados</p>
+            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#20352d]">
               {stats.totalUsers}
             </p>
           </div>
           <div>
-            <p className="text-[12px] font-medium text-[#55697b]">Assinantes pagos</p>
-            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#1e73b8]">
+            <p className="text-[12px] font-medium text-[#5a6b62]">Assinantes pagos</p>
+            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#2d7255]">
               {stats.paidCount}
             </p>
-            <p className="text-[11px] font-mono tabular-nums text-[#55697b]">
+            <p className="text-[11px] font-mono tabular-nums text-[#5a6b62]">
               MRR est. {formatBRL(stats.estimatedMrr)}
             </p>
           </div>
           <div>
-            <p className="text-[12px] font-medium text-[#55697b]">Brindes VIP ativos</p>
-            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#165b94]">
+            <p className="text-[12px] font-medium text-[#5a6b62]">Brindes VIP ativos</p>
+            <p className="mt-1 font-mono text-[26px] font-bold tabular-nums text-[#205840]">
               {stats.compedCount}
             </p>
           </div>
           <div>
-            <p className="text-[12px] font-medium text-[#55697b]">Pedidos pendentes</p>
+            <p className="text-[12px] font-medium text-[#5a6b62]">Pedidos pendentes</p>
             <p
               className={`mt-1 font-mono text-[26px] font-bold tabular-nums ${
-                stats.pendingCount > 0 ? 'text-[#a65b25]' : 'text-[#172a3a]'
+                stats.pendingCount > 0 ? 'text-[#a65b25]' : 'text-[#20352d]'
               }`}
             >
               {stats.pendingCount}
@@ -324,7 +324,7 @@ export function AdminPanelView({
       </section>
 
       {/* Admin navigation tabs */}
-      <div className="flex flex-wrap items-center gap-6 border-b border-[#e1eaf2]">
+      <div className="flex flex-wrap items-center gap-6 border-b border-[#e4ebe4]">
         {(
           [
             { id: 'gifts', label: 'Brindes (Acesso Grátis)', icon: Gift },
@@ -349,8 +349,8 @@ export function AdminPanelView({
               onClick={() => setTab(item.id)}
               className={`inline-flex items-center gap-2 border-b-2 pb-3 text-[14px] whitespace-nowrap transition-colors ${
                 active
-                  ? 'border-[#52a8ea] font-bold text-[#172a3a]'
-                  : 'border-transparent font-medium text-[#55697b] hover:text-[#172a3a]'
+                  ? 'border-[#2d7255] font-bold text-[#20352d]'
+                  : 'border-transparent font-medium text-[#5a6b62] hover:text-[#20352d]'
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
@@ -361,7 +361,7 @@ export function AdminPanelView({
       </div>
 
       {loading && (
-        <div className="rounded-[12px] border border-[#d6e2ed] bg-white px-4 py-3 text-[13px] text-[#55697b]">
+        <div className="rounded-[12px] border border-[#dce4dc] bg-white px-4 py-3 text-[13px] text-[#5a6b62]">
           Carregando dados do painel...
         </div>
       )}
@@ -370,11 +370,11 @@ export function AdminPanelView({
       {tab === 'gifts' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start">
           {/* Grant gift form */}
-          <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
-            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+          <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
               Aprovar pessoa como brinde
             </h3>
-            <p className="mt-1 text-[13px] text-[#55697b]">
+            <p className="mt-1 text-[13px] text-[#5a6b62]">
               Informe o e-mail Google da pessoa. Assim que ela entrar no Tudo em Dia (ou agora mesmo,
               se já tiver conta), o Plano Pro completo será liberado sem cobrança.
             </p>
@@ -383,7 +383,7 @@ export function AdminPanelView({
               <div>
                 <label
                   htmlFor="gift-email"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   E-mail Google do convidado
                 </label>
@@ -394,14 +394,14 @@ export function AdminPanelView({
                   value={giftEmail}
                   onChange={(e) => setGiftEmail(e.target.value)}
                   placeholder="pessoa@gmail.com"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="gift-note"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Observação do brinde
                 </label>
@@ -412,14 +412,14 @@ export function AdminPanelView({
                   value={giftNote}
                   onChange={(e) => setGiftNote(e.target.value)}
                   placeholder="Ex.: Brinde amigo, Família, Cortesia VIP"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="gift-duration"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Validade do brinde
                 </label>
@@ -431,7 +431,7 @@ export function AdminPanelView({
                       e.target.value as 'lifetime' | '30d' | '90d' | '365d' | 'custom',
                     )
                   }
-                  className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 >
                   <option value="lifetime">Vitalício (nunca expira)</option>
                   <option value="30d">30 dias de cortesia</option>
@@ -445,7 +445,7 @@ export function AdminPanelView({
                 <div>
                   <label
                     htmlFor="gift-custom-date"
-                    className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                    className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                   >
                     Válido até
                   </label>
@@ -455,7 +455,7 @@ export function AdminPanelView({
                     required
                     value={giftCustomDate}
                     onChange={(e) => setGiftCustomDate(e.target.value)}
-                    className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                    className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                   />
                 </div>
               )}
@@ -472,7 +472,7 @@ export function AdminPanelView({
               <button
                 type="submit"
                 disabled={giftBusy}
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#52a8ea] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#3791d6] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60"
               >
                 <Gift className="h-4 w-4" aria-hidden="true" />
                 {giftBusy ? 'Liberando acesso...' : 'Aprovar como brinde'}
@@ -481,25 +481,25 @@ export function AdminPanelView({
           </section>
 
           {/* Active & past gift invites */}
-          <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
-            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+          <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
               Pessoas aprovadas como brinde ({invites.length})
             </h3>
-            <p className="mt-0.5 text-[13px] text-[#55697b]">
+            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
               Você pode pausar ou remover qualquer acesso de brinde a qualquer momento.
             </p>
 
             {invites.length === 0 ? (
-              <div className="mt-5 rounded-[12px] bg-[#f8fbfe] px-5 py-10 text-center">
-                <p className="text-[14px] font-semibold text-[#172a3a]">
+              <div className="mt-5 rounded-[12px] bg-[#f8faf7] px-5 py-10 text-center">
+                <p className="text-[14px] font-semibold text-[#20352d]">
                   Nenhum brinde liberado ainda
                 </p>
-                <p className="mt-1 text-[13px] text-[#55697b]">
+                <p className="mt-1 text-[13px] text-[#5a6b62]">
                   Use o formulário ao lado para liberar acesso Pro gratuito para qualquer e-mail.
                 </p>
               </div>
             ) : (
-              <div className="mt-4 divide-y divide-[#edf3f8]">
+              <div className="mt-4 divide-y divide-[#eff3ef]">
                 {invites.map((inv) => {
                   const expired = isDateExpired(inv.expiresAt);
                   const matchedUser = users.find(
@@ -511,10 +511,10 @@ export function AdminPanelView({
                       className="flex flex-col gap-3 py-3.5 first:pt-1 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-[14px] font-bold text-[#172a3a]">
+                        <p className="truncate text-[14px] font-bold text-[#20352d]">
                           {inv.email}
                         </p>
-                        <p className="mt-0.5 text-[12px] text-[#55697b]">
+                        <p className="mt-0.5 text-[12px] text-[#5a6b62]">
                           {inv.note || 'Brinde VIP'} ·{' '}
                           {inv.expiresAt
                             ? `Válido até ${formatDateShort(inv.expiresAt)}`
@@ -527,10 +527,10 @@ export function AdminPanelView({
                         <span
                           className={`text-[12px] font-semibold ${
                             !inv.active
-                              ? 'text-[#7a8e9f]'
+                              ? 'text-[#839289]'
                               : expired
                                 ? 'text-[#a7433d]'
-                                : 'text-[#1e73b8]'
+                                : 'text-[#2d7255]'
                           }`}
                         >
                           {!inv.active ? 'Pausado' : expired ? 'Expirado' : 'Ativo'}
@@ -546,7 +546,7 @@ export function AdminPanelView({
                               ),
                             );
                           }}
-                          className="rounded-[8px] border border-[#d6e2ed] px-2.5 py-1 text-[12px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc]"
+                          className="rounded-[8px] border border-[#dce4dc] px-2.5 py-1 text-[12px] font-semibold text-[#20352d] hover:bg-[#f5f7f3]"
                         >
                           {inv.active ? 'Pausar' : 'Reativar'}
                         </button>
@@ -558,7 +558,7 @@ export function AdminPanelView({
                             );
                           }}
                           aria-label={`Remover brinde de ${inv.email}`}
-                          className="flex h-7 w-7 items-center justify-center rounded-[8px] text-[#7a8e9f] hover:bg-[#fdf0ef] hover:text-[#a7433d]"
+                          className="flex h-7 w-7 items-center justify-center rounded-[8px] text-[#839289] hover:bg-[#fdf0ef] hover:text-[#a7433d]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -574,11 +574,11 @@ export function AdminPanelView({
 
       {/* TAB 2: Users Directory */}
       {tab === 'users' && (
-        <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
+        <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-md">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a8e9f]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#839289]"
                 aria-hidden="true"
               />
               <input
@@ -586,11 +586,11 @@ export function AdminPanelView({
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
                 placeholder="Buscar por nome ou e-mail..."
-                className="w-full rounded-[10px] border border-[#d6e2ed] py-2 pl-9 pr-3 text-[13px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                className="w-full rounded-[10px] border border-[#dce4dc] py-2 pl-9 pr-3 text-[13px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
               />
             </div>
 
-            <div className="inline-flex items-center gap-1 rounded-[10px] bg-[#e8f0f7] p-1">
+            <div className="inline-flex items-center gap-1 rounded-[10px] bg-[#e9efe9] p-1">
               {(
                 [
                   { id: 'all', label: 'Todos' },
@@ -605,8 +605,8 @@ export function AdminPanelView({
                   onClick={() => setUserFilter(f.id)}
                   className={`rounded-[7px] px-3 py-1 text-[12px] font-semibold transition-colors ${
                     userFilter === f.id
-                      ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
-                      : 'text-[#55697b] hover:text-[#172a3a]'
+                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+                      : 'text-[#5a6b62] hover:text-[#20352d]'
                   }`}
                 >
                   {f.label}
@@ -616,11 +616,11 @@ export function AdminPanelView({
           </div>
 
           {filteredUsers.length === 0 ? (
-            <p className="mt-6 py-8 text-center text-[13px] text-[#55697b]">
+            <p className="mt-6 py-8 text-center text-[13px] text-[#5a6b62]">
               Nenhum usuário encontrado com esse filtro.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-[#edf3f8]">
+            <div className="mt-4 divide-y divide-[#eff3ef]">
               {filteredUsers.map((u) => {
                 const isSelfAdmin = u.email.toLowerCase() === PRIMARY_ADMIN_EMAIL;
                 const expired = isDateExpired(u.expiresAt);
@@ -639,20 +639,20 @@ export function AdminPanelView({
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-[14px] font-bold text-[#172a3a]">
+                        <p className="truncate text-[14px] font-bold text-[#20352d]">
                           {u.displayName}
                         </p>
                         <span
                           className={`text-[12px] font-semibold ${
                             isSelfAdmin || statusText.startsWith('Pro') || statusText === 'Brinde VIP'
-                              ? 'text-[#1e73b8]'
-                              : 'text-[#55697b]'
+                              ? 'text-[#2d7255]'
+                              : 'text-[#5a6b62]'
                           }`}
                         >
                           · {statusText}
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-[12px] text-[#55697b]">
+                      <p className="mt-0.5 truncate text-[12px] text-[#5a6b62]">
                         {u.email || u.uid}
                         {u.expiresAt ? ` · Até ${formatDateShort(u.expiresAt)}` : ''}
                         {u.compedNote ? ` · ${u.compedNote}` : ''}
@@ -666,7 +666,7 @@ export function AdminPanelView({
                             type="button"
                             disabled={busyUid === u.uid}
                             onClick={() => void handleQuickGiftUser(u)}
-                            className="inline-flex items-center gap-1 rounded-[8px] border border-[#b8dcf6] bg-[#eff6fd] px-3 py-1.5 text-[12px] font-semibold text-[#165b94] hover:bg-[#e6f3fc] disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded-[8px] border border-[#cde0d3] bg-[#f2f8f4] px-3 py-1.5 text-[12px] font-semibold text-[#205840] hover:bg-[#e8f2eb] disabled:opacity-50"
                           >
                             <Gift className="h-3.5 w-3.5" aria-hidden="true" />
                             Aprovar Brinde
@@ -677,7 +677,7 @@ export function AdminPanelView({
                             type="button"
                             disabled={busyUid === u.uid}
                             onClick={() => void handleQuickActivatePaid(u, 'monthly')}
-                            className="rounded-[8px] border border-[#d6e2ed] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc] disabled:opacity-50"
+                            className="rounded-[8px] border border-[#dce4dc] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#20352d] hover:bg-[#f5f7f3] disabled:opacity-50"
                           >
                             Ativar Pro (30d)
                           </button>
@@ -705,27 +705,27 @@ export function AdminPanelView({
       {/* TAB 3: Subscription Payment Requests */}
       {tab === 'requests' && (
         <div className="space-y-6">
-          <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
-            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+          <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+            <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
               Pedidos aguardando aprovação ({pendingRequests.length})
             </h3>
             {pendingRequests.length === 0 ? (
-              <p className="mt-4 py-6 text-center text-[13px] text-[#55697b]">
+              <p className="mt-4 py-6 text-center text-[13px] text-[#5a6b62]">
                 Nenhum pedido pendente no momento.
               </p>
             ) : (
-              <div className="mt-4 divide-y divide-[#edf3f8]">
+              <div className="mt-4 divide-y divide-[#eff3ef]">
                 {pendingRequests.map((req) => (
                   <div
                     key={req.id}
                     className="flex flex-col gap-3 py-4 first:pt-1 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="text-[14px] font-bold text-[#172a3a]">
+                      <p className="text-[14px] font-bold text-[#20352d]">
                         {req.userName}{' '}
-                        <span className="font-normal text-[#55697b]">({req.userEmail})</span>
+                        <span className="font-normal text-[#5a6b62]">({req.userEmail})</span>
                       </p>
-                      <p className="mt-0.5 text-[13px] text-[#172a3a]">
+                      <p className="mt-0.5 text-[13px] text-[#20352d]">
                         Pro {req.planCycle === 'annual' ? 'Anual' : 'Mensal'} ·{' '}
                         <span className="font-mono font-semibold tabular-nums">
                           {formatBRL(req.amount)}
@@ -733,7 +733,7 @@ export function AdminPanelView({
                         via {req.paymentMethod === 'stripe' ? 'Stripe' : 'Pix'}
                       </p>
                       {req.payerNote && (
-                        <p className="mt-1 text-[12px] text-[#55697b]">
+                        <p className="mt-1 text-[12px] text-[#5a6b62]">
                           Nota do cliente: “{req.payerNote}”
                         </p>
                       )}
@@ -747,7 +747,7 @@ export function AdminPanelView({
                             onNotify(`Assinatura Pro aprovada para ${req.userName}!`),
                           );
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#52a8ea] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#3791d6]"
+                        className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#2d7255] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#205840]"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         Aprovar assinatura
@@ -772,26 +772,26 @@ export function AdminPanelView({
           </section>
 
           {resolvedRequests.length > 0 && (
-            <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
-              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[#172a3a]">
+            <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+              <h3 className="text-[16px] font-bold tracking-[-0.02em] text-[#20352d]">
                 Histórico de pedidos ({resolvedRequests.length})
               </h3>
-              <div className="mt-3 divide-y divide-[#edf3f8]">
+              <div className="mt-3 divide-y divide-[#eff3ef]">
                 {resolvedRequests.map((req) => (
                   <div
                     key={req.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-3 text-[13px]"
                   >
                     <div>
-                      <span className="font-semibold text-[#172a3a]">{req.userName}</span>{' '}
-                      <span className="text-[#55697b]">
+                      <span className="font-semibold text-[#20352d]">{req.userName}</span>{' '}
+                      <span className="text-[#5a6b62]">
                         · Pro {req.planCycle === 'annual' ? 'Anual' : 'Mensal'} (
                         {formatBRL(req.amount)})
                       </span>
                     </div>
                     <span
                       className={`font-semibold ${
-                        req.status === 'approved' ? 'text-[#1e73b8]' : 'text-[#a7433d]'
+                        req.status === 'approved' ? 'text-[#2d7255]' : 'text-[#a7433d]'
                       }`}
                     >
                       {req.status === 'approved' ? 'Aprovada' : 'Recusada'}
@@ -806,11 +806,11 @@ export function AdminPanelView({
 
       {/* TAB 4: Pricing, Pix & Quotas Settings */}
       {tab === 'settings' && (
-        <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
-          <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+        <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+          <h3 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
             Configurações de planos, Pix e limites
           </h3>
-          <p className="mt-1 text-[13px] text-[#55697b]">
+          <p className="mt-1 text-[13px] text-[#5a6b62]">
             Esses valores aparecem automaticamente na página de Planos para todos os usuários.
           </p>
 
@@ -819,7 +819,7 @@ export function AdminPanelView({
               <div>
                 <label
                   htmlFor="cfg-monthly"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Preço Mensal (R$)
                 </label>
@@ -829,14 +829,14 @@ export function AdminPanelView({
                   inputMode="decimal"
                   value={monthlyPrice}
                   onChange={(e) => setMonthlyPrice(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="cfg-annual"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Preço Anual (R$)
                 </label>
@@ -846,7 +846,7 @@ export function AdminPanelView({
                   inputMode="decimal"
                   value={annualPrice}
                   onChange={(e) => setAnnualPrice(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
             </div>
@@ -855,7 +855,7 @@ export function AdminPanelView({
               <div>
                 <label
                   htmlFor="cfg-pix-key"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Sua chave Pix para recebimento
                 </label>
@@ -866,14 +866,14 @@ export function AdminPanelView({
                   value={pixKey}
                   onChange={(e) => setPixKey(e.target.value)}
                   placeholder="CPF, e-mail, telefone ou chave aleatória"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="cfg-pix-name"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Nome do beneficiário Pix
                 </label>
@@ -883,7 +883,7 @@ export function AdminPanelView({
                   maxLength={100}
                   value={pixBeneficiary}
                   onChange={(e) => setPixBeneficiary(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
             </div>
@@ -892,7 +892,7 @@ export function AdminPanelView({
               <div>
                 <label
                   htmlFor="cfg-support"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Contato de suporte
                 </label>
@@ -903,14 +903,14 @@ export function AdminPanelView({
                   value={supportContact}
                   onChange={(e) => setSupportContact(e.target.value)}
                   placeholder="WhatsApp ou e-mail"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="cfg-tx-limit"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Lançamentos grátis / mês
                 </label>
@@ -921,14 +921,14 @@ export function AdminPanelView({
                   max={10000}
                   value={freeTxLimit}
                   onChange={(e) => setFreeTxLimit(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="cfg-scan-limit"
-                  className="mb-1 block text-[12px] font-semibold text-[#425668]"
+                  className="mb-1 block text-[12px] font-semibold text-[#4c5e54]"
                 >
                   Fotos de conta grátis / mês
                 </label>
@@ -939,15 +939,15 @@ export function AdminPanelView({
                   max={1000}
                   value={freeScanLimit}
                   onChange={(e) => setFreeScanLimit(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3.5 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="rounded-[12px] bg-[#f4f8fc] px-4 py-3 text-[12px] text-[#425668]">
-              <p className="font-semibold text-[#172a3a]">
+            <div className="rounded-[12px] bg-[#f5f7f3] px-4 py-3 text-[12px] text-[#4c5e54]">
+              <p className="font-semibold text-[#20352d]">
                 Cartão de crédito automático (Stripe):{' '}
-                <span className={stripeConfigured ? 'text-[#1e73b8]' : 'text-[#55697b]'}>
+                <span className={stripeConfigured ? 'text-[#2d7255]' : 'text-[#5a6b62]'}>
                   {stripeConfigured ? 'Ativo no servidor' : 'Não configurado (opcional)'}
                 </span>
               </p>
@@ -961,7 +961,7 @@ export function AdminPanelView({
             <button
               type="submit"
               disabled={savingSettings}
-              className="rounded-[10px] bg-[#52a8ea] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#3791d6] disabled:opacity-60"
+              className="rounded-[10px] bg-[#2d7255] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60"
             >
               {savingSettings ? 'Salvando...' : 'Salvar configurações'}
             </button>

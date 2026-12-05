@@ -66,13 +66,13 @@ export function CategoryDonutChart({
   const activeSlice = slices.find((s) => s.id === hoveredId) ?? null;
 
   return (
-    <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
+    <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
             Para onde vai seu dinheiro
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#55697b]">
+          <p className="mt-0.5 text-[13px] text-[#5a6b62]">
             {slices.length > 0
               ? `Maior peso em ${slices[0].label} (${formatPercent(slices[0].percent)} do total)`
               : 'Distribuição das suas despesas por categoria'}
@@ -81,11 +81,11 @@ export function CategoryDonutChart({
       </div>
 
       {slices.length === 0 ? (
-        <div className="mt-5 flex h-[240px] flex-col items-center justify-center rounded-[12px] bg-[#f8fbfe] px-6 text-center">
-          <p className="text-[14px] font-semibold text-[#172a3a]">
+        <div className="mt-5 flex h-[240px] flex-col items-center justify-center rounded-[12px] bg-[#f8faf7] px-6 text-center">
+          <p className="text-[14px] font-semibold text-[#20352d]">
             Nenhuma despesa registrada neste mês
           </p>
-          <p className="mt-1 max-w-xs text-[13px] text-[#55697b]">
+          <p className="mt-1 max-w-xs text-[13px] text-[#5a6b62]">
             Quando você lançar gastos, o gráfico mostrará automaticamente o peso de cada categoria.
           </p>
         </div>
@@ -129,11 +129,11 @@ export function CategoryDonutChart({
                     if (!active || !payload || !payload.length) return null;
                     const s = payload[0].payload as SliceItem;
                     return (
-                      <div className="rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2 text-[12px] shadow-[0_8px_22px_rgba(23,42,58,0.12)]">
-                        <p className="font-bold text-[#172a3a]">{s.label}</p>
-                        <p className="mt-0.5 font-mono font-semibold tabular-nums text-[#172a3a]">
+                      <div className="rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] shadow-[0_8px_22px_rgba(32,53,45,0.12)]">
+                        <p className="font-bold text-[#20352d]">{s.label}</p>
+                        <p className="mt-0.5 font-mono font-semibold tabular-nums text-[#20352d]">
                           {formatBRL(s.value)}{' '}
-                          <span className="font-sans font-normal text-[#55697b]">
+                          <span className="font-sans font-normal text-[#5a6b62]">
                             · {formatPercent(s.percent)}
                           </span>
                         </p>
@@ -145,14 +145,14 @@ export function CategoryDonutChart({
             </ResponsiveContainer>
 
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-              <span className="text-[11px] font-medium text-[#55697b]">
+              <span className="text-[11px] font-medium text-[#5a6b62]">
                 {activeSlice ? activeSlice.label : 'Total gasto'}
               </span>
-              <span className="mt-0.5 font-mono text-[15px] font-bold tracking-tight tabular-nums text-[#172a3a]">
+              <span className="mt-0.5 font-mono text-[15px] font-bold tracking-tight tabular-nums text-[#20352d]">
                 {formatBRL(activeSlice ? activeSlice.value : totalExpense)}
               </span>
               {activeSlice && (
-                <span className="mt-0.5 text-[11px] font-semibold tabular-nums text-[#1e73b8]">
+                <span className="mt-0.5 text-[11px] font-semibold tabular-nums text-[#2d7255]">
                   {formatPercent(activeSlice.percent)}
                 </span>
               )}
@@ -171,7 +171,7 @@ export function CategoryDonutChart({
                   onMouseLeave={() => setHoveredId(null)}
                   onClick={() => onSelectCategory?.(slice.id)}
                   className={`group block w-full rounded-[10px] px-2.5 py-1.5 text-left transition-colors ${
-                    hoveredId === slice.id ? 'bg-[#eff6fd]' : 'hover:bg-[#f8fbfe]'
+                    hoveredId === slice.id ? 'bg-[#f2f8f4]' : 'hover:bg-[#f8faf7]'
                   } ${isDimmed ? 'opacity-55' : 'opacity-100'}`}
                 >
                   <div className="flex items-baseline justify-between gap-3">
@@ -181,18 +181,18 @@ export function CategoryDonutChart({
                         style={{ backgroundColor: slice.color }}
                         aria-hidden="true"
                       />
-                      <span className="truncate text-[13px] font-semibold text-[#172a3a]">
+                      <span className="truncate text-[13px] font-semibold text-[#20352d]">
                         {slice.label}
                       </span>
-                      <span className="text-[12px] text-[#55697b] tabular-nums">
+                      <span className="text-[12px] text-[#5a6b62] tabular-nums">
                         · {formatPercent(slice.percent)}
                       </span>
                     </div>
-                    <span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-[#172a3a]">
+                    <span className="shrink-0 font-mono text-[13px] font-semibold tabular-nums text-[#20352d]">
                       {formatBRL(slice.value)}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#edf3f8]">
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#eff3ef]">
                     <div
                       className="h-full rounded-full transition-all duration-200"
                       style={{

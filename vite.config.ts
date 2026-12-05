@@ -19,8 +19,8 @@ export default defineConfig(() => {
           short_name: 'Tudo em Dia',
           description:
             'Controle financeiro pessoal com gráficos intuitivos, leitura de contas por foto e sincronização em nuvem.',
-          theme_color: '#52A8EA',
-          background_color: '#F4F8FC',
+          theme_color: '#2d7255',
+          background_color: '#f3f6f0',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',

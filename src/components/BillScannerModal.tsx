@@ -303,7 +303,7 @@ export function BillScannerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#172a3a]/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#20352d]/40 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="scanner-modal-title"
@@ -314,13 +314,13 @@ export function BillScannerModal({
         }
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-[18px] border border-[#d6e2ed] bg-white p-6 shadow-[0_24px_60px_rgba(23,42,58,0.2)]">
+      <div className="max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-[18px] border border-[#dce4dc] bg-white p-6 shadow-[0_24px_60px_rgba(32,53,45,0.2)]">
         {/* Header */}
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2
               id="scanner-modal-title"
-              className="text-[18px] font-bold tracking-[-0.02em] text-[#172a3a]"
+              className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]"
             >
               {stage === 'registered'
                 ? 'Conta registrada'
@@ -328,7 +328,7 @@ export function BillScannerModal({
                   ? 'Revisar leitura da conta'
                   : 'Ler conta por foto'}
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#55697b]">
+            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
               {stage === 'registered'
                 ? 'Os valores e gráficos já foram atualizados.'
                 : stage === 'review'
@@ -343,7 +343,7 @@ export function BillScannerModal({
               onClose();
             }}
             aria-label="Fechar leitor de contas"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[#55697b] transition-colors hover:bg-[#edf3f8] hover:text-[#172a3a]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[#5a6b62] transition-colors hover:bg-[#eff3ef] hover:text-[#20352d]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -373,7 +373,7 @@ export function BillScannerModal({
               <button
                 type="button"
                 onClick={startLiveCamera}
-                className="flex flex-col items-center justify-center gap-2 rounded-[14px] bg-[#52a8ea] px-4 py-5 text-white transition-colors hover:bg-[#3791d6]"
+                className="flex flex-col items-center justify-center gap-2 rounded-[14px] bg-[#2d7255] px-4 py-5 text-white transition-colors hover:bg-[#205840]"
               >
                 <Camera className="h-6 w-6" aria-hidden="true" />
                 <span className="text-[14px] font-bold">Tirar foto agora</span>
@@ -383,11 +383,11 @@ export function BillScannerModal({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-[#d6e2ed] bg-[#f8fbfe] px-4 py-5 text-[#172a3a] transition-colors hover:bg-[#e6f3fc]"
+                className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-[#dce4dc] bg-[#f8faf7] px-4 py-5 text-[#20352d] transition-colors hover:bg-[#e8f2eb]"
               >
-                <Upload className="h-6 w-6 text-[#1e73b8]" aria-hidden="true" />
+                <Upload className="h-6 w-6 text-[#2d7255]" aria-hidden="true" />
                 <span className="text-[14px] font-bold">Enviar foto ou PDF</span>
-                <span className="text-[12px] text-[#55697b]">Galeria, print ou boleto PDF</span>
+                <span className="text-[12px] text-[#5a6b62]">Galeria, print ou boleto PDF</span>
               </button>
             </div>
 
@@ -402,29 +402,29 @@ export function BillScannerModal({
               onClick={() => fileInputRef.current?.click()}
               className={`cursor-pointer rounded-[12px] border border-dashed px-4 py-5 text-center transition-colors ${
                 dragging
-                  ? 'border-[#52a8ea] bg-[#e6f3fc]'
-                  : 'border-[#c8d7e5] bg-white hover:bg-[#f8fbfe]'
+                  ? 'border-[#2d7255] bg-[#e8f2eb]'
+                  : 'border-[#d5dfd6] bg-white hover:bg-[#f8faf7]'
               }`}
             >
-              <p className="text-[13px] font-medium text-[#172a3a]">
+              <p className="text-[13px] font-medium text-[#20352d]">
                 Ou arraste e solte a imagem da conta aqui
               </p>
-              <p className="mt-0.5 text-[12px] text-[#55697b]">
+              <p className="mt-0.5 text-[12px] text-[#5a6b62]">
                 Aceita comprovantes de cartão de crédito/débito, cupons fiscais, boletos e Pix
               </p>
             </div>
 
             {/* Auto-register preference */}
-            <label className="flex cursor-pointer items-start gap-3 rounded-[12px] bg-[#eff6fd] px-4 py-3 text-[13px] text-[#172a3a]">
+            <label className="flex cursor-pointer items-start gap-3 rounded-[12px] bg-[#f2f8f4] px-4 py-3 text-[13px] text-[#20352d]">
               <input
                 type="checkbox"
                 checked={autoRegister}
                 onChange={(e) => setAutoRegister(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#52a8ea]"
+                className="mt-0.5 h-4 w-4 accent-[#2d7255]"
               />
               <span>
                 <strong className="block font-semibold">Registrar automaticamente após a leitura</strong>
-                <span className="text-[12px] text-[#55697b]">
+                <span className="text-[12px] text-[#5a6b62]">
                   Quando a foto estiver nítida, o lançamento entra direto e você pode editar se quiser.
                 </span>
               </span>
@@ -444,7 +444,7 @@ export function BillScannerModal({
         {/* STAGE 2: LIVE CAMERA */}
         {stage === 'camera' && (
           <div className="space-y-4">
-            <div className="relative overflow-hidden rounded-[14px] bg-[#112130]">
+            <div className="relative overflow-hidden rounded-[14px] bg-[#162620]">
               <video
                 ref={videoRef}
                 playsInline
@@ -462,14 +462,14 @@ export function BillScannerModal({
               <button
                 type="button"
                 onClick={resetScanner}
-                className="flex-1 rounded-[10px] border border-[#d6e2ed] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc]"
+                className="flex-1 rounded-[10px] border border-[#dce4dc] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#20352d] hover:bg-[#f5f7f3]"
               >
                 Voltar
               </button>
               <button
                 type="button"
                 onClick={captureFromCamera}
-                className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-[10px] bg-[#52a8ea] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[#3791d6]"
+                className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[#205840]"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
                 Capturar e ler conta
@@ -485,10 +485,10 @@ export function BillScannerModal({
               <img
                 src={previewUrl}
                 alt="Prévia da conta enviada"
-                className="mx-auto max-h-[220px] rounded-[12px] border border-[#e1eaf2] object-contain"
+                className="mx-auto max-h-[220px] rounded-[12px] border border-[#e4ebe4] object-contain"
               />
             ) : (
-              <div className="mx-auto flex h-28 w-28 flex-col items-center justify-center rounded-[14px] bg-[#edf3f8] text-[#1e73b8]">
+              <div className="mx-auto flex h-28 w-28 flex-col items-center justify-center rounded-[14px] bg-[#eff3ef] text-[#2d7255]">
                 <FileText className="h-8 w-8" />
                 <span className="mt-1 max-w-[90px] truncate text-[11px] font-semibold">
                   {fileLabel || 'PDF'}
@@ -496,13 +496,13 @@ export function BillScannerModal({
               </div>
             )}
 
-            <div className="flex items-center justify-center gap-2.5 pt-2 text-[#172a3a]">
-              <Loader2 className="h-5 w-5 animate-spin text-[#1e73b8]" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-2.5 pt-2 text-[#20352d]">
+              <Loader2 className="h-5 w-5 animate-spin text-[#2d7255]" aria-hidden="true" />
               <span className="text-[14px] font-semibold">
                 Lendo valor, vencimento e categoria...
               </span>
             </div>
-            <p className="text-[12px] text-[#55697b]">
+            <p className="text-[12px] text-[#5a6b62]">
               Isso costuma levar apenas alguns segundos.
             </p>
           </div>
@@ -511,46 +511,46 @@ export function BillScannerModal({
         {/* STAGE 4: AUTO-REGISTERED CONFIRMATION */}
         {stage === 'registered' && savedTx && (
           <div className="space-y-4">
-            <div className="rounded-[14px] border border-[#b8dcf6] bg-[#eff6fd] p-4">
+            <div className="rounded-[14px] border border-[#cde0d3] bg-[#f2f8f4] p-4">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#52a8ea] text-white">
+                <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#2d7255] text-white">
                   <Check className="h-4 w-4 stroke-[2.5]" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-bold text-[#172a3a]">{savedTx.title}</p>
-                  <p className="mt-0.5 text-[12px] text-[#425668]">{summaryText}</p>
+                  <p className="text-[15px] font-bold text-[#20352d]">{savedTx.title}</p>
+                  <p className="mt-0.5 text-[12px] text-[#4c5e54]">{summaryText}</p>
                 </div>
-                <p className="shrink-0 font-mono text-[16px] font-bold tabular-nums text-[#172a3a]">
+                <p className="shrink-0 font-mono text-[16px] font-bold tabular-nums text-[#20352d]">
                   {savedTx.type === 'income' ? '+' : '-'}
                   {formatBRL(savedTx.amount)}
                 </p>
               </div>
 
-              <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#b8dcf6] pt-3 text-[12px]">
+              <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#cde0d3] pt-3 text-[12px]">
                 <div>
-                  <span className="text-[#55697b]">Categoria</span>
-                  <p className="font-semibold text-[#172a3a]">
+                  <span className="text-[#5a6b62]">Categoria</span>
+                  <p className="font-semibold text-[#20352d]">
                     {ALL_CATEGORIES[savedTx.category]?.label ?? savedTx.category}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[#55697b]">
+                  <span className="text-[#5a6b62]">
                     {savedTx.status === 'pending' ? 'Vencimento' : 'Data'}
                   </span>
-                  <p className="font-semibold text-[#172a3a]">{formatDateLong(savedTx.date)}</p>
+                  <p className="font-semibold text-[#20352d]">{formatDateLong(savedTx.date)}</p>
                 </div>
                 <div>
-                  <span className="text-[#55697b]">Forma</span>
-                  <p className="font-semibold text-[#172a3a]">
+                  <span className="text-[#5a6b62]">Forma</span>
+                  <p className="font-semibold text-[#20352d]">
                     {PAYMENT_METHOD_LABELS[savedTx.paymentMethod]}
                     {installmentCount > 1 ? ` · ${installmentCount}x lançadas` : ''}
                   </p>
                 </div>
                 <div>
-                  <span className="text-[#55697b]">Situação</span>
+                  <span className="text-[#5a6b62]">Situação</span>
                   <p
                     className={`font-semibold ${
-                      savedTx.status === 'pending' ? 'text-[#a65b25]' : 'text-[#165b94]'
+                      savedTx.status === 'pending' ? 'text-[#a65b25]' : 'text-[#205840]'
                     }`}
                   >
                     {savedTx.status === 'pending'
@@ -564,20 +564,20 @@ export function BillScannerModal({
             </div>
 
             {previewUrl && (
-              <div className="flex items-center gap-3 rounded-[12px] border border-[#e8f0f7] p-2.5">
+              <div className="flex items-center gap-3 rounded-[12px] border border-[#e9efe9] p-2.5">
                 <img
                   src={previewUrl}
                   alt="Miniatura da conta registrada"
                   className="h-14 w-14 shrink-0 rounded-[8px] object-cover"
                 />
-                <div className="min-w-0 flex-1 text-[12px] text-[#55697b]">
-                  <p className="truncate font-semibold text-[#172a3a]">{fileLabel}</p>
+                <div className="min-w-0 flex-1 text-[12px] text-[#5a6b62]">
+                  <p className="truncate font-semibold text-[#20352d]">{fileLabel}</p>
                   <p>Deseja corrigir algum campo lido na foto?</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStage('review')}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-[#d6e2ed] px-2.5 py-1.5 text-[12px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-[#dce4dc] px-2.5 py-1.5 text-[12px] font-semibold text-[#20352d] hover:bg-[#f5f7f3]"
                 >
                   <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                   Editar
@@ -589,7 +589,7 @@ export function BillScannerModal({
               <button
                 type="button"
                 onClick={resetScanner}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-[#d6e2ed] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#172a3a] hover:bg-[#f4f8fc]"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-[#dce4dc] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#20352d] hover:bg-[#f5f7f3]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Ler outra conta
@@ -597,7 +597,7 @@ export function BillScannerModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-[10px] bg-[#52a8ea] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#3791d6]"
+                className="flex-1 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#205840]"
               >
                 Concluir
               </button>
@@ -608,20 +608,20 @@ export function BillScannerModal({
         {/* STAGE 5: REVIEW / EDIT EXTRACTED FIELDS */}
         {stage === 'review' && extracted && (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 rounded-[12px] bg-[#eff6fd] p-3">
+            <div className="flex items-center gap-3 rounded-[12px] bg-[#f2f8f4] p-3">
               {previewUrl ? (
                 <img
                   src={previewUrl}
                   alt="Conta capturada"
-                  className="h-14 w-14 shrink-0 rounded-[8px] border border-[#d6e2ed] object-cover"
+                  className="h-14 w-14 shrink-0 rounded-[8px] border border-[#dce4dc] object-cover"
                 />
               ) : (
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[8px] bg-white text-[#1e73b8]">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[8px] bg-white text-[#2d7255]">
                   <FileText className="h-5 w-5" />
                 </div>
               )}
               <div className="min-w-0 text-[12px]">
-                <p className="font-semibold text-[#172a3a]">
+                <p className="font-semibold text-[#20352d]">
                   {confidence === 'low'
                     ? 'A foto ficou um pouco difícil de ler — confira os campos abaixo.'
                     : summaryText || 'Dados lidos da imagem.'}
@@ -629,7 +629,7 @@ export function BillScannerModal({
                 <button
                   type="button"
                   onClick={resetScanner}
-                  className="mt-1 font-semibold text-[#1e73b8] hover:underline"
+                  className="mt-1 font-semibold text-[#2d7255] hover:underline"
                 >
                   Tirar outra foto
                 </button>

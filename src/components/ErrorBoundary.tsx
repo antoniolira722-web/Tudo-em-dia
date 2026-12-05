@@ -30,8 +30,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   public render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#f4f8fc] p-6 text-[#172a3a]">
-          <div className="w-full max-w-md rounded-[18px] border border-[#d6e2ed] bg-white p-6 text-center">
+        <div className="flex min-h-screen items-center justify-center bg-[#f5f7f3] p-6 text-[#20352d]">
+          <div className="w-full max-w-md rounded-[18px] border border-[#dce4dc] bg-white p-6 text-center">
             <img
               src="/assets/aistudio/image_d09b9079.png"
               alt="Logo Tudo em Dia"
@@ -43,7 +43,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 ? 'Limite diário de sincronização atingido'
                 : 'Algo inesperado aconteceu'}
             </h1>
-            <p className="mt-2 text-[14px] text-[#55697b]">
+            <p className="mt-2 text-[14px] text-[#5a6b62]">
               {this.state.isQuotaError
                 ? 'A cota gratuita diária do banco em nuvem foi alcançada e renova amanhã automaticamente.'
                 : 'Recarregue a página para continuar usando o Tudo em Dia com segurança.'}
@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 rounded-[10px] bg-[#52a8ea] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#3791d6]"
+              className="mt-5 rounded-[10px] bg-[#2d7255] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#205840]"
             >
               Recarregar aplicativo
             </button>

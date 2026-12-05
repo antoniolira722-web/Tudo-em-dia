@@ -107,31 +107,31 @@ export function BudgetsGoalsView({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] lg:items-start">
       {/* Category monthly limits */}
-      <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
+      <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#172a3a]">
+            <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]">
               Limites mensais por categoria
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#55697b]">
+            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
               Total planejado:{' '}
-              <span className="font-mono font-semibold tabular-nums text-[#172a3a]">
+              <span className="font-mono font-semibold tabular-nums text-[#20352d]">
                 {formatBRL(totalBudget)}
               </span>{' '}
               · utilizado{' '}
-              <span className="font-mono font-semibold tabular-nums text-[#172a3a]">
+              <span className="font-mono font-semibold tabular-nums text-[#20352d]">
                 {formatPercent(totalPct)}
               </span>
             </p>
           </div>
         </div>
 
-        <div className="mt-5 divide-y divide-[#edf3f8]">
+        <div className="mt-5 divide-y divide-[#eff3ef]">
           {budgetRows.map((row) => {
             const isOver = row.limit > 0 && row.spent > row.limit;
             const isWarn = row.limit > 0 && row.pct >= 80 && !isOver;
             const barColor =
-              row.limit === 0 ? '#7a8e9f' : isOver ? '#a7433d' : isWarn ? '#a65b25' : '#52a8ea';
+              row.limit === 0 ? '#839289' : isOver ? '#a7433d' : isWarn ? '#a65b25' : '#2d7255';
             const statusLabel =
               row.limit === 0
                 ? 'Sem limite definido'
@@ -150,7 +150,7 @@ export function BudgetsGoalsView({
                       style={{ backgroundColor: EXPENSE_CATEGORIES[row.cat].color }}
                       aria-hidden="true"
                     />
-                    <span className="text-[14px] font-semibold text-[#172a3a]">{row.label}</span>
+                    <span className="text-[14px] font-semibold text-[#20352d]">{row.label}</span>
                     <span
                       className="text-[12px] font-medium"
                       style={{ color: barColor }}
@@ -174,25 +174,25 @@ export function BudgetsGoalsView({
                         value={editValue}
                         onChange={(e) => setEditValue(e.target.value)}
                         aria-label={`Novo limite para ${row.label}`}
-                        className="w-24 rounded-[8px] border border-[#52a8ea] px-2 py-1 font-mono text-[13px] tabular-nums text-[#172a3a] focus:outline-none"
+                        className="w-24 rounded-[8px] border border-[#2d7255] px-2 py-1 font-mono text-[13px] tabular-nums text-[#20352d] focus:outline-none"
                       />
                       <button
                         type="submit"
-                        className="rounded-[8px] bg-[#52a8ea] px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-[#3791d6]"
+                        className="rounded-[8px] bg-[#2d7255] px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-[#205840]"
                       >
                         Salvar
                       </button>
                     </form>
                   ) : (
                     <div className="flex items-center gap-3 text-[13px]">
-                      <span className="font-mono tabular-nums text-[#172a3a]">
+                      <span className="font-mono tabular-nums text-[#20352d]">
                         <strong>{formatBRL(row.spent)}</strong>{' '}
-                        <span className="text-[#55697b]">/ {formatBRL(row.limit)}</span>
+                        <span className="text-[#5a6b62]">/ {formatBRL(row.limit)}</span>
                       </span>
                       <button
                         type="button"
                         onClick={() => startEditing(row.cat, row.limit)}
-                        className="text-[12px] font-semibold text-[#1e73b8] hover:text-[#165b94] hover:underline"
+                        className="text-[12px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline"
                       >
                         Editar
                       </button>
@@ -200,7 +200,7 @@ export function BudgetsGoalsView({
                   )}
                 </div>
 
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#edf3f8]">
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#eff3ef]">
                   <div
                     className="h-full rounded-full transition-all duration-200"
                     style={{
@@ -216,20 +216,20 @@ export function BudgetsGoalsView({
       </section>
 
       {/* Savings goals */}
-      <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
+      <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#172a3a]">
+            <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]">
               Metas de economia
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#55697b]">
+            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
               Acompanhe quanto falta para cada objetivo pessoal.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setShowGoalForm((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-[9px] bg-[#e6f3fc] px-3 py-1.5 text-[12px] font-semibold text-[#165b94] transition-colors hover:bg-[#52a8ea] hover:text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 rounded-[9px] bg-[#e8f2eb] px-3 py-1.5 text-[12px] font-semibold text-[#205840] transition-colors hover:bg-[#2d7255] hover:text-white whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Nova meta
@@ -239,10 +239,10 @@ export function BudgetsGoalsView({
         {showGoalForm && (
           <form
             onSubmit={handleCreateGoal}
-            className="mt-4 space-y-3 border-b border-[#edf3f8] pb-5"
+            className="mt-4 space-y-3 border-b border-[#eff3ef] pb-5"
           >
             <div>
-              <label htmlFor="goal-title" className="mb-1 block text-[12px] font-semibold text-[#425668]">
+              <label htmlFor="goal-title" className="mb-1 block text-[12px] font-semibold text-[#4c5e54]">
                 Nome da meta
               </label>
               <input
@@ -251,12 +251,12 @@ export function BudgetsGoalsView({
                 value={goalTitle}
                 onChange={(e) => setGoalTitle(e.target.value)}
                 placeholder="Ex.: Reserva de emergência"
-                className="w-full rounded-[10px] border border-[#d6e2ed] px-3 py-2 text-[13px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                className="w-full rounded-[10px] border border-[#dce4dc] px-3 py-2 text-[13px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label htmlFor="goal-target" className="mb-1 block text-[12px] font-semibold text-[#425668]">
+                <label htmlFor="goal-target" className="mb-1 block text-[12px] font-semibold text-[#4c5e54]">
                   Objetivo (R$)
                 </label>
                 <input
@@ -266,11 +266,11 @@ export function BudgetsGoalsView({
                   value={goalTarget}
                   onChange={(e) => setGoalTarget(e.target.value)}
                   placeholder="5000"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3 py-2 font-mono text-[13px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3 py-2 font-mono text-[13px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="goal-current" className="mb-1 block text-[12px] font-semibold text-[#425668]">
+                <label htmlFor="goal-current" className="mb-1 block text-[12px] font-semibold text-[#4c5e54]">
                   Já guardado (R$)
                 </label>
                 <input
@@ -279,12 +279,12 @@ export function BudgetsGoalsView({
                   value={goalCurrent}
                   onChange={(e) => setGoalCurrent(e.target.value)}
                   placeholder="0"
-                  className="w-full rounded-[10px] border border-[#d6e2ed] px-3 py-2 font-mono text-[13px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                  className="w-full rounded-[10px] border border-[#dce4dc] px-3 py-2 font-mono text-[13px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
                 />
               </div>
             </div>
             <div>
-              <label htmlFor="goal-date" className="mb-1 block text-[12px] font-semibold text-[#425668]">
+              <label htmlFor="goal-date" className="mb-1 block text-[12px] font-semibold text-[#4c5e54]">
                 Prazo desejado
               </label>
               <input
@@ -293,20 +293,20 @@ export function BudgetsGoalsView({
                 required
                 value={goalDate}
                 onChange={(e) => setGoalDate(e.target.value)}
-                className="w-full rounded-[10px] border border-[#d6e2ed] px-3 py-2 text-[13px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
+                className="w-full rounded-[10px] border border-[#dce4dc] px-3 py-2 text-[13px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
               />
             </div>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setShowGoalForm(false)}
-                className="flex-1 rounded-[9px] border border-[#d6e2ed] py-2 text-[13px] font-semibold text-[#55697b]"
+                className="flex-1 rounded-[9px] border border-[#dce4dc] py-2 text-[13px] font-semibold text-[#5a6b62]"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="flex-1 rounded-[9px] bg-[#52a8ea] py-2 text-[13px] font-semibold text-white hover:bg-[#3791d6]"
+                className="flex-1 rounded-[9px] bg-[#2d7255] py-2 text-[13px] font-semibold text-white hover:bg-[#205840]"
               >
                 Criar meta
               </button>
@@ -315,14 +315,14 @@ export function BudgetsGoalsView({
         )}
 
         {goals.length === 0 ? (
-          <div className="mt-6 rounded-[12px] bg-[#f8fbfe] px-5 py-10 text-center">
-            <p className="text-[14px] font-semibold text-[#172a3a]">Nenhuma meta criada ainda</p>
-            <p className="mt-1 text-[13px] text-[#55697b]">
+          <div className="mt-6 rounded-[12px] bg-[#f8faf7] px-5 py-10 text-center">
+            <p className="text-[14px] font-semibold text-[#20352d]">Nenhuma meta criada ainda</p>
+            <p className="mt-1 text-[13px] text-[#5a6b62]">
               Defina um objetivo financeiro para acompanhar sua evolução aos poucos.
             </p>
           </div>
         ) : (
-          <div className="mt-5 divide-y divide-[#edf3f8]">
+          <div className="mt-5 divide-y divide-[#eff3ef]">
             {goals.map((goal) => {
               const pct = goal.targetAmount > 0 ? (goal.currentAmount / goal.targetAmount) * 100 : 0;
               const remaining = Math.max(0, goal.targetAmount - goal.currentAmount);
@@ -331,8 +331,8 @@ export function BudgetsGoalsView({
                 <div key={goal.id} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-[14px] font-bold text-[#172a3a]">{goal.title}</h3>
-                      <p className="mt-0.5 text-[12px] text-[#55697b]">
+                      <h3 className="text-[14px] font-bold text-[#20352d]">{goal.title}</h3>
+                      <p className="mt-0.5 text-[12px] text-[#5a6b62]">
                         Prazo: {formatDateShort(goal.targetDate)} ·{' '}
                         {remaining === 0
                           ? 'Meta concluída'
@@ -343,24 +343,24 @@ export function BudgetsGoalsView({
                       type="button"
                       onClick={() => onDeleteGoal(goal.id)}
                       aria-label={`Excluir meta ${goal.title}`}
-                      className="flex h-7 w-7 items-center justify-center rounded-[7px] text-[#7a8e9f] hover:bg-[#fdf0ef] hover:text-[#a7433d]"
+                      className="flex h-7 w-7 items-center justify-center rounded-[7px] text-[#839289] hover:bg-[#fdf0ef] hover:text-[#a7433d]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
 
                   <div className="mt-2.5 flex items-baseline justify-between text-[13px]">
-                    <span className="font-mono font-bold tabular-nums text-[#165b94]">
+                    <span className="font-mono font-bold tabular-nums text-[#205840]">
                       {formatBRL(goal.currentAmount)}
                     </span>
-                    <span className="font-mono text-[12px] tabular-nums text-[#55697b]">
+                    <span className="font-mono text-[12px] tabular-nums text-[#5a6b62]">
                       de {formatBRL(goal.targetAmount)} ({formatPercent(Math.min(100, pct))})
                     </span>
                   </div>
 
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#edf3f8]">
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#eff3ef]">
                     <div
-                      className="h-full rounded-full bg-[#52a8ea] transition-all duration-200"
+                      className="h-full rounded-full bg-[#2d7255] transition-all duration-200"
                       style={{ width: `${Math.min(100, pct)}%` }}
                     />
                   </div>
@@ -369,14 +369,14 @@ export function BudgetsGoalsView({
                     <button
                       type="button"
                       onClick={() => onContributeGoal(goal.id, 100)}
-                      className="rounded-[8px] border border-[#d6e2ed] bg-white px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#172a3a] transition-colors hover:bg-[#e6f3fc] hover:text-[#165b94]"
+                      className="rounded-[8px] border border-[#dce4dc] bg-white px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#20352d] transition-colors hover:bg-[#e8f2eb] hover:text-[#205840]"
                     >
                       + R$ 100
                     </button>
                     <button
                       type="button"
                       onClick={() => onContributeGoal(goal.id, 500)}
-                      className="rounded-[8px] border border-[#d6e2ed] bg-white px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#172a3a] transition-colors hover:bg-[#e6f3fc] hover:text-[#165b94]"
+                      className="rounded-[8px] border border-[#dce4dc] bg-white px-2.5 py-1 text-[12px] font-semibold tabular-nums text-[#20352d] transition-colors hover:bg-[#e8f2eb] hover:text-[#205840]"
                     >
                       + R$ 500
                     </button>
@@ -384,7 +384,7 @@ export function BudgetsGoalsView({
                       <button
                         type="button"
                         onClick={() => onContributeGoal(goal.id, -100)}
-                        className="rounded-[8px] px-2 py-1 text-[12px] font-medium tabular-nums text-[#55697b] hover:text-[#a7433d]"
+                        className="rounded-[8px] px-2 py-1 text-[12px] font-medium tabular-nums text-[#5a6b62] hover:text-[#a7433d]"
                       >
                         - R$ 100
                       </button>
