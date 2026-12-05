@@ -1,14 +1,16 @@
 import { Camera, Check, ChevronLeft, ChevronRight, Cloud, LogIn, Plus } from 'lucide-react';
-import { ChangeEvent, useMemo, useRef, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { AccountPanel } from './components/AccountPanel';
-import { AuthGate } from './components/AuthGate';
+import { AdminPanelView } from './components/AdminPanelView';
 import { BillScannerModal } from './components/BillScannerModal';
 import { BillsView } from './components/BillsView';
 import { BudgetsGoalsView } from './components/BudgetsGoalsView';
 import { BudgetComparisonChart } from './components/charts/BudgetComparisonChart';
 import { CashFlowChart } from './components/charts/CashFlowChart';
 import { CategoryDonutChart } from './components/charts/CategoryDonutChart';
+import { LandingPage } from './components/LandingPage';
 import { OfflineBanner } from './components/OfflineBanner';
+import { PlansView } from './components/PlansView';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { SummaryStrip } from './components/SummaryStrip';
 import { TransactionForm } from './components/TransactionForm';
@@ -39,6 +41,8 @@ import {
 export default function App() {
   const {
     user,
+    access,
+    billingSettings,
     authReady,
     profileReady,
     signingIn,
@@ -62,7 +66,6 @@ export default function App() {
     contributeGoal,
     deleteGoal,
     clearAllData,
-    restoreSampleData,
     syncLocalToCloud,
     importState,
   } = useFinanceStore({
@@ -76,6 +79,14 @@ export default function App() {
   const [includePending, setIncludePending] = useState<boolean>(true);
   const [categoryJump, setCategoryJump] = useState<CategoryId | 'all'>('all');
   const [guestMode, setGuestMode] = useState<boolean>(false);
+  const [showLandingPreview, setShowLandingPreview] = useState<boolean>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('pagina') === 'divulgacao';
+    } catch {
+      return false;
+    }
+  });
 
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
@@ -98,10 +109,98 @@ export default function App() {
     }, 3200);
   };
 
+  // Monthly scan counter for Free tier quota
+  const scanCountStorageKey = `tudo-em-dia-scans-${currentMonth}`;
+  const [monthScanCount, setMonthScanCount] = useState<number>(() => {
+    try {
+      const raw = Number.parseInt(localStorage.getItem(`tudo-em-dia-scans-${currentMonth}`) ?? '0', 10);
+      return Number.isFinite(raw) && raw > 0 ? raw : 0;
+    } catch {
+      return 0;
+    }
+  });
+
+  const incrementScanCount = () => {
+    setMonthScanCount((prev) => {
+      const next = prev + 1;
+      try {
+        localStorage.setItem(scanCountStorageKey, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  // Detect return from Stripe Checkout (?checkout=success&session_id=...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const checkoutState = params.get('checkout');
+    const sessionId = params.get('session_id');
+    if (!checkoutState) return;
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    if (checkoutState === 'canceled') {
+      setView('plans');
+      showFeedback('Checkout cancelado. Você pode assinar quando quiser.');
+      return;
+    }
+
+    if (checkoutState === 'success' && sessionId) {
+      setView('plans');
+      fetch('/api/billing/verify-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { paid?: boolean } | null) => {
+          if (data?.paid) {
+            showFeedback('Pagamento confirmado! Sua assinatura Pro está sendo ativada.');
+          } else {
+            showFeedback('Pagamento recebido. Aguardando confirmação da assinatura.');
+          }
+        })
+        .catch(() => {
+          showFeedback('Retorno do pagamento recebido.');
+        });
+    }
+  }, []);
+
+  const currentMonthTxCount = useMemo(
+    () => state.transactions.filter((t) => t.date.startsWith(currentMonth)).length,
+    [state.transactions, currentMonth],
+  );
+
+  const canCreateTransaction = (): boolean => {
+    if (access.isPro) return true;
+    if (currentMonthTxCount >= billingSettings.freeTxLimit) {
+      showFeedback(
+        `Limite de ${billingSettings.freeTxLimit} lançamentos/mês do plano gratuito atingido. Conheça o Plano Pro.`,
+      );
+      setView('plans');
+      return false;
+    }
+    return true;
+  };
+
+  const openScannerSafely = () => {
+    if (!access.isPro && monthScanCount >= billingSettings.freeScanLimit) {
+      showFeedback(
+        `Você atingiu o limite de ${billingSettings.freeScanLimit} fotos de contas/mês do plano gratuito. Conheça o Plano Pro.`,
+      );
+      setView('plans');
+      return;
+    }
+    setScannerOpen(true);
+  };
+
   const openNewModal = (
     type: TransactionType = 'expense',
     status: TransactionStatus = 'paid',
   ) => {
+    if (!canCreateTransaction()) return;
     setEditingTx(null);
     setModalDefaults({ type, status });
     setModalOpen(true);
@@ -117,6 +216,7 @@ export default function App() {
       updateTransaction(editingTx.id, data);
       showFeedback('Lançamento atualizado.');
     } else {
+      if (!canCreateTransaction()) return;
       addTransaction(data);
       showFeedback('Lançamento adicionado.');
     }
@@ -206,6 +306,8 @@ export default function App() {
     { id: 'transactions', label: 'Lançamentos' },
     { id: 'bills', label: 'Contas a pagar' },
     { id: 'budgets', label: 'Metas e limites' },
+    { id: 'plans', label: 'Planos' },
+    ...(access.isAdmin ? [{ id: 'admin' as AppView, label: 'Admin' }] : []),
   ];
 
   const renderQuickAddCard = (extraClassName: string) => (
@@ -223,7 +325,7 @@ export default function App() {
 
       <button
         type="button"
-        onClick={() => setScannerOpen(true)}
+        onClick={openScannerSafely}
         className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#cde0d3] bg-[#f2f8f4] px-3.5 py-2.5 text-[13px] font-semibold text-[#205840] transition-colors hover:bg-[#e8f2eb]"
       >
         <Camera className="h-4 w-4" aria-hidden="true" />
@@ -233,6 +335,7 @@ export default function App() {
       <TransactionForm
         compact
         onSubmit={(data) => {
+          if (!canCreateTransaction()) return;
           addTransaction(data);
           showFeedback('Lançamento registrado e gráficos atualizados.');
         }}
@@ -254,15 +357,29 @@ export default function App() {
     );
   }
 
-  if (!user && !guestMode) {
+  if ((!user && !guestMode) || showLandingPreview) {
     return (
       <>
         <OfflineBanner />
-        <AuthGate
+        <LandingPage
+          isSignedIn={Boolean(user)}
           signingIn={signingIn}
           authError={authError}
-          onSignInWithGoogle={() => void signInWithGoogle()}
-          onContinueLocal={() => setGuestMode(true)}
+          billingSettings={billingSettings}
+          onSignInWithGoogle={() => {
+            setShowLandingPreview(false);
+            void signInWithGoogle();
+          }}
+          onContinueLocal={() => {
+            setShowLandingPreview(false);
+            setGuestMode(true);
+          }}
+          onEnterApp={() => {
+            setShowLandingPreview(false);
+            if (window.location.search.includes('pagina=divulgacao')) {
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }
+          }}
         />
       </>
     );
@@ -294,10 +411,10 @@ export default function App() {
             </span>
           </button>
 
-          {/* Zone 2: 4 concise single-line nav links */}
+          {/* Zone 2: Concise single-line nav links */}
           <nav
             aria-label="Navegação principal"
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-6 md:flex"
           >
             {navItems.map((item) => {
               const active = view === item.id;
@@ -390,104 +507,106 @@ export default function App() {
         {/* Mobile-first Quick Add & Bill Photo card at the top of the app */}
         {view === 'overview' && renderQuickAddCard('mb-6 lg:hidden')}
 
-        {/* Welcome + Period Controls */}
-        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
-              <span className="font-semibold text-[#2d7255]">{formatTodayHeader()}</span>
-              <span aria-hidden="true" className="text-[#99a89f]">
-                ·
-              </span>
-              {user ? (
-                <span className="inline-flex items-center gap-1 font-medium text-[#455c4f]">
-                  <Cloud className="h-3.5 w-3.5 text-[#2d7255]" aria-hidden="true" />
-                  {isCloudMode ? 'Sincronizado na nuvem' : 'Conectando...'}
+        {/* Welcome + Period Controls (hidden on Plans and Admin views for clean focus) */}
+        {view !== 'plans' && view !== 'admin' && (
+          <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
+                <span className="font-semibold text-[#2d7255]">{formatTodayHeader()}</span>
+                <span aria-hidden="true" className="text-[#99a89f]">
+                  ·
                 </span>
-              ) : (
+                {user ? (
+                  <span className="inline-flex items-center gap-1 font-medium text-[#455c4f]">
+                    <Cloud className="h-3.5 w-3.5 text-[#2d7255]" aria-hidden="true" />
+                    {isCloudMode ? 'Sincronizado na nuvem' : 'Conectando...'}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void signInWithGoogle()}
+                    className="inline-flex items-center gap-1 font-semibold text-[#2d7255] hover:underline"
+                  >
+                    <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    Entrar para sincronizar na nuvem
+                  </button>
+                )}
+              </div>
+              <h1 className="mt-1 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[34px]">
+                Suas finanças, tudo em dia.
+              </h1>
+              <p className="mt-1.5 text-[15px] text-[#5a6b62]">
+                Veja para onde vai seu dinheiro, acompanhe vencimentos e planeje o mês com calma.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {view !== 'overview' && <PWAInstallButton />}
+              {/* Month selector */}
+              <div className="inline-flex items-center rounded-[10px] border border-[#dce4dc] bg-white p-1">
                 <button
                   type="button"
-                  onClick={() => void signInWithGoogle()}
-                  className="inline-flex items-center gap-1 font-semibold text-[#2d7255] hover:underline"
+                  onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))}
+                  aria-label="Mês anterior"
+                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
                 >
-                  <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-                  Entrar para sincronizar na nuvem
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <span className="min-w-[138px] px-2 text-center text-[13px] font-bold text-[#20352d] whitespace-nowrap">
+                  {formatMonthLong(selectedMonth)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))}
+                  aria-label="Próximo mês"
+                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              {selectedMonth !== currentMonth && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedMonth(currentMonth)}
+                  className="text-[13px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline whitespace-nowrap"
+                >
+                  Mês atual
                 </button>
               )}
-            </div>
-            <h1 className="mt-1 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[34px]">
-              Suas finanças, tudo em dia.
-            </h1>
-            <p className="mt-1.5 text-[15px] text-[#5a6b62]">
-              Veja para onde vai seu dinheiro, acompanhe vencimentos e planeje o mês com calma.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {view !== 'overview' && <PWAInstallButton />}
-            {/* Month selector */}
-            <div className="inline-flex items-center rounded-[10px] border border-[#dce4dc] bg-white p-1">
-              <button
-                type="button"
-                onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))}
-                aria-label="Mês anterior"
-                className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
+              {/* Realized vs Projected toggle */}
+              <div
+                className="inline-flex items-center gap-1 rounded-[10px] bg-[#e9efe9] p-1"
+                role="group"
+                aria-label="Escopo dos cálculos"
               >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="min-w-[138px] px-2 text-center text-[13px] font-bold text-[#20352d] whitespace-nowrap">
-                {formatMonthLong(selectedMonth)}
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))}
-                aria-label="Próximo mês"
-                className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-
-            {selectedMonth !== currentMonth && (
-              <button
-                type="button"
-                onClick={() => setSelectedMonth(currentMonth)}
-                className="text-[13px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline whitespace-nowrap"
-              >
-                Mês atual
-              </button>
-            )}
-
-            {/* Realized vs Projected toggle */}
-            <div
-              className="inline-flex items-center gap-1 rounded-[10px] bg-[#e9efe9] p-1"
-              role="group"
-              aria-label="Escopo dos cálculos"
-            >
-              <button
-                type="button"
-                onClick={() => setIncludePending(true)}
-                className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
-                  includePending
-                    ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                    : 'text-[#5a6b62] hover:text-[#20352d]'
-                }`}
-              >
-                Com pendentes
-              </button>
-              <button
-                type="button"
-                onClick={() => setIncludePending(false)}
-                className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
-                  !includePending
-                    ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                    : 'text-[#5a6b62] hover:text-[#20352d]'
-                }`}
-              >
-                Apenas pagos
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setIncludePending(true)}
+                  className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                    includePending
+                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                  }`}
+                >
+                  Com pendentes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIncludePending(false)}
+                  className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                    !includePending
+                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                  }`}
+                >
+                  Apenas pagos
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {cloudLoading && (
           <div className="mb-5 rounded-[12px] border border-[#dce4dc] bg-white px-4 py-3 text-[13px] text-[#5a6b62]">
@@ -539,6 +658,7 @@ export default function App() {
               <aside className="space-y-6">
                 <AccountPanel
                   user={user}
+                  access={access}
                   authReady={authReady}
                   signingIn={signingIn}
                   authError={authError}
@@ -555,6 +675,8 @@ export default function App() {
                       `${count} ${count === 1 ? 'lançamento enviado' : 'lançamentos enviados'} para sua conta na nuvem.`,
                     );
                   }}
+                  onOpenPlans={() => setView('plans')}
+                  onOpenAdmin={() => setView('admin')}
                 />
 
                 {/* Upcoming Bills compact panel */}
@@ -666,49 +788,38 @@ export default function App() {
                       onChange={handleImportJSON}
                       className="hidden"
                     />
-                    {state.transactions.length === 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void restoreSampleData().then(() =>
-                            showFeedback('Dados de demonstração carregados.'),
-                          );
-                        }}
-                        className="font-semibold text-[#205840] hover:underline"
-                      >
-                        Carregar exemplo
-                      </button>
-                    ) : !confirmClear ? (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmClear(true)}
-                        className="font-semibold text-[#a7433d] hover:underline"
-                      >
-                        Começar do zero
-                      </button>
-                    ) : (
-                      <span className="inline-flex items-center gap-2 font-semibold">
+                    {state.transactions.length > 0 &&
+                      (!confirmClear ? (
                         <button
                           type="button"
-                          onClick={() => {
-                            void clearAllData().then(() => {
-                              setConfirmClear(false);
-                              showFeedback('Todos os dados foram limpos.');
-                            });
-                          }}
-                          className="text-[#a7433d] underline"
+                          onClick={() => setConfirmClear(true)}
+                          className="font-semibold text-[#a7433d] hover:underline"
                         >
-                          Confirmar limpeza
+                          Limpar tudo
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmClear(false)}
-                          className="text-[#455c4f] hover:underline"
-                        >
-                          Cancelar
-                        </button>
-                      </span>
-                    )}
+                      ) : (
+                        <span className="inline-flex items-center gap-2 font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              void clearAllData().then(() => {
+                                setConfirmClear(false);
+                                showFeedback('Todos os dados foram limpos.');
+                              });
+                            }}
+                            className="text-[#a7433d] underline"
+                          >
+                            Confirmar limpeza
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmClear(false)}
+                            className="text-[#455c4f] hover:underline"
+                          >
+                            Cancelar
+                          </button>
+                        </span>
+                      ))}
                   </div>
                 </section>
               </aside>
@@ -748,7 +859,7 @@ export default function App() {
               showFeedback('Conta removida.');
             }}
             onAddBillClick={() => openNewModal('expense', 'pending')}
-            onScanBillClick={() => setScannerOpen(true)}
+            onScanBillClick={openScannerSafely}
           />
         )}
 
@@ -777,13 +888,45 @@ export default function App() {
             }}
           />
         )}
+
+        {view === 'plans' && (
+          <PlansView
+            user={user}
+            access={access}
+            billingSettings={billingSettings}
+            monthTxCount={currentMonthTxCount}
+            monthScanCount={monthScanCount}
+            onSignIn={() => void signInWithGoogle()}
+            onOpenAdmin={() => setView('admin')}
+            onNotify={showFeedback}
+          />
+        )}
+
+        {view === 'admin' && access.isAdmin && (
+          <AdminPanelView
+            adminEmail={user?.email ?? ''}
+            billingSettings={billingSettings}
+            onNotify={showFeedback}
+            onPreviewLanding={() => setShowLandingPreview(true)}
+          />
+        )}
       </main>
 
       <footer className="border-t border-[#e8efe8] py-6 text-center text-[12px] text-[#6d7c73]">
         <span>Tudo em Dia · Controle financeiro pessoal na nuvem e instalável no celular.</span>
-        <span className="mt-1 block text-[#5a6b62]">
-          Desenvolvido por <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
-        </span>
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#5a6b62]">
+          <span>
+            Desenvolvido por <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
+          </span>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            onClick={() => setShowLandingPreview(true)}
+            className="font-semibold text-[#2d7255] hover:underline"
+          >
+            Página de divulgação
+          </button>
+        </div>
       </footer>
 
       <TransactionModal
@@ -795,7 +938,7 @@ export default function App() {
         onSave={handleSaveModal}
         onSwitchToScanner={() => {
           setModalOpen(false);
-          setScannerOpen(true);
+          openScannerSafely();
         }}
       />
 
@@ -803,6 +946,7 @@ export default function App() {
         open={scannerOpen}
         onClose={() => setScannerOpen(false)}
         onAutoRegister={(data, extraInstallments) => {
+          incrementScanCount();
           const created = addTransaction(data);
           if (extraInstallments && extraInstallments.length > 0) {
             for (const inst of extraInstallments) {

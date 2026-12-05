@@ -287,6 +287,173 @@ async function startServer() {
     }
   });
 
+  const resolveSafeOrigin = (req) => {
+    const candidates = [process.env.APP_URL, req.headers.origin];
+    for (const raw of candidates) {
+      if (typeof raw === 'string' && raw.trim()) {
+        try {
+          const parsed = new URL(raw.trim());
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.origin;
+          }
+        } catch {
+          // ignore malformed origin
+        }
+      }
+    }
+    const host = req.headers.host || `localhost:${port}`;
+    return `https://${host}`;
+  };
+
+  app.get('/api/billing/status', (_req, res) => {
+    res.json({
+      stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_SECRET_KEY.trim()),
+    });
+  });
+
+  app.post('/api/billing/create-checkout', async (req, res) => {
+    try {
+      const stripeKey = process.env.STRIPE_SECRET_KEY ? process.env.STRIPE_SECRET_KEY.trim() : '';
+      if (!stripeKey) {
+        res.status(503).json({
+          stripeConfigured: false,
+          error:
+            'Checkout automático por cartão (Stripe) ainda não foi configurado no servidor. Utilize a opção Pix abaixo.',
+        });
+        return;
+      }
+
+      const { planCycle, userEmail, userId, amount } = req.body ?? {};
+      if (planCycle !== 'monthly' && planCycle !== 'annual') {
+        res.status(400).json({ error: 'Ciclo de plano inválido.' });
+        return;
+      }
+
+      if (
+        typeof userEmail !== 'string' ||
+        userEmail.length < 3 ||
+        userEmail.length > 150 ||
+        !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(userEmail.trim())
+      ) {
+        res.status(400).json({ error: 'E-mail de usuário inválido para cobrança.' });
+        return;
+      }
+
+      if (typeof userId !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(userId)) {
+        res.status(400).json({ error: 'Identificador de conta inválido.' });
+        return;
+      }
+
+      const origin = resolveSafeOrigin(req);
+      const priceId =
+        planCycle === 'annual'
+          ? (process.env.STRIPE_PRICE_ANNUAL || '').trim()
+          : (process.env.STRIPE_PRICE_MONTHLY || '').trim();
+
+      const fallbackBrl = planCycle === 'annual' ? 179 : 19.9;
+      const numericAmount =
+        typeof amount === 'number' && Number.isFinite(amount) && amount >= 1 && amount <= 10000
+          ? Math.round(amount * 100)
+          : Math.round(fallbackBrl * 100);
+
+      const params = new URLSearchParams();
+      params.set('mode', 'subscription');
+      params.set('customer_email', userEmail.trim().toLowerCase());
+      params.set('client_reference_id', userId);
+      params.set('success_url', `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`);
+      params.set('cancel_url', `${origin}/?checkout=canceled`);
+      params.set('metadata[userId]', userId);
+      params.set('metadata[planCycle]', planCycle);
+
+      if (priceId) {
+        params.set('line_items[0][price]', priceId);
+        params.set('line_items[0][quantity]', '1');
+      } else {
+        params.set('line_items[0][quantity]', '1');
+        params.set('line_items[0][price_data][currency]', 'brl');
+        params.set('line_items[0][price_data][unit_amount]', String(numericAmount));
+        params.set(
+          'line_items[0][price_data][product_data][name]',
+          planCycle === 'annual' ? 'Tudo em Dia Pro (Anual)' : 'Tudo em Dia Pro (Mensal)',
+        );
+        params.set(
+          'line_items[0][price_data][recurring][interval]',
+          planCycle === 'annual' ? 'year' : 'month',
+        );
+      }
+
+      const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${stripeKey}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: params.toString(),
+      });
+
+      const stripeJson = await stripeRes.json();
+      if (!stripeRes.ok || !stripeJson.url) {
+        console.error('Stripe checkout creation failed:', stripeJson?.error?.message);
+        res.status(502).json({
+          error: 'Não foi possível iniciar o checkout no Stripe agora. Tente via Pix ou novamente em instantes.',
+        });
+        return;
+      }
+
+      res.json({
+        checkoutUrl: stripeJson.url,
+        sessionId: stripeJson.id,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error('Billing checkout error:', message);
+      res.status(500).json({ error: 'Erro interno ao preparar a cobrança.' });
+    }
+  });
+
+  app.post('/api/billing/verify-session', async (req, res) => {
+    try {
+      const stripeKey = process.env.STRIPE_SECRET_KEY ? process.env.STRIPE_SECRET_KEY.trim() : '';
+      if (!stripeKey) {
+        res.status(503).json({ paid: false, error: 'Stripe não configurado no servidor.' });
+        return;
+      }
+
+      const { sessionId } = req.body ?? {};
+      if (typeof sessionId !== 'string' || !/^cs_(test|live)_[a-zA-Z0-9]+$/.test(sessionId)) {
+        res.status(400).json({ paid: false, error: 'Sessão de pagamento inválida.' });
+        return;
+      }
+
+      const stripeRes = await fetch(
+        `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${stripeKey}`,
+          },
+        },
+      );
+
+      const stripeJson = await stripeRes.json();
+      if (!stripeRes.ok) {
+        res.status(502).json({ paid: false, error: 'Não foi possível verificar o pagamento.' });
+        return;
+      }
+
+      res.json({
+        paid: stripeJson.payment_status === 'paid' && stripeJson.status === 'complete',
+        planCycle: stripeJson.metadata?.planCycle === 'annual' ? 'annual' : 'monthly',
+        amountTotal: typeof stripeJson.amount_total === 'number' ? stripeJson.amount_total / 100 : 0,
+        customerEmail: stripeJson.customer_email ?? '',
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error('Billing verify error:', message);
+      res.status(500).json({ paid: false, error: 'Erro ao validar a sessão de pagamento.' });
+    }
+  });
+
   const distPath = path.resolve(__dirname, 'dist');
   app.use(express.static(distPath));
   app.get('*', (_req, res) => {

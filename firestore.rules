@@ -14,11 +14,20 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
     }
 
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email.lower() == 'antoniolira722@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
     }
 
     function isValidId(id) {
@@ -37,23 +46,137 @@ service cloud.firestore {
       return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
     }
 
+    function isValidOptionalDateString(val) {
+      return val is string && (val.size() == 0 || isValidDateString(val));
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 3 && val.size() <= 150 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
     function userProfileExists(userId) {
       return exists(/databases/$(database)/documents/users/$(userId));
     }
 
-    // Validation Blueprint: UserProfile
-    function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'displayName', 'plan', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'plan', 'createdAt', 'updatedAt'])
+    // Validation Blueprint: AdminRecord
+    function isValidAdminRecord(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
         && data.uid is string
         && isValidId(data.uid)
-        && data.uid == request.auth.uid
+        && data.uid == adminId
+        && isValidEmail(data.email)
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: BillingSettings
+    function isValidBillingSettings(data) {
+      return data.keys().hasAll([
+          'monthlyPrice', 'annualPrice', 'pixKey', 'pixBeneficiary',
+          'supportContact', 'freeTxLimit', 'freeScanLimit', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'monthlyPrice', 'annualPrice', 'pixKey', 'pixBeneficiary',
+          'supportContact', 'freeTxLimit', 'freeScanLimit', 'updatedAt'
+        ])
+        && data.monthlyPrice is number
+        && data.monthlyPrice >= 0
+        && data.monthlyPrice <= 100000
+        && data.annualPrice is number
+        && data.annualPrice >= 0
+        && data.annualPrice <= 1000000
+        && data.pixKey is string
+        && data.pixKey.size() <= 120
+        && data.pixBeneficiary is string
+        && data.pixBeneficiary.size() <= 100
+        && data.supportContact is string
+        && data.supportContact.size() <= 120
+        && data.freeTxLimit is number
+        && data.freeTxLimit >= 1
+        && data.freeTxLimit <= 10000
+        && data.freeScanLimit is number
+        && data.freeScanLimit >= 0
+        && data.freeScanLimit <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'plan', 'accessStatus',
+          'billingCycle', 'compedNote', 'expiresAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'plan', 'accessStatus',
+          'billingCycle', 'compedNote', 'expiresAt', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
         && data.uid == userId
         && data.displayName is string
         && data.displayName.size() >= 1
         && data.displayName.size() <= 100
+        && isValidEmail(data.email)
         && data.plan is string
         && data.plan in ['free', 'pro']
+        && data.accessStatus is string
+        && data.accessStatus in ['free', 'active', 'comped', 'pending_payment', 'canceled']
+        && data.billingCycle is string
+        && data.billingCycle in ['none', 'monthly', 'annual', 'lifetime']
+        && data.compedNote is string
+        && data.compedNote.size() <= 160
+        && isValidOptionalDateString(data.expiresAt)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: CompedInvite
+    function isValidCompedInvite(data) {
+      return data.keys().hasAll([
+          'email', 'note', 'expiresAt', 'active', 'grantedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'email', 'note', 'expiresAt', 'active', 'grantedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidEmail(data.email)
+        && data.note is string
+        && data.note.size() <= 160
+        && isValidOptionalDateString(data.expiresAt)
+        && data.active is bool
+        && isValidEmail(data.grantedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SubscriptionRequest
+    function isValidSubscriptionRequest(data) {
+      return data.keys().hasAll([
+          'userId', 'userEmail', 'userName', 'planCycle', 'amount',
+          'paymentMethod', 'payerNote', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'userEmail', 'userName', 'planCycle', 'amount',
+          'paymentMethod', 'payerNote', 'status', 'adminNote', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && isValidId(data.userId)
+        && isValidEmail(data.userEmail)
+        && data.userName is string
+        && data.userName.size() >= 1
+        && data.userName.size() <= 100
+        && data.planCycle is string
+        && data.planCycle in ['monthly', 'annual']
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 1000000
+        && data.paymentMethod is string
+        && data.paymentMethod in ['pix', 'stripe']
+        && data.payerNote is string
+        && data.payerNote.size() <= 200
+        && data.status is string
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.adminNote is string
+        && data.adminNote.size() <= 160
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -151,31 +274,153 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Collection: /admins/{adminId}
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminRecord(incoming(), adminId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+
+    // Collection: /app_settings/{settingId}
+    match /app_settings/{settingId} {
+      allow get: if isSignedIn() && settingId == 'billing';
+      allow list: if false;
+      allow create: if isAdmin()
+        && settingId == 'billing'
+        && isValidBillingSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && settingId == 'billing'
+        && isValidBillingSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Collection: /comped_invites/{inviteId}
+    match /comped_invites/{inviteId} {
+      allow get: if isVerifiedUser()
+        && isValidId(inviteId)
+        && (isAdmin() || existing().email == request.auth.token.email.lower());
+
+      allow list: if isVerifiedUser()
+        && (isAdmin() || existing().email == request.auth.token.email.lower());
+
+      allow create: if isAdmin()
+        && isValidId(inviteId)
+        && isValidCompedInvite(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(inviteId)
+        && isValidCompedInvite(incoming())
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['note', 'expiresAt', 'active', 'grantedBy', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(inviteId);
+    }
+
+    // Collection: /subscription_requests/{requestId}
+    match /subscription_requests/{requestId} {
+      allow get: if isVerifiedUser()
+        && isValidId(requestId)
+        && (isAdmin() || existing().userId == request.auth.uid);
+
+      allow list: if isVerifiedUser()
+        && (isAdmin() || existing().userId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(requestId)
+        && isValidSubscriptionRequest(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().userEmail == request.auth.token.email.lower()
+        && incoming().status == 'pending'
+        && incoming().adminNote == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && userProfileExists(request.auth.uid);
+
+      allow update: if isAdmin()
+        && isValidId(requestId)
+        && isValidSubscriptionRequest(incoming())
+        && incoming().userId == existing().userId
+        && incoming().userEmail == existing().userEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
     // Collection: /users/{userId}
     match /users/{userId} {
-      allow list: if false;
+      allow list: if isAdmin();
 
       allow get: if isSignedIn()
         && isValidId(userId)
-        && isOwner(userId);
+        && (isOwner(userId) || isAdmin());
 
       allow create: if isVerifiedUser()
         && isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
+        && incoming().email == request.auth.token.email.lower()
         && incoming().plan == 'free'
+        && incoming().accessStatus == 'free'
+        && incoming().billingCycle == 'none'
+        && incoming().compedNote == ''
+        && incoming().expiresAt == ''
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
       allow update: if isVerifiedUser()
         && isValidId(userId)
-        && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
-        && incoming().plan == existing().plan
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+        && (
+          // Tier 1: Admin managing plan, subscription status, or complimentary (brinde) access
+          (
+            isAdmin()
+            && (!('email' in existing()) || incoming().email == existing().email)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'plan', 'accessStatus', 'billingCycle', 'compedNote', 'expiresAt', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2a: Owner updating display name only
+          (
+            isOwner(userId)
+            && incoming().email == existing().email
+            && incoming().plan == existing().plan
+            && incoming().accessStatus == existing().accessStatus
+            && incoming().billingCycle == existing().billingCycle
+            && incoming().compedNote == existing().compedNote
+            && incoming().expiresAt == existing().expiresAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          ) ||
+          // Tier 2b: One-time schema migration for pre-existing v1 user docs missing subscription fields
+          (
+            isOwner(userId)
+            && !('accessStatus' in existing())
+            && incoming().email == request.auth.token.email.lower()
+            && incoming().plan == existing().plan
+            && incoming().accessStatus == 'free'
+            && incoming().billingCycle == 'none'
+            && incoming().compedNote == ''
+            && incoming().expiresAt == ''
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'email', 'accessStatus', 'billingCycle', 'compedNote', 'expiresAt', 'updatedAt'
+            ])
+          )
+        );
 
       allow delete: if false;
 

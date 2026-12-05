@@ -1,8 +1,79 @@
 {
   "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator lookup document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "BillingSettings": {
+      "title": "BillingSettings",
+      "description": "Global plans pricing, Pix key, and free-tier quotas controlled by the admin.",
+      "type": "object",
+      "properties": {
+        "monthlyPrice": {
+          "type": "number"
+        },
+        "annualPrice": {
+          "type": "number"
+        },
+        "pixKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "pixBeneficiary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "supportContact": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "freeTxLimit": {
+          "type": "number"
+        },
+        "freeScanLimit": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "monthlyPrice",
+        "annualPrice",
+        "pixKey",
+        "pixBeneficiary",
+        "supportContact",
+        "freeTxLimit",
+        "freeScanLimit",
+        "updatedAt"
+      ]
+    },
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Private profile document for an authenticated Tudo em Dia user.",
+      "description": "Private profile and subscription/complimentary access record for an authenticated Tudo em Dia user.",
       "type": "object",
       "properties": {
         "uid": {
@@ -16,9 +87,32 @@
           "minLength": 1,
           "maxLength": 100
         },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
         "plan": {
           "type": "string",
           "enum": ["free", "pro"]
+        },
+        "accessStatus": {
+          "type": "string",
+          "enum": ["free", "active", "comped", "pending_payment", "canceled"]
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["none", "monthly", "annual", "lifetime"]
+        },
+        "compedNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "expiresAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
         },
         "createdAt": {
           "type": "string",
@@ -29,7 +123,134 @@
           "format": "date-time"
         }
       },
-      "required": ["uid", "displayName", "plan", "createdAt", "updatedAt"]
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "plan",
+        "accessStatus",
+        "billingCycle",
+        "compedNote",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompedInvite": {
+      "title": "CompedInvite",
+      "description": "Admin-approved complimentary (brinde) access pre-granted by email.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "expiresAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "note",
+        "expiresAt",
+        "active",
+        "grantedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "User subscription payment request (Pix or Stripe) pending or resolved by admin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "planCycle": {
+          "type": "string",
+          "enum": ["monthly", "annual"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "stripe"]
+        },
+        "payerNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "userName",
+        "planCycle",
+        "amount",
+        "paymentMethod",
+        "payerNote",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
     },
     "Transaction": {
       "title": "Transaction",
@@ -198,9 +419,25 @@
     }
   },
   "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin lookup collection."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BillingSettings" },
+      "description": "Global billing configuration (plans pricing, Pix key, free limits) managed by admin."
+    },
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Private profile and subscription tier metadata for each user."
+      "description": "Private profile and subscription/brinde access state for each user."
+    },
+    "/comped_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/CompedInvite" },
+      "description": "Admin-approved complimentary (brinde) access invites keyed by ID and matched by verified email."
+    },
+    "/subscription_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRequest" },
+      "description": "User subscription payment/activation requests reviewed by admin."
     },
     "/users/{userId}/transactions/{transactionId}": {
       "schema": { "$ref": "#/entities/Transaction" },

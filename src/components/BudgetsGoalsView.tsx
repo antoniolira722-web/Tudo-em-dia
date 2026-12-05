@@ -130,12 +130,16 @@ export function BudgetsGoalsView({
           {budgetRows.map((row) => {
             const isOver = row.limit > 0 && row.spent > row.limit;
             const isWarn = row.limit > 0 && row.pct >= 80 && !isOver;
-            const barColor = isOver ? '#a7433d' : isWarn ? '#a65b25' : '#2d7255';
-            const statusLabel = isOver
-              ? 'Acima do limite'
-              : isWarn
-                ? 'Próximo do limite'
-                : 'No limite';
+            const barColor =
+              row.limit === 0 ? '#839289' : isOver ? '#a7433d' : isWarn ? '#a65b25' : '#2d7255';
+            const statusLabel =
+              row.limit === 0
+                ? 'Sem limite definido'
+                : isOver
+                  ? 'Acima do limite'
+                  : isWarn
+                    ? 'Próximo do limite'
+                    : 'No limite';
 
             return (
               <div key={row.cat} className="py-3.5 first:pt-0 last:pb-0">

@@ -1,10 +1,21 @@
-import { Cloud, CloudOff, LogIn, LogOut, UploadCloud } from 'lucide-react';
+import {
+  Cloud,
+  CloudOff,
+  Gift,
+  LogIn,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+  UploadCloud,
+} from 'lucide-react';
 import { User } from 'firebase/auth';
 import { useState } from 'react';
+import { EffectiveAccess } from '../types/subscription';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface AccountPanelProps {
   user: User | null;
+  access: EffectiveAccess;
   authReady: boolean;
   signingIn: boolean;
   authError: string | null;
@@ -14,10 +25,13 @@ interface AccountPanelProps {
   onSignIn: () => void;
   onSignOut: () => void;
   onSyncLocalToCloud: () => Promise<void>;
+  onOpenPlans: () => void;
+  onOpenAdmin: () => void;
 }
 
 export function AccountPanel({
   user,
+  access,
   authReady,
   signingIn,
   authError,
@@ -27,6 +41,8 @@ export function AccountPanel({
   onSignIn,
   onSignOut,
   onSyncLocalToCloud,
+  onOpenPlans,
+  onOpenAdmin,
 }: AccountPanelProps) {
   const [migrating, setMigrating] = useState(false);
 
@@ -53,6 +69,18 @@ export function AccountPanel({
               <p className="mt-0.5 flex items-center gap-1.5 text-[12px] font-medium text-[#205840]">
                 <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {isCloudMode ? 'Sincronizado na nuvem' : 'Conectando à nuvem...'}
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-[#5a6b62]">
+                {access.isAdmin ? (
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                ) : access.isComped ? (
+                  <Gift className="h-3.5 w-3.5 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                ) : (
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                )}
+                <span className={access.isPro ? 'text-[#205840]' : 'text-[#5a6b62]'}>
+                  {access.tierLabel}
+                </span>
               </p>
             </div>
             <button
@@ -84,6 +112,25 @@ export function AccountPanel({
           )}
 
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            {access.isAdmin ? (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#20352d] px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#2d7255] whitespace-nowrap"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Painel Admin
+              </button>
+            ) : !access.isPro ? (
+              <button
+                type="button"
+                onClick={onOpenPlans}
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#2d7255] px-3 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-[#205840] whitespace-nowrap"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Conhecer Plano Pro
+              </button>
+            ) : null}
             <PWAInstallButton />
           </div>
         </div>

@@ -22,7 +22,7 @@ export type IncomeCategoryId =
 
 export type CategoryId = ExpenseCategoryId | IncomeCategoryId;
 
-export type AppView = 'overview' | 'transactions' | 'bills' | 'budgets';
+export type AppView = 'overview' | 'transactions' | 'bills' | 'budgets' | 'plans' | 'admin';
 
 export interface Transaction {
   id: string;

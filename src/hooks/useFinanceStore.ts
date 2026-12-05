@@ -12,7 +12,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
-import { createDefaultBudgets, createSeedData } from '../data/seedData';
+import { createDefaultBudgets, createEmptyState } from '../data/seedData';
 import { OperationType, db, handleFirestoreError } from '../firebase';
 import {
   CategoryBudget,
@@ -26,9 +26,11 @@ import {
   SavingsGoal,
   Transaction,
 } from '../types/finance';
-import { getCurrentMonthKey, getTodayISO, shiftMonthKey } from '../utils/format';
+import { getTodayISO } from '../utils/format';
 
-const STORAGE_KEY = 'tudo-em-dia-financas-v1';
+const LEGACY_STORAGE_KEY = 'tudo-em-dia-financas-v1';
+const STORAGE_KEY = 'tudo-em-dia-financas-v2';
+const LEGACY_DEMO_GOAL_IDS = new Set(['goal-1', 'goal-2', 'goal-3']);
 
 function generateSafeId(prefix: string): string {
   const raw =
@@ -77,10 +79,30 @@ function loadLocalState(): FinanceState {
         };
       }
     }
+
+    // One-time cleanup of legacy storage: keep only real user entries, discard old seed examples
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      const parsed = JSON.parse(legacyRaw) as Partial<FinanceState>;
+      const realTransactions = Array.isArray(parsed.transactions)
+        ? parsed.transactions.filter(
+            (tx) => typeof tx?.id === 'string' && !tx.id.startsWith('seed-') && !tx.id.startsWith('demo-'),
+          )
+        : [];
+      const realGoals = Array.isArray(parsed.goals)
+        ? parsed.goals.filter((g) => typeof g?.id === 'string' && !LEGACY_DEMO_GOAL_IDS.has(g.id))
+        : [];
+      return {
+        transactions: realTransactions,
+        budgets: createDefaultBudgets(),
+        goals: realGoals,
+      };
+    }
   } catch {
-    // Fallback to seed data if localStorage is unavailable
+    // Fallback to empty state if localStorage is unavailable
   }
-  return createSeedData();
+  return createEmptyState();
 }
 
 interface UseFinanceStoreOptions {
@@ -497,119 +519,7 @@ export function useFinanceStore({ userId, cloudReady }: UseFinanceStoreOptions) 
     }
   }, [isCloudMode, userId, cloudTransactions, cloudBudgets, cloudGoals]);
 
-  // Explicit user-triggered sample seed (kept <= 8 docs in cloud for quota efficiency)
-  const restoreSampleData = useCallback(async () => {
-    if (isCloudMode && userId) {
-      const mk = getCurrentMonthKey();
-      const prevMk = shiftMonthKey(mk, -1);
-      const today = getTodayISO();
-      const batch = writeBatch(db);
-
-      const sampleTxs: Omit<Transaction, 'id'>[] = [
-        {
-          title: 'Salário mensal',
-          type: 'income',
-          amount: 6450,
-          category: 'salario',
-          date: `${mk}-05`,
-          status: 'paid',
-          paymentMethod: 'transfer',
-          recurring: true,
-        },
-        {
-          title: 'Aluguel e condomínio',
-          type: 'expense',
-          amount: 1650,
-          category: 'moradia',
-          date: `${mk}-06`,
-          status: 'paid',
-          paymentMethod: 'boleto',
-          recurring: true,
-        },
-        {
-          title: 'Supermercado do mês',
-          type: 'expense',
-          amount: 685.4,
-          category: 'alimentacao',
-          date: today,
-          status: 'paid',
-          paymentMethod: 'debit',
-          recurring: false,
-        },
-        {
-          title: 'Conta de energia elétrica',
-          type: 'expense',
-          amount: 218.4,
-          category: 'moradia',
-          date: today,
-          status: 'pending',
-          paymentMethod: 'boleto',
-          recurring: true,
-        },
-        {
-          title: 'Combustível e transporte',
-          type: 'expense',
-          amount: 290,
-          category: 'transporte',
-          date: today,
-          status: 'paid',
-          paymentMethod: 'credit',
-          recurring: false,
-        },
-        {
-          title: 'Salário mês anterior',
-          type: 'income',
-          amount: 6450,
-          category: 'salario',
-          date: `${prevMk}-05`,
-          status: 'paid',
-          paymentMethod: 'transfer',
-          recurring: true,
-        },
-        {
-          title: 'Despesas gerais mês anterior',
-          type: 'expense',
-          amount: 4120,
-          category: 'moradia',
-          date: `${prevMk}-15`,
-          status: 'paid',
-          paymentMethod: 'boleto',
-          recurring: false,
-        },
-      ];
-
-      for (const tx of sampleTxs) {
-        const id = generateSafeId('demo');
-        batch.set(doc(db, 'users', userId, 'transactions', id), {
-          userId,
-          ...tx,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      }
-
-      const goalId = generateSafeId('goal');
-      batch.set(doc(db, 'users', userId, 'goals', goalId), {
-        userId,
-        title: 'Reserva de emergência',
-        targetAmount: 18000,
-        currentAmount: 6500,
-        targetDate: `${shiftMonthKey(mk, 6)}-15`,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-
-      try {
-        await batch.commit();
-      } catch (error) {
-        handleFirestoreError(error, OperationType.WRITE, `users/${userId}/transactions`);
-      }
-    } else {
-      setLocalState(createSeedData());
-    }
-  }, [isCloudMode, userId]);
-
-  // Migrate local non-seed or existing local transactions into cloud on explicit user click
+  // Migrate local existing transactions into cloud on explicit user click
   const syncLocalToCloud = useCallback(async () => {
     if (!isCloudMode || !userId) return 0;
     const toUpload = localState.transactions.slice(0, 120);
@@ -708,7 +618,6 @@ export function useFinanceStore({ userId, cloudReady }: UseFinanceStoreOptions) 
     contributeGoal,
     deleteGoal,
     clearAllData,
-    restoreSampleData,
     syncLocalToCloud,
     importState,
   };

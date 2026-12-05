@@ -89,11 +89,13 @@ export function BudgetComparisonChart({
             Orçamento vs. gasto por categoria
           </h2>
           <p className="mt-0.5 text-[13px] text-[#5a6b62]">
-            {overCount > 0
-              ? `${overCount} ${overCount === 1 ? 'categoria acima' : 'categorias acima'} do planejado neste mês`
-              : warningCount > 0
-                ? `${warningCount} ${warningCount === 1 ? 'categoria próxima' : 'categorias próximas'} do limite mensal`
-                : 'Todas as categorias estão dentro do limite planejado'}
+            {rows.length === 0
+              ? 'Defina seus próprios limites mensais quando quiser acompanhar seu orçamento'
+              : overCount > 0
+                ? `${overCount} ${overCount === 1 ? 'categoria acima' : 'categorias acima'} do planejado neste mês`
+                : warningCount > 0
+                  ? `${warningCount} ${warningCount === 1 ? 'categoria próxima' : 'categorias próximas'} do limite mensal`
+                  : 'Todas as categorias estão dentro do limite planejado'}
           </p>
         </div>
 
@@ -103,39 +105,50 @@ export function BudgetComparisonChart({
             onClick={onOpenBudgets}
             className="text-[13px] font-semibold text-[#2d7255] underline-offset-4 hover:text-[#205840] hover:underline whitespace-nowrap shrink-0"
           >
-            Ajustar limites
+            {rows.length === 0 ? 'Definir limites' : 'Ajustar limites'}
           </button>
         )}
       </div>
 
-      {/* Inline legend */}
-      <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#5a6b62]">
-        <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#dfe7e1]" aria-hidden="true" />
-          Limite planejado
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2d7255]" aria-hidden="true" />
-          No limite
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#a65b25]" aria-hidden="true" />
-          Atenção (80%+)
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-[3px] bg-[#a7433d]" aria-hidden="true" />
-          Acima do limite
-        </span>
-      </div>
+      {rows.length === 0 ? (
+        <div className="mt-5 rounded-[12px] bg-[#f8faf7] px-5 py-10 text-center">
+          <p className="text-[14px] font-semibold text-[#20352d]">
+            Nenhum limite mensal definido ainda
+          </p>
+          <p className="mt-1 text-[13px] text-[#5a6b62]">
+            Quando você configurar limites na aba Metas e limites, o comparativo aparecerá aqui.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Inline legend */}
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#5a6b62]">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#dfe7e1]" aria-hidden="true" />
+              Limite planejado
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2d7255]" aria-hidden="true" />
+              No limite
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#a65b25]" aria-hidden="true" />
+              Atenção (80%+)
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#a7433d]" aria-hidden="true" />
+              Acima do limite
+            </span>
+          </div>
 
-      <div className="mt-4 h-[290px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={rows}
-            layout="vertical"
-            margin={{ top: 4, right: 16, left: 6, bottom: 4 }}
-            barGap={3}
-          >
+          <div className="mt-4 h-[290px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={rows}
+                layout="vertical"
+                margin={{ top: 4, right: 16, left: 6, bottom: 4 }}
+                barGap={3}
+              >
             <CartesianGrid strokeDasharray="3 3" stroke="#edf1ed" horizontal={false} />
             <XAxis
               type="number"
@@ -216,9 +229,11 @@ export function BudgetComparisonChart({
                 <Cell key={row.category} fill={row.barColor} />
               ))}
             </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </>
+      )}
     </section>
   );
 }

@@ -1,23 +1,23 @@
-# Tudo em Dia — Firestore Security Specification
+# Security Specification — Tudo em Dia (Plans, Billing & Admin RBAC)
 
 ## 1. Data Invariants
-1. **Strict Ownership**: Every document under `/users/{userId}` and its subcollections (`transactions`, `budgets`, `goals`) belongs exclusively to `userId` and must store `uid == request.auth.uid` (on profile) or `userId == request.auth.uid` (on subcollection docs).
-2. **Master Gate**: No `transaction`, `budget`, or `goal` document can be created or updated unless the parent `/users/{userId}` profile document exists.
-3. **No Self-Privilege / Plan Escalation**: Users can only create their profile with `plan == "free"` and are strictly forbidden from modifying `plan` via client SDK updates.
-4. **Immutable Ownership & Timestamps**: `uid`, `userId`, and `createdAt` are immutable after creation; `createdAt` must equal `request.time` on create and `updatedAt` must equal `request.time` on both create and update.
-5. **Bounded Types & Strict Keys**: Every document enforces exact allowed keys (`hasAll` + `hasOnly` on create, `affectedKeys().hasOnly(...)` on update), strict string lengths, enum validation, ISO date format `^\d{4}-\d{2}-\d{2}$`, and numeric bounds (`amount > 0`, `limit >= 0`).
-6. **Zero PII Exposure**: Listing `/users` is completely forbidden (`allow list: if false`); `get` on `/users/{userId}` requires `request.auth.uid == userId`.
+1. **Bootstrapped Admin Only**: Only verified `antoniolira722@gmail.com` or an existing `/admins/{uid}` document can perform admin operations (listing all users, approving/revoking complimentary access, approving subscription requests, updating billing settings).
+2. **No Self-Upgrade**: A regular user can create `/users/{uid}` ONLY with `plan: 'free'`, `accessStatus: 'free'`, `billingCycle: 'none'`, `compedNote: ''`, `expiresAt: ''`, and CANNOT modify any subscription/brinde field on update.
+3. **PII Isolation**: User emails on `/users/{uid}`, `/comped_invites/{inviteId}`, and `/subscription_requests/{requestId}` are readable strictly by the owning verified user (`isOwner` / matching verified email) or `isAdmin()`.
+4. **Master Gate on Subcollections**: Transactions, budgets, and goals require `userProfileExists(userId)` and strict `userId == request.auth.uid`.
+5. **Terminal State Protection**: Subscription requests created by users MUST start with `status: 'pending'` and `adminNote: ''`; only `isAdmin()` can transition requests to `'approved'` or `'rejected'`.
+6. **Temporal Integrity**: All `createdAt` (on create) and `updatedAt` (on create/update) fields MUST equal `request.time`.
 
-## 2. The "Dirty Dozen" Adversarial Payloads (All Must Fail with PERMISSION_DENIED)
-1. **Cross-user read**: Authenticated user `alice` tries to `get` `/users/bob/transactions/tx1`.
-2. **Blanket user list**: Authenticated user `alice` tries to `list` `/users`.
-3. **Plan self-upgrade on create**: `alice` tries to create `/users/alice` with `{ plan: "pro", ... }`.
-4. **Plan self-upgrade on update**: `alice` tries to update `/users/alice` changing `plan` from `"free"` to `"pro"`.
-5. **Shadow field injection**: `alice` creates a transaction with extra ghost key `{ isAdmin: true }`.
-6. **Identity spoofing**: `alice` creates `/users/alice/transactions/t1` with `{ userId: "bob" }`.
-7. **Unverified email write**: Authenticated user with `email_verified: false` tries to create a transaction.
-8. **Orphan subcollection write**: `alice` tries to create `/users/alice/transactions/t1` before `/users/alice` exists.
-9. **Resource poisoning (oversized string)**: `alice` creates a transaction with a 200-character `title` (limit is 80).
-10. **Path ID poisoning**: `alice` creates `/users/alice/transactions/bad..id$with%chars`.
-11. **Backdated timestamp tampering**: `alice` creates a transaction with client-supplied `createdAt` != `request.time`.
-12. **Negative/invalid value poisoning**: `alice` updates a transaction setting `amount: -500` or `status: "hacked"`.
+## 2. The "Dirty Dozen" Payloads (Expected: PERMISSION_DENIED)
+1. **Self-Upgrade on Create**: Non-admin creates `/users/{uid}` with `plan: 'pro'`, `accessStatus: 'comped'`.
+2. **Self-Upgrade on Update**: Non-admin updates `/users/{uid}` changing `plan` from `'free'` to `'pro'` or `accessStatus` to `'comped'`.
+3. **Email Spoof Admin**: Unverified token (`email_verified: false`) with `email: 'antoniolira722@gmail.com'` tries to list `/users`.
+4. **Non-Admin User Scraping**: Regular verified user tries to `list /users` or `get /users/{otherUid}`.
+5. **Fake Comped Invite Creation**: Non-admin tries to create `/comped_invites/self_vip` with their own email.
+6. **Other User Invite Read**: Regular user tries to read another user's `/comped_invites/{id}` where `email != request.auth.token.email`.
+7. **Self-Approved Subscription Request**: Non-admin creates `/subscription_requests/{id}` with `status: 'approved'`.
+8. **User Editing Request Status**: Non-admin updates their own `/subscription_requests/{id}` to `status: 'approved'`.
+9. **Billing Settings Tampering**: Non-admin updates `/app_settings/billing` to set `monthlyPrice: 0` or change `pixKey`.
+10. **Shadow Field Injection**: User creates `/users/{uid}` with extra field `isAdmin: true`.
+11. **Admin Escalation**: Non-admin writes `/admins/{ownUid}`.
+12. **Oversized ID / Value Poisoning**: User attempts write with 200-char doc ID or 500-char `compedNote` / `payerNote`.
