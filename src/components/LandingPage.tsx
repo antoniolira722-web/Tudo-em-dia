@@ -69,9 +69,9 @@ export function LandingPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7f3] text-[#20352d]">
+    <div className="min-h-screen bg-[#f4f8fc] text-[#172a3a]">
       {/* Top Bar: strict 3-zone contract */}
-      <header className="border-b border-[#e4ebe4] bg-[#f5f7f3]">
+      <header className="border-b border-[#e1eaf2] bg-[#f4f8fc]">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-4 py-4 sm:px-8">
           {/* Zone 1: Brand mark */}
           <a
@@ -86,7 +86,7 @@ export function LandingPage({
                 className="pointer-events-none absolute -left-[93%] -top-[58%] h-[276%] w-[276%] max-w-none mix-blend-multiply"
               />
             </span>
-            <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#20352d]">
+            <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#172a3a]">
               Tudo em Dia
             </span>
           </a>
@@ -94,29 +94,29 @@ export function LandingPage({
           {/* Zone 2: 4 concise single-line nav links */}
           <nav
             aria-label="Navegação da página"
-            className="hidden items-center gap-7 text-[14px] font-medium text-[#5a6b62] md:flex"
+            className="hidden items-center gap-7 text-[14px] font-medium text-[#55697b] md:flex"
           >
             <a
               href="#recursos"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#20352d] hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#172a3a] hover:underline underline-offset-4"
             >
               Recursos
             </a>
             <a
               href="#como-funciona"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#20352d] hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#172a3a] hover:underline underline-offset-4"
             >
               Como funciona
             </a>
             <a
               href="#planos"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#20352d] hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#172a3a] hover:underline underline-offset-4"
             >
               Planos
             </a>
             <a
               href="#duvidas"
-              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#20352d] hover:underline underline-offset-4"
+              className="whitespace-nowrap shrink-0 transition-colors hover:text-[#172a3a] hover:underline underline-offset-4"
             >
               Dúvidas
             </a>
@@ -127,7 +127,7 @@ export function LandingPage({
             type="button"
             disabled={signingIn}
             onClick={handlePrimaryAction}
-            className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-[#2d7255] px-4 py-2 text-[13px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#205840] disabled:opacity-60"
+            className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-[#52a8ea] px-4 py-2 text-[13px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#3791d6] disabled:opacity-60"
           >
             {isSignedIn ? (
               <>
@@ -150,15 +150,15 @@ export function LandingPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
             {/* Hero copy & CTA */}
             <div className="flex flex-col justify-center">
-              <p className="text-[13px] font-semibold text-[#2d7255]">
+              <p className="text-[13px] font-semibold text-[#1e73b8]">
                 Controle financeiro pessoal · Celular e computador
               </p>
 
-              <h1 className="mt-3 max-w-xl font-display text-[clamp(2.2rem,4vw,3.45rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#20352d] [text-wrap:balance]">
+              <h1 className="mt-3 max-w-xl font-display text-[clamp(2.2rem,4vw,3.45rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#172a3a] [text-wrap:balance]">
                 Suas contas, gastos e metas no lugar certo.
               </h1>
 
-              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-[#5a6b62]">
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-[#55697b]">
                 Organize receitas, despesas e vencimentos em gráficos claros — e registre boletos,
                 cupons fiscais e comprovantes de cartão apenas tirando uma foto pelo celular.
               </p>
@@ -168,7 +168,7 @@ export function LandingPage({
                   type="button"
                   disabled={signingIn}
                   onClick={handlePrimaryAction}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-[12px] bg-[#2d7255] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-[12px] bg-[#52a8ea] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#3791d6] disabled:opacity-60 whitespace-nowrap"
                 >
                   {isSignedIn ? (
                     <>
@@ -187,7 +187,7 @@ export function LandingPage({
                   <button
                     type="button"
                     onClick={onContinueLocal}
-                    className="py-2 text-[14px] font-semibold text-[#455c4f] underline-offset-4 transition-colors hover:text-[#20352d] hover:underline whitespace-nowrap"
+                    className="py-2 text-[14px] font-semibold text-[#425668] underline-offset-4 transition-colors hover:text-[#172a3a] hover:underline whitespace-nowrap"
                   >
                     Testar sem criar conta
                   </button>
@@ -203,13 +203,13 @@ export function LandingPage({
                 </p>
               )}
 
-              <p className="mt-5 text-[13px] text-[#6d7c73]">
+              <p className="mt-5 text-[13px] text-[#687c8e]">
                 Sem cartão de crédito para começar · Sincronizado na nuvem · Instalável no celular
               </p>
             </div>
 
             {/* Dominant Hero Visual */}
-            <div className="relative overflow-hidden rounded-[22px] border border-[#dce4dc] bg-[#e9efe9] min-h-[280px] lg:min-h-[380px]">
+            <div className="relative overflow-hidden rounded-[22px] border border-[#d6e2ed] bg-[#e8f0f7] min-h-[280px] lg:min-h-[380px]">
               {!heroImgFailed ? (
                 <img
                   src="/src/assets/images/hero_finance_calm_1796482011398.jpg"
@@ -219,7 +219,7 @@ export function LandingPage({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-[#edf3ec] p-8 text-center">
+                <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-[#e6f3fc] p-8 text-center">
                   <img
                     src="/assets/aistudio/image_d09b9079.png"
                     alt="Tudo em Dia — Controle financeiro"
@@ -228,7 +228,7 @@ export function LandingPage({
                   />
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#162620]/80 via-[#162620]/30 to-transparent px-6 pb-5 pt-16 text-white">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#112130]/80 via-[#112130]/30 to-transparent px-6 pb-5 pt-16 text-white">
                 <p className="text-[13px] font-semibold tracking-wide text-white/95">
                   Tudo em Dia · Seu controle financeiro sem planilhas
                 </p>
@@ -240,33 +240,33 @@ export function LandingPage({
           </div>
 
           {/* Full-width 3-column proof bar below hero split */}
-          <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#e0e8e0] pt-8 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#e1eaf2] pt-8 sm:grid-cols-3">
             <div>
-              <p className="font-mono text-[13px] font-semibold text-[#2d7255]">01 · Câmera inteligente</p>
-              <p className="mt-1 text-[15px] font-bold text-[#20352d]">
+              <p className="font-mono text-[13px] font-semibold text-[#1e73b8]">01 · Câmera inteligente</p>
+              <p className="mt-1 text-[15px] font-bold text-[#172a3a]">
                 Leitura de contas e cartões por foto
               </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#55697b]">
                 Boletos, cupons fiscais e compras parceladas viram lançamentos organizados em
                 segundos.
               </p>
             </div>
             <div>
-              <p className="font-mono text-[13px] font-semibold text-[#2d7255]">02 · Nuvem segura</p>
-              <p className="mt-1 text-[15px] font-bold text-[#20352d]">
+              <p className="font-mono text-[13px] font-semibold text-[#1e73b8]">02 · Nuvem segura</p>
+              <p className="mt-1 text-[15px] font-bold text-[#172a3a]">
                 Sincronizado no celular e no PC
               </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#55697b]">
                 Lance na rua pelo smartphone e consulte seus gráficos completos no computador na
                 mesma hora.
               </p>
             </div>
             <div>
-              <p className="font-mono text-[13px] font-semibold text-[#2d7255]">03 · Sem burocracia</p>
-              <p className="mt-1 text-[15px] font-bold text-[#20352d]">
+              <p className="font-mono text-[13px] font-semibold text-[#1e73b8]">03 · Sem burocracia</p>
+              <p className="mt-1 text-[15px] font-bold text-[#172a3a]">
                 Instalável direto na tela inicial
               </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[#55697b]">
                 Funciona no Android e no iPhone como aplicativo nativo, leve e pronto para o dia a
                 dia.
               </p>
@@ -275,36 +275,36 @@ export function LandingPage({
         </section>
 
         {/* CAPABILITIES BENTO GRID (#recursos) */}
-        <section id="recursos" className="border-t border-[#e4ebe4] bg-white py-16 sm:py-20">
+        <section id="recursos" className="border-t border-[#e1eaf2] bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold text-[#2d7255]">Recursos principais</p>
-              <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[36px] [text-wrap:balance]">
+              <p className="text-[13px] font-semibold text-[#1e73b8]">Recursos principais</p>
+              <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#172a3a] sm:text-[36px] [text-wrap:balance]">
                 Feito para economizar seu tempo e dar clareza ao seu mês.
               </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
               {/* Feature 01 (Wide asymmetric col-span-2 with photo) */}
-              <article className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[#e4ebe4] bg-[#f8faf7] md:grid-cols-2 lg:col-span-2">
+              <article className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[#e1eaf2] bg-[#f8fbfe] md:grid-cols-2 lg:col-span-2">
                 <div className="flex flex-col justify-between p-6 sm:p-8">
                   <div>
-                    <p className="font-mono text-[12px] font-semibold text-[#2d7255]">01.</p>
-                    <h3 className="mt-2 text-[22px] font-bold leading-snug tracking-[-0.02em] text-[#20352d]">
+                    <p className="font-mono text-[12px] font-semibold text-[#1e73b8]">01.</p>
+                    <h3 className="mt-2 text-[22px] font-bold leading-snug tracking-[-0.02em] text-[#172a3a]">
                       Tire foto do boleto, cupom ou cartão e pronto
                     </h3>
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#5a6b62]">
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#55697b]">
                       Chega de digitar cada compra. Fotografe a filipeta da maquininha, o cupom do
                       mercado ou a conta de luz — o Tudo em Dia preenche valor, categoria, data e
                       ainda separa parcelas no cartão nos meses seguintes.
                     </p>
                   </div>
-                  <p className="mt-6 border-t border-[#e4ebe4] pt-4 text-[12px] font-medium text-[#455c4f]">
+                  <p className="mt-6 border-t border-[#e1eaf2] pt-4 text-[12px] font-medium text-[#425668]">
                     Compatível com Pix · Crédito parcelado · Débito · Boletos · PDF
                   </p>
                 </div>
 
-                <div className="min-h-[240px] bg-[#e9efe9]">
+                <div className="min-h-[240px] bg-[#e8f0f7]">
                   {!scannerImgFailed ? (
                     <img
                       src="/src/assets/images/scanner_receipt_desk_1796482011037.jpg"
@@ -314,7 +314,7 @@ export function LandingPage({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center p-6 text-center text-[13px] font-medium text-[#5a6b62]">
+                    <div className="flex h-full items-center justify-center p-6 text-center text-[13px] font-medium text-[#55697b]">
                       Leitura instantânea de contas e comprovantes por foto
                     </div>
                   )}
@@ -322,19 +322,19 @@ export function LandingPage({
               </article>
 
               {/* Feature 02 (col-span-1) */}
-              <article className="flex flex-col justify-between rounded-[20px] border border-[#e4ebe4] bg-[#f8faf7] p-6 sm:p-8">
+              <article className="flex flex-col justify-between rounded-[20px] border border-[#e1eaf2] bg-[#f8fbfe] p-6 sm:p-8">
                 <div>
-                  <p className="font-mono text-[12px] font-semibold text-[#2d7255]">02.</p>
-                  <h3 className="mt-2 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#20352d]">
+                  <p className="font-mono text-[12px] font-semibold text-[#1e73b8]">02.</p>
+                  <h3 className="mt-2 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#172a3a]">
                     Gráficos que explicam o seu mês de verdade
                   </h3>
-                  <p className="mt-3 text-[14px] leading-relaxed text-[#5a6b62]">
+                  <p className="mt-3 text-[14px] leading-relaxed text-[#55697b]">
                     Compare receitas e despesas dos últimos 6 meses, clique em qualquer categoria
                     para filtrar gastos e veja exatamente quanto ainda pode gastar sem estourar o
                     orçamento.
                   </p>
                 </div>
-                <div className="mt-6 space-y-2 border-t border-[#e4ebe4] pt-4 text-[13px] font-medium text-[#20352d]">
+                <div className="mt-6 space-y-2 border-t border-[#e1eaf2] pt-4 text-[13px] font-medium text-[#172a3a]">
                   <p>Fluxo de caixa mensal e diário</p>
                   <p>Distribuição por categoria clicável</p>
                   <p>Comparativo de orçamento vs. gasto real</p>
@@ -342,26 +342,26 @@ export function LandingPage({
               </article>
 
               {/* Feature 03 (col-span-1) */}
-              <article className="flex flex-col justify-between rounded-[20px] border border-[#e4ebe4] bg-[#f8faf7] p-6 sm:p-8">
+              <article className="flex flex-col justify-between rounded-[20px] border border-[#e1eaf2] bg-[#f8fbfe] p-6 sm:p-8">
                 <div>
-                  <p className="font-mono text-[12px] font-semibold text-[#2d7255]">03.</p>
-                  <h3 className="mt-2 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#20352d]">
+                  <p className="font-mono text-[12px] font-semibold text-[#1e73b8]">03.</p>
+                  <h3 className="mt-2 text-[20px] font-bold leading-snug tracking-[-0.02em] text-[#172a3a]">
                     Vencimentos em dia, sem multas nem juros
                   </h3>
-                  <p className="mt-3 text-[14px] leading-relaxed text-[#5a6b62]">
+                  <p className="mt-3 text-[14px] leading-relaxed text-[#55697b]">
                     Acompanhe contas atrasadas, contas que vencem hoje e compromissos dos próximos
                     dias. Pagou? Um toque marca como quitada e atualiza o saldo na hora.
                   </p>
                 </div>
-                <p className="mt-6 border-t border-[#e4ebe4] pt-4 text-[12px] font-medium text-[#455c4f]">
+                <p className="mt-6 border-t border-[#e1eaf2] pt-4 text-[12px] font-medium text-[#425668]">
                   Filtro rápido: Com pendentes vs. Apenas pagos
                 </p>
               </article>
 
               {/* Feature 04 (Wide col-span-2) */}
-              <article className="flex flex-col justify-between rounded-[20px] border border-[#e4ebe4] bg-[#20352d] p-6 text-white sm:p-8 lg:col-span-2">
+              <article className="flex flex-col justify-between rounded-[20px] border border-[#e1eaf2] bg-[#172a3a] p-6 text-white sm:p-8 lg:col-span-2">
                 <div className="max-w-xl">
-                  <p className="font-mono text-[12px] font-semibold text-[#a7d7bc]">04.</p>
+                  <p className="font-mono text-[12px] font-semibold text-[#8bc9f5]">04.</p>
                   <h3 className="mt-2 text-[22px] font-bold leading-snug tracking-[-0.02em] text-white">
                     Metas de economia e controle total dos seus limites
                   </h3>
@@ -386,41 +386,41 @@ export function LandingPage({
         {/* HOW IT WORKS (#como-funciona) */}
         <section id="como-funciona" className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-20">
           <div className="max-w-xl">
-            <p className="text-[13px] font-semibold text-[#2d7255]">Como funciona</p>
-            <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[34px] [text-wrap:balance]">
+            <p className="text-[13px] font-semibold text-[#1e73b8]">Como funciona</p>
+            <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#172a3a] sm:text-[34px] [text-wrap:balance]">
               Comece a organizar sua vida financeira em menos de um minuto.
             </h2>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="border-t border-[#d5dfd6] pt-5">
-              <p className="font-mono text-[13px] font-bold text-[#2d7255]">01</p>
-              <h3 className="mt-2 text-[17px] font-bold text-[#20352d]">
+            <div className="border-t border-[#c8d7e5] pt-5">
+              <p className="font-mono text-[13px] font-bold text-[#1e73b8]">01</p>
+              <h3 className="mt-2 text-[17px] font-bold text-[#172a3a]">
                 Entre com seu e-mail Google
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#55697b]">
                 Sem formulários longos nem senhas extras para decorar. Sua conta na nuvem fica
                 pronta na hora.
               </p>
             </div>
 
-            <div className="border-t border-[#d5dfd6] pt-5">
-              <p className="font-mono text-[13px] font-bold text-[#2d7255]">02</p>
-              <h3 className="mt-2 text-[17px] font-bold text-[#20352d]">
+            <div className="border-t border-[#c8d7e5] pt-5">
+              <p className="font-mono text-[13px] font-bold text-[#1e73b8]">02</p>
+              <h3 className="mt-2 text-[17px] font-bold text-[#172a3a]">
                 Fotografe ou lance em segundos
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#55697b]">
                 No celular, o lançamento rápido e o botão de foto da conta já ficam no topo da tela
                 para registrar na hora.
               </p>
             </div>
 
-            <div className="border-t border-[#d5dfd6] pt-5">
-              <p className="font-mono text-[13px] font-bold text-[#2d7255]">03</p>
-              <h3 className="mt-2 text-[17px] font-bold text-[#20352d]">
+            <div className="border-t border-[#c8d7e5] pt-5">
+              <p className="font-mono text-[13px] font-bold text-[#1e73b8]">03</p>
+              <h3 className="mt-2 text-[17px] font-bold text-[#172a3a]">
                 Acompanhe tudo em dia
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#5a6b62]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#55697b]">
                 Visualize saldo, próximos vencimentos, gastos por categoria e evolução das suas
                 metas sem esforço.
               </p>
@@ -429,18 +429,18 @@ export function LandingPage({
         </section>
 
         {/* PRICING SECTION (#planos) */}
-        <section id="planos" className="border-t border-[#e4ebe4] bg-white py-16 sm:py-20">
+        <section id="planos" className="border-t border-[#e1eaf2] bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
               <div className="max-w-xl">
-                <p className="text-[13px] font-semibold text-[#2d7255]">Planos simples</p>
-                <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[36px] [text-wrap:balance]">
+                <p className="text-[13px] font-semibold text-[#1e73b8]">Planos simples</p>
+                <h2 className="mt-1.5 font-display text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#172a3a] sm:text-[36px] [text-wrap:balance]">
                   Comece grátis e evolua quando precisar de recursos ilimitados.
                 </h2>
               </div>
 
               <div
-                className="inline-flex items-center gap-1 rounded-[10px] bg-[#e9efe9] p-1"
+                className="inline-flex items-center gap-1 rounded-[10px] bg-[#e8f0f7] p-1"
                 role="group"
                 aria-label="Periodicidade do plano"
               >
@@ -449,8 +449,8 @@ export function LandingPage({
                   onClick={() => setBillingCycle('monthly')}
                   className={`rounded-[7px] px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
                     billingCycle === 'monthly'
-                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                      ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+                      : 'text-[#55697b] hover:text-[#172a3a]'
                   }`}
                 >
                   Mensal
@@ -460,8 +460,8 @@ export function LandingPage({
                   onClick={() => setBillingCycle('annual')}
                   className={`rounded-[7px] px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
                     billingCycle === 'annual'
-                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                      ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+                      : 'text-[#55697b] hover:text-[#172a3a]'
                   }`}
                 >
                   Anual{savingsPct > 0 ? ` (-${savingsPct}%)` : ''}
@@ -471,32 +471,32 @@ export function LandingPage({
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Free Plan */}
-              <div className="flex flex-col justify-between rounded-[20px] border border-[#e4ebe4] bg-[#f8faf7] p-6 sm:p-8">
+              <div className="flex flex-col justify-between rounded-[20px] border border-[#e1eaf2] bg-[#f8fbfe] p-6 sm:p-8">
                 <div>
-                  <p className="text-[14px] font-semibold text-[#5a6b62]">Plano Gratuito</p>
+                  <p className="text-[14px] font-semibold text-[#55697b]">Plano Gratuito</p>
                   <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="font-mono text-[36px] font-extrabold tabular-nums tracking-[-0.03em] text-[#20352d]">
+                    <span className="font-mono text-[36px] font-extrabold tabular-nums tracking-[-0.03em] text-[#172a3a]">
                       R$ 0
                     </span>
-                    <span className="text-[13px] text-[#5a6b62]">/ para sempre</span>
+                    <span className="text-[13px] text-[#55697b]">/ para sempre</span>
                   </div>
-                  <p className="mt-2 text-[14px] text-[#5a6b62]">
+                  <p className="mt-2 text-[14px] text-[#55697b]">
                     Ideal para experimentar o aplicativo e organizar suas contas essenciais.
                   </p>
 
-                  <ul className="mt-6 space-y-3 border-t border-[#e4ebe4] pt-5 text-[14px] text-[#20352d]">
+                  <ul className="mt-6 space-y-3 border-t border-[#e1eaf2] pt-5 text-[14px] text-[#172a3a]">
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>Até {billingSettings.freeTxLimit} lançamentos por mês</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>
                         Até {billingSettings.freeScanLimit} leituras de contas por foto por mês
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>Gráficos mensais, agenda de contas e nuvem sincronizada</span>
                     </li>
                   </ul>
@@ -506,48 +506,48 @@ export function LandingPage({
                   type="button"
                   disabled={signingIn}
                   onClick={handlePrimaryAction}
-                  className="mt-7 w-full rounded-[11px] border border-[#cdd9ce] bg-white px-5 py-3 text-[14px] font-semibold text-[#20352d] transition-colors hover:bg-[#edf3ec] disabled:opacity-60"
+                  className="mt-7 w-full rounded-[11px] border border-[#c8d7e5] bg-white px-5 py-3 text-[14px] font-semibold text-[#172a3a] transition-colors hover:bg-[#e6f3fc] disabled:opacity-60"
                 >
                   {isSignedIn ? 'Ir para o aplicativo' : 'Criar conta gratuita'}
                 </button>
               </div>
 
               {/* Pro Plan */}
-              <div className="flex flex-col justify-between rounded-[20px] border-2 border-[#2d7255] bg-white p-6 sm:p-8">
+              <div className="flex flex-col justify-between rounded-[20px] border-2 border-[#52a8ea] bg-white p-6 sm:p-8">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[14px] font-bold text-[#2d7255]">Tudo em Dia Pro</p>
+                    <p className="text-[14px] font-bold text-[#1e73b8]">Tudo em Dia Pro</p>
                     {billingCycle === 'annual' && savingsPct > 0 && (
-                      <span className="text-[12px] font-semibold text-[#2d7255]">
+                      <span className="text-[12px] font-semibold text-[#1e73b8]">
                         Economize {savingsPct}% no plano anual
                       </span>
                     )}
                   </div>
                   <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="font-mono text-[36px] font-extrabold tabular-nums tracking-[-0.03em] text-[#20352d]">
+                    <span className="font-mono text-[36px] font-extrabold tabular-nums tracking-[-0.03em] text-[#172a3a]">
                       {formatBRL(activePrice)}
                     </span>
-                    <span className="text-[13px] text-[#5a6b62]">
+                    <span className="text-[13px] text-[#55697b]">
                       / {billingCycle === 'annual' ? 'ano' : 'mês'}
                     </span>
                   </div>
-                  <p className="mt-2 text-[14px] text-[#5a6b62]">
+                  <p className="mt-2 text-[14px] text-[#55697b]">
                     {billingCycle === 'annual'
                       ? `Equivalente a ${formatBRL(annualMonthlyEq)}/mês. Sem limites para controlar tudo.`
                       : 'Uso ilimitado de lançamentos, fotos de contas, metas e limites mensais.'}
                   </p>
 
-                  <ul className="mt-6 space-y-3 border-t border-[#eff3ef] pt-5 text-[14px] text-[#20352d]">
+                  <ul className="mt-6 space-y-3 border-t border-[#edf3f8] pt-5 text-[14px] text-[#172a3a]">
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>Lançamentos de receitas, despesas e parcelas ilimitados</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>Leitura ilimitada por foto de boletos, cupons e cartões</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2d7255]" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1e73b8]" aria-hidden="true" />
                       <span>Metas de economia, limites por categoria e pagamento fácil via Pix</span>
                     </li>
                   </ul>
@@ -557,7 +557,7 @@ export function LandingPage({
                   type="button"
                   disabled={signingIn}
                   onClick={handlePrimaryAction}
-                  className="mt-7 w-full rounded-[11px] bg-[#2d7255] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60"
+                  className="mt-7 w-full rounded-[11px] bg-[#52a8ea] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#3791d6] disabled:opacity-60"
                 >
                   {isSignedIn ? 'Gerenciar meu plano' : 'Entrar e assinar o Pro'}
                 </button>
@@ -565,10 +565,10 @@ export function LandingPage({
             </div>
 
             {/* Complimentary VIP mention */}
-            <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-[16px] bg-[#edf4ee] px-5 py-4 sm:flex-row sm:items-center">
+            <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-[16px] bg-[#e6f3fc] px-5 py-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
-                <Gift className="mt-0.5 h-5 w-5 shrink-0 text-[#2d7255]" aria-hidden="true" />
-                <p className="text-[13px] leading-relaxed text-[#20352d]">
+                <Gift className="mt-0.5 h-5 w-5 shrink-0 text-[#1e73b8]" aria-hidden="true" />
+                <p className="text-[13px] leading-relaxed text-[#172a3a]">
                   <strong>Recebeu um convite de brinde?</strong> Basta entrar com o e-mail Google
                   aprovado pelo administrador que o acesso Pro é liberado automaticamente sem custo.
                 </p>
@@ -577,7 +577,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={onSignInWithGoogle}
-                  className="shrink-0 text-[13px] font-semibold text-[#205840] hover:underline whitespace-nowrap"
+                  className="shrink-0 text-[13px] font-semibold text-[#165b94] hover:underline whitespace-nowrap"
                 >
                   Entrar agora
                 </button>
@@ -589,13 +589,13 @@ export function LandingPage({
         {/* FAQ (#duvidas) */}
         <section id="duvidas" className="mx-auto max-w-[820px] px-4 py-16 sm:px-8 sm:py-20">
           <div className="text-center">
-            <p className="text-[13px] font-semibold text-[#2d7255]">Dúvidas frequentes</p>
-            <h2 className="mt-1.5 font-display text-[26px] font-extrabold tracking-[-0.03em] text-[#20352d] sm:text-[32px]">
+            <p className="text-[13px] font-semibold text-[#1e73b8]">Dúvidas frequentes</p>
+            <h2 className="mt-1.5 font-display text-[26px] font-extrabold tracking-[-0.03em] text-[#172a3a] sm:text-[32px]">
               Respostas diretas antes de começar
             </h2>
           </div>
 
-          <div className="mt-8 divide-y divide-[#dde6de] border-y border-[#dde6de]">
+          <div className="mt-8 divide-y divide-[#d6e2ed] border-y border-[#d6e2ed]">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -604,18 +604,18 @@ export function LandingPage({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 text-left text-[15px] font-bold text-[#20352d]"
+                    className="flex w-full items-center justify-between gap-4 text-left text-[15px] font-bold text-[#172a3a]"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#5a6b62] transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-[#55697b] transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2.5 pr-6 text-[14px] leading-relaxed text-[#5a6b62]">
+                    <p className="mt-2.5 pr-6 text-[14px] leading-relaxed text-[#55697b]">
                       {item.a}
                     </p>
                   )}
@@ -627,7 +627,7 @@ export function LandingPage({
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-8">
-          <div className="rounded-[22px] border border-[#dce4dc] bg-white px-6 py-10 text-center sm:px-12 sm:py-14">
+          <div className="rounded-[22px] border border-[#d6e2ed] bg-white px-6 py-10 text-center sm:px-12 sm:py-14">
             <div className="mx-auto flex h-24 w-44 items-center justify-center overflow-hidden">
               <img
                 src="/assets/aistudio/image_d09b9079.png"
@@ -636,10 +636,10 @@ export function LandingPage({
                 className="h-44 w-44 max-w-none object-contain mix-blend-multiply"
               />
             </div>
-            <h2 className="mx-auto mt-3 max-w-xl font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[32px] [text-wrap:balance]">
+            <h2 className="mx-auto mt-3 max-w-xl font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#172a3a] sm:text-[32px] [text-wrap:balance]">
               Pronto para deixar suas contas tudo em dia?
             </h2>
-            <p className="mx-auto mt-2.5 max-w-md text-[15px] text-[#5a6b62]">
+            <p className="mx-auto mt-2.5 max-w-md text-[15px] text-[#55697b]">
               Comece hoje gratuitamente no celular ou computador e acompanhe seu dinheiro com calma.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -647,7 +647,7 @@ export function LandingPage({
                 type="button"
                 disabled={signingIn}
                 onClick={handlePrimaryAction}
-                className="inline-flex items-center gap-2 rounded-[11px] bg-[#2d7255] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840] disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-[11px] bg-[#52a8ea] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#3791d6] disabled:opacity-60 whitespace-nowrap"
               >
                 {isSignedIn ? 'Voltar ao aplicativo' : 'Começar grátis com Google'}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -659,12 +659,12 @@ export function LandingPage({
       </main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-[#e4ebe4] bg-[#f5f7f3] py-8 text-center text-[12px] text-[#6d7c73]">
+      <footer className="border-t border-[#e1eaf2] bg-[#f4f8fc] py-8 text-center text-[12px] text-[#687c8e]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
           <p>Tudo em Dia · Controle financeiro pessoal na nuvem e instalável no celular.</p>
-          <p className="mt-1 text-[#5a6b62]">
+          <p className="mt-1 text-[#55697b]">
             Desenvolvido por{' '}
-            <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
+            <strong className="font-semibold text-[#172a3a]">Antonio de Lira</strong>
           </p>
         </div>
       </footer>

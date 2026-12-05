@@ -312,13 +312,13 @@ export default function App() {
 
   const renderQuickAddCard = (extraClassName: string) => (
     <section
-      className={`rounded-[18px] border border-[#e4ebe4] bg-white p-5 ${extraClassName}`}
+      className={`rounded-[18px] border border-[#e1eaf2] bg-white p-5 ${extraClassName}`}
     >
       <div className="mb-4">
-        <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#20352d]">
+        <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#172a3a]">
           Lançamento rápido
         </h2>
-        <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+        <p className="mt-0.5 text-[12px] text-[#55697b]">
           Fotografe uma conta ou preencha em segundos.
         </p>
       </div>
@@ -326,7 +326,7 @@ export default function App() {
       <button
         type="button"
         onClick={openScannerSafely}
-        className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#cde0d3] bg-[#f2f8f4] px-3.5 py-2.5 text-[13px] font-semibold text-[#205840] transition-colors hover:bg-[#e8f2eb]"
+        className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#b8dcf6] bg-[#eff6fd] px-3.5 py-2.5 text-[13px] font-semibold text-[#165b94] transition-colors hover:bg-[#e6f3fc]"
       >
         <Camera className="h-4 w-4" aria-hidden="true" />
         Tirar foto da conta
@@ -345,7 +345,7 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#f5f7f3] text-[14px] font-medium text-[#5a6b62]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#f4f8fc] text-[14px] font-medium text-[#55697b]">
         <img
           src="/assets/aistudio/image_d09b9079.png"
           alt="Logo Tudo em Dia"
@@ -386,11 +386,11 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f7f3] text-[#20352d]">
+    <div className="min-h-screen bg-[#f4f8fc] text-[#172a3a]">
       <OfflineBanner />
 
       {/* Top Bar: strict 3-zone contract */}
-      <header className="border-b border-[#e4ebe4] bg-[#f5f7f3]">
+      <header className="border-b border-[#e1eaf2] bg-[#f4f8fc]">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-4 py-4 sm:px-8">
           {/* Zone 1: Brand mark */}
           <button
@@ -406,7 +406,7 @@ export default function App() {
                 className="pointer-events-none absolute -left-[93%] -top-[58%] h-[276%] w-[276%] max-w-none mix-blend-multiply"
               />
             </span>
-            <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#20352d]">
+            <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#172a3a]">
               Tudo em Dia
             </span>
           </button>
@@ -429,8 +429,8 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`border-b-2 py-1 text-[14px] whitespace-nowrap shrink-0 transition-colors ${
                     active
-                      ? 'border-[#2d7255] font-semibold text-[#20352d]'
-                      : 'border-transparent font-medium text-[#5a6b62] hover:border-[#c9d6cc] hover:text-[#20352d]'
+                      ? 'border-[#52a8ea] font-semibold text-[#172a3a]'
+                      : 'border-transparent font-medium text-[#55697b] hover:border-[#c8d7e5] hover:text-[#172a3a]'
                   }`}
                 >
                   {item.label}
@@ -443,7 +443,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => openNewModal('expense', 'paid')}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-[#2d7255] px-4 py-2 text-[13px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#205840]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-[#52a8ea] px-4 py-2 text-[13px] font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#3791d6]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Novo lançamento
@@ -453,7 +453,7 @@ export default function App() {
         {/* Mobile navigation row (non-sticky) */}
         <nav
           aria-label="Navegação móvel"
-          className="flex items-center gap-5 overflow-x-auto border-t border-[#e8efe8] px-4 py-2.5 md:hidden"
+          className="flex items-center gap-5 overflow-x-auto border-t border-[#e8f0f7] px-4 py-2.5 md:hidden"
         >
           {navItems.map((item) => {
             const active = view === item.id;
@@ -468,8 +468,8 @@ export default function App() {
                 aria-current={active ? 'page' : undefined}
                 className={`border-b-2 pb-1 text-[13px] whitespace-nowrap shrink-0 transition-colors ${
                   active
-                    ? 'border-[#2d7255] font-semibold text-[#20352d]'
-                    : 'border-transparent font-medium text-[#5a6b62]'
+                    ? 'border-[#52a8ea] font-semibold text-[#172a3a]'
+                    : 'border-transparent font-medium text-[#55697b]'
                 }`}
               >
                 {item.label}
@@ -488,7 +488,7 @@ export default function App() {
             className={`mb-5 flex items-center justify-between rounded-[12px] border px-4 py-2.5 text-[13px] font-medium ${
               syncError
                 ? 'border-[#efd2cf] bg-[#fdf0ef] text-[#a7433d]'
-                : 'border-[#cde0d3] bg-[#e8f2eb] text-[#205840]'
+                : 'border-[#b8dcf6] bg-[#e6f3fc] text-[#165b94]'
             }`}
           >
             <span>{syncError ?? feedback}</span>
@@ -512,30 +512,30 @@ export default function App() {
           <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
-                <span className="font-semibold text-[#2d7255]">{formatTodayHeader()}</span>
-                <span aria-hidden="true" className="text-[#99a89f]">
+                <span className="font-semibold text-[#1e73b8]">{formatTodayHeader()}</span>
+                <span aria-hidden="true" className="text-[#8fa2b2]">
                   ·
                 </span>
                 {user ? (
-                  <span className="inline-flex items-center gap-1 font-medium text-[#455c4f]">
-                    <Cloud className="h-3.5 w-3.5 text-[#2d7255]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 font-medium text-[#425668]">
+                    <Cloud className="h-3.5 w-3.5 text-[#1e73b8]" aria-hidden="true" />
                     {isCloudMode ? 'Sincronizado na nuvem' : 'Conectando...'}
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => void signInWithGoogle()}
-                    className="inline-flex items-center gap-1 font-semibold text-[#2d7255] hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1e73b8] hover:underline"
                   >
                     <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                     Entrar para sincronizar na nuvem
                   </button>
                 )}
               </div>
-              <h1 className="mt-1 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#20352d] sm:text-[34px]">
+              <h1 className="mt-1 text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#172a3a] sm:text-[34px]">
                 Suas finanças, tudo em dia.
               </h1>
-              <p className="mt-1.5 text-[15px] text-[#5a6b62]">
+              <p className="mt-1.5 text-[15px] text-[#55697b]">
                 Veja para onde vai seu dinheiro, acompanhe vencimentos e planeje o mês com calma.
               </p>
             </div>
@@ -543,23 +543,23 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-3">
               {view !== 'overview' && <PWAInstallButton />}
               {/* Month selector */}
-              <div className="inline-flex items-center rounded-[10px] border border-[#dce4dc] bg-white p-1">
+              <div className="inline-flex items-center rounded-[10px] border border-[#d6e2ed] bg-white p-1">
                 <button
                   type="button"
                   onClick={() => setSelectedMonth((m) => shiftMonthKey(m, -1))}
                   aria-label="Mês anterior"
-                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
+                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#55697b] transition-colors hover:bg-[#edf3f8] hover:text-[#172a3a]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="min-w-[138px] px-2 text-center text-[13px] font-bold text-[#20352d] whitespace-nowrap">
+                <span className="min-w-[138px] px-2 text-center text-[13px] font-bold text-[#172a3a] whitespace-nowrap">
                   {formatMonthLong(selectedMonth)}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedMonth((m) => shiftMonthKey(m, 1))}
                   aria-label="Próximo mês"
-                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
+                  className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#55697b] transition-colors hover:bg-[#edf3f8] hover:text-[#172a3a]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -569,7 +569,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSelectedMonth(currentMonth)}
-                  className="text-[13px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline whitespace-nowrap"
+                  className="text-[13px] font-semibold text-[#1e73b8] hover:text-[#165b94] hover:underline whitespace-nowrap"
                 >
                   Mês atual
                 </button>
@@ -577,7 +577,7 @@ export default function App() {
 
               {/* Realized vs Projected toggle */}
               <div
-                className="inline-flex items-center gap-1 rounded-[10px] bg-[#e9efe9] p-1"
+                className="inline-flex items-center gap-1 rounded-[10px] bg-[#e8f0f7] p-1"
                 role="group"
                 aria-label="Escopo dos cálculos"
               >
@@ -586,8 +586,8 @@ export default function App() {
                   onClick={() => setIncludePending(true)}
                   className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
                     includePending
-                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                      ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+                      : 'text-[#55697b] hover:text-[#172a3a]'
                   }`}
                 >
                   Com pendentes
@@ -597,8 +597,8 @@ export default function App() {
                   onClick={() => setIncludePending(false)}
                   className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
                     !includePending
-                      ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                      ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+                      : 'text-[#55697b] hover:text-[#172a3a]'
                   }`}
                 >
                   Apenas pagos
@@ -609,7 +609,7 @@ export default function App() {
         )}
 
         {cloudLoading && (
-          <div className="mb-5 rounded-[12px] border border-[#dce4dc] bg-white px-4 py-3 text-[13px] text-[#5a6b62]">
+          <div className="mb-5 rounded-[12px] border border-[#d6e2ed] bg-white px-4 py-3 text-[13px] text-[#55697b]">
             Carregando seus lançamentos da nuvem...
           </div>
         )}
@@ -680,26 +680,26 @@ export default function App() {
                 />
 
                 {/* Upcoming Bills compact panel */}
-                <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5">
+                <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#20352d]">
+                    <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#172a3a]">
                       Próximos vencimentos
                     </h2>
                     <button
                       type="button"
                       onClick={() => setView('bills')}
-                      className="text-[12px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline whitespace-nowrap"
+                      className="text-[12px] font-semibold text-[#1e73b8] hover:text-[#165b94] hover:underline whitespace-nowrap"
                     >
                       Ver agenda
                     </button>
                   </div>
 
                   {summary.pendingBills.length === 0 ? (
-                    <p className="mt-4 py-4 text-center text-[13px] text-[#5a6b62]">
+                    <p className="mt-4 py-4 text-center text-[13px] text-[#55697b]">
                       Nenhuma conta pendente. Tudo em dia!
                     </p>
                   ) : (
-                    <div className="mt-3 divide-y divide-[#eff3ef]">
+                    <div className="mt-3 divide-y divide-[#edf3f8]">
                       {summary.pendingBills.slice(0, 5).map((bill) => {
                         const due = getRelativeDueLabel(bill.date);
                         return (
@@ -708,10 +708,10 @@ export default function App() {
                             className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
                           >
                             <div className="min-w-0">
-                              <p className="truncate text-[13px] font-semibold text-[#20352d]">
+                              <p className="truncate text-[13px] font-semibold text-[#172a3a]">
                                 {bill.title}
                               </p>
-                              <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+                              <p className="mt-0.5 text-[12px] text-[#55697b]">
                                 <span>{ALL_CATEGORIES[bill.category]?.label}</span>
                                 <span aria-hidden="true"> · </span>
                                 <span
@@ -720,7 +720,7 @@ export default function App() {
                                       ? 'font-semibold text-[#a7433d]'
                                       : due.tone === 'soon'
                                         ? 'font-semibold text-[#a65b25]'
-                                        : 'text-[#5a6b62]'
+                                        : 'text-[#55697b]'
                                   }
                                 >
                                   {due.label}
@@ -729,7 +729,7 @@ export default function App() {
                             </div>
 
                             <div className="flex shrink-0 items-center gap-2">
-                              <span className="font-mono text-[13px] font-semibold tabular-nums text-[#20352d]">
+                              <span className="font-mono text-[13px] font-semibold tabular-nums text-[#172a3a]">
                                 {formatBRL(bill.amount)}
                               </span>
                               <button
@@ -740,7 +740,7 @@ export default function App() {
                                 }}
                                 title="Marcar como paga"
                                 aria-label={`Marcar ${bill.title} como paga`}
-                                className="flex h-7 w-7 items-center justify-center rounded-[8px] border border-[#dce5dd] bg-white text-[#2d7255] transition-colors hover:bg-[#e8f2eb]"
+                                className="flex h-7 w-7 items-center justify-center rounded-[8px] border border-[#d6e2ed] bg-white text-[#1e73b8] transition-colors hover:bg-[#e6f3fc]"
                               >
                                 <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                               </button>
@@ -756,8 +756,8 @@ export default function App() {
                 {renderQuickAddCard('hidden lg:block')}
 
                 {/* Privacy & data management tip */}
-                <section className="rounded-[16px] bg-[#edf4ee] px-5 py-4 text-[12px] text-[#455c4f]">
-                  <p className="text-[13px] font-bold text-[#205840]">
+                <section className="rounded-[16px] bg-[#e6f3fc] px-5 py-4 text-[12px] text-[#425668]">
+                  <p className="text-[13px] font-bold text-[#165b94]">
                     {isCloudMode ? 'Seus dados na nuvem' : 'Privacidade simples'}
                   </p>
                   <p className="mt-1 leading-relaxed">
@@ -770,14 +770,14 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleExportJSON}
-                      className="font-semibold text-[#205840] hover:underline"
+                      className="font-semibold text-[#165b94] hover:underline"
                     >
                       Exportar JSON
                     </button>
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="font-semibold text-[#205840] hover:underline"
+                      className="font-semibold text-[#165b94] hover:underline"
                     >
                       Importar JSON
                     </button>
@@ -814,7 +814,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setConfirmClear(false)}
-                            className="text-[#455c4f] hover:underline"
+                            className="text-[#425668] hover:underline"
                           >
                             Cancelar
                           </button>
@@ -912,17 +912,17 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#e8efe8] py-6 text-center text-[12px] text-[#6d7c73]">
+      <footer className="border-t border-[#e8f0f7] py-6 text-center text-[12px] text-[#687c8e]">
         <span>Tudo em Dia · Controle financeiro pessoal na nuvem e instalável no celular.</span>
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#5a6b62]">
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[#55697b]">
           <span>
-            Desenvolvido por <strong className="font-semibold text-[#20352d]">Antonio de Lira</strong>
+            Desenvolvido por <strong className="font-semibold text-[#172a3a]">Antonio de Lira</strong>
           </span>
           <span aria-hidden="true">·</span>
           <button
             type="button"
             onClick={() => setShowLandingPreview(true)}
-            className="font-semibold text-[#2d7255] hover:underline"
+            className="font-semibold text-[#1e73b8] hover:underline"
           >
             Página de divulgação
           </button>

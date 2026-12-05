@@ -35,7 +35,7 @@ export function TransactionModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#20352d]/35 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#172a3a]/35 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tx-modal-title"
@@ -43,12 +43,12 @@ export function TransactionModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[460px] rounded-[18px] border border-[#dce4dc] bg-white p-6 shadow-[0_24px_60px_rgba(32,53,45,0.18)]">
+      <div className="w-full max-w-[460px] rounded-[18px] border border-[#d6e2ed] bg-white p-6 shadow-[0_24px_60px_rgba(23,42,58,0.18)]">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2
               id="tx-modal-title"
-              className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]"
+              className="text-[18px] font-bold tracking-[-0.02em] text-[#172a3a]"
             >
               {editingTransaction
                 ? 'Editar lançamento'
@@ -56,7 +56,7 @@ export function TransactionModal({
                   ? 'Agendar conta a pagar'
                   : 'Novo lançamento'}
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#5a6b62]">
+            <p className="mt-0.5 text-[13px] text-[#55697b]">
               {editingTransaction
                 ? 'Atualize os dados abaixo para recalcular seus gráficos.'
                 : 'Leva só alguns segundos para registrar.'}
@@ -66,7 +66,7 @@ export function TransactionModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar janela"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[#5a6b62] transition-colors hover:bg-[#f1f5f1] hover:text-[#20352d]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-[#55697b] transition-colors hover:bg-[#edf3f8] hover:text-[#172a3a]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -76,7 +76,7 @@ export function TransactionModal({
           <button
             type="button"
             onClick={onSwitchToScanner}
-            className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#cde0d3] bg-[#f2f8f4] px-3.5 py-2.5 text-[13px] font-semibold text-[#205840] transition-colors hover:bg-[#e8f2eb]"
+            className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#b8dcf6] bg-[#eff6fd] px-3.5 py-2.5 text-[13px] font-semibold text-[#165b94] transition-colors hover:bg-[#e6f3fc]"
           >
             <Camera className="h-4 w-4" aria-hidden="true" />
             Tirar foto ou enviar conta para preencher sozinho

@@ -81,13 +81,13 @@ export function TransactionsView({
   }, [filtered]);
 
   return (
-    <section className="rounded-[18px] border border-[#e4ebe4] bg-white">
-      <div className="flex flex-col gap-4 border-b border-[#eef2ee] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+    <section className="rounded-[18px] border border-[#e1eaf2] bg-white">
+      <div className="flex flex-col gap-4 border-b border-[#edf3f8] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]">
+          <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#172a3a]">
             Lançamentos financeiros
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#5a6b62]">
+          <p className="mt-0.5 text-[13px] text-[#55697b]">
             {scopeAllMonths
               ? `Histórico completo · ${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}`
               : `${formatMonthLong(selectedMonth)} · ${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}`}
@@ -98,7 +98,7 @@ export function TransactionsView({
           <button
             type="button"
             onClick={() => setScopeAllMonths((v) => !v)}
-            className="rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3] whitespace-nowrap"
+            className="rounded-[9px] border border-[#d6e2ed] bg-white px-3 py-2 text-[12px] font-semibold text-[#172a3a] transition-colors hover:bg-[#f4f8fc] whitespace-nowrap"
           >
             {scopeAllMonths ? 'Ver apenas o mês' : 'Ver todos os meses'}
           </button>
@@ -111,7 +111,7 @@ export function TransactionsView({
                 `tudo-em-dia-${scopeAllMonths ? 'completo' : selectedMonth}.csv`,
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3] disabled:opacity-45 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6e2ed] bg-white px-3 py-2 text-[12px] font-semibold text-[#172a3a] transition-colors hover:bg-[#f4f8fc] disabled:opacity-45 whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Exportar CSV
@@ -120,9 +120,9 @@ export function TransactionsView({
       </div>
 
       {/* Filters toolbar */}
-      <div className="flex flex-col gap-3 border-b border-[#eef2ee] px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#edf3f8] px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="inline-flex items-center gap-1 overflow-x-auto rounded-[10px] bg-[#f1f5f1] p-1"
+          className="inline-flex items-center gap-1 overflow-x-auto rounded-[10px] bg-[#edf3f8] p-1"
           role="tablist"
           aria-label="Filtrar lançamentos por tipo"
         >
@@ -142,8 +142,8 @@ export function TransactionsView({
               onClick={() => setTypeFilter(id)}
               className={`rounded-[7px] px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap transition-colors ${
                 typeFilter === id
-                  ? 'bg-white text-[#20352d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-                  : 'text-[#5a6b62] hover:text-[#20352d]'
+                  ? 'bg-white text-[#172a3a] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+                  : 'text-[#55697b] hover:text-[#172a3a]'
               }`}
             >
               {label}
@@ -154,7 +154,7 @@ export function TransactionsView({
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1 sm:w-56">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c8c83]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7a8e9f]"
               aria-hidden="true"
             />
             <input
@@ -163,7 +163,7 @@ export function TransactionsView({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar descrição ou forma..."
               aria-label="Buscar lançamentos"
-              className="w-full rounded-[10px] border border-[#dce4dc] bg-white py-2 pl-9 pr-3 text-[13px] text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
+              className="w-full rounded-[10px] border border-[#d6e2ed] bg-white py-2 pl-9 pr-3 text-[13px] text-[#172a3a] placeholder:text-[#8fa2b2] focus:border-[#52a8ea] focus:outline-none"
             />
           </div>
 
@@ -176,7 +176,7 @@ export function TransactionsView({
                 setCategoryFilter(val);
                 if (initialCategoryFilter !== 'all') onClearCategoryFilter();
               }}
-              className="rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2 text-[13px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+              className="rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2 text-[13px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
             >
               <option value="all">Todas as categorias</option>
               <optgroup label="Despesas">
@@ -203,7 +203,7 @@ export function TransactionsView({
                   onClearCategoryFilter();
                 }}
                 aria-label="Limpar filtro de categoria"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#dce4dc] text-[#5a6b62] hover:bg-[#f5f7f3] hover:text-[#20352d]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#d6e2ed] text-[#55697b] hover:bg-[#f4f8fc] hover:text-[#172a3a]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -214,10 +214,10 @@ export function TransactionsView({
 
       {/* Filtered subtotal strip */}
       {filtered.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-[#eef2ee] bg-[#fafcfa] px-5 py-2.5 text-[12px] text-[#5a6b62] sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-[#edf3f8] bg-[#f8fbfe] px-5 py-2.5 text-[12px] text-[#55697b] sm:px-6">
           <span>
             Entradas:{' '}
-            <strong className="font-mono font-semibold tabular-nums text-[#205840]">
+            <strong className="font-mono font-semibold tabular-nums text-[#165b94]">
               {formatBRL(totals.income)}
             </strong>
           </span>
@@ -231,7 +231,7 @@ export function TransactionsView({
             Resultado filtrado:{' '}
             <strong
               className={`font-mono font-semibold tabular-nums ${
-                totals.net >= 0 ? 'text-[#20352d]' : 'text-[#a7433d]'
+                totals.net >= 0 ? 'text-[#172a3a]' : 'text-[#a7433d]'
               }`}
             >
               {totals.net >= 0 ? '+' : '-'}
@@ -244,22 +244,22 @@ export function TransactionsView({
       {/* Rows */}
       {filtered.length === 0 ? (
         <div className="px-6 py-14 text-center">
-          <p className="text-[15px] font-semibold text-[#20352d]">
+          <p className="text-[15px] font-semibold text-[#172a3a]">
             Nenhum lançamento encontrado
           </p>
-          <p className="mx-auto mt-1 max-w-sm text-[13px] text-[#5a6b62]">
+          <p className="mx-auto mt-1 max-w-sm text-[13px] text-[#55697b]">
             Ajuste os filtros acima ou registre uma nova entrada ou despesa para acompanhar seu mês.
           </p>
           <button
             type="button"
             onClick={onOpenNew}
-            className="mt-4 rounded-[10px] bg-[#2d7255] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#205840]"
+            className="mt-4 rounded-[10px] bg-[#52a8ea] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#3791d6]"
           >
             Novo lançamento
           </button>
         </div>
       ) : (
-        <div className="divide-y divide-[#eff3ef]">
+        <div className="divide-y divide-[#edf3f8]">
           {filtered.map((tx) => {
             const cat = ALL_CATEGORIES[tx.category];
             const isIncome = tx.type === 'income';
@@ -268,7 +268,7 @@ export function TransactionsView({
             return (
               <div
                 key={tx.id}
-                className="flex flex-col gap-2 px-5 py-3.5 transition-colors hover:bg-[#f9fbf9] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+                className="flex flex-col gap-2 px-5 py-3.5 transition-colors hover:bg-[#f8fbfe] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <button
@@ -282,18 +282,18 @@ export function TransactionsView({
                     }
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] border transition-colors ${
                       !isPending
-                        ? 'border-[#2d7255] bg-[#e8f2eb] text-[#205840]'
-                        : 'border-[#cfd9d1] bg-white text-transparent hover:border-[#2d7255] hover:text-[#2d7255]'
+                        ? 'border-[#52a8ea] bg-[#e6f3fc] text-[#165b94]'
+                        : 'border-[#c8d7e5] bg-white text-transparent hover:border-[#52a8ea] hover:text-[#1e73b8]'
                     }`}
                   >
                     <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                   </button>
 
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-semibold text-[#20352d]">
+                    <p className="truncate text-[14px] font-semibold text-[#172a3a]">
                       {tx.title}
                     </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[#5a6b62]">
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[#55697b]">
                       <span>{cat?.label ?? tx.category}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{formatDateShort(tx.date)}</span>
@@ -318,7 +318,7 @@ export function TransactionsView({
                 <div className="flex items-center justify-between gap-4 pl-10 sm:justify-end sm:pl-0">
                   <span
                     className={`font-mono text-[14px] font-semibold tabular-nums whitespace-nowrap ${
-                      isIncome ? 'text-[#205840]' : 'text-[#20352d]'
+                      isIncome ? 'text-[#165b94]' : 'text-[#172a3a]'
                     }`}
                   >
                     {isIncome ? '+' : '-'}
@@ -330,7 +330,7 @@ export function TransactionsView({
                       type="button"
                       onClick={() => onEdit(tx)}
                       aria-label={`Editar ${tx.title}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#6d7d74] transition-colors hover:bg-[#edf3ee] hover:text-[#20352d]"
+                      className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#687c8e] transition-colors hover:bg-[#e6f3fc] hover:text-[#172a3a]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -338,7 +338,7 @@ export function TransactionsView({
                       type="button"
                       onClick={() => onDelete(tx.id)}
                       aria-label={`Excluir ${tx.title}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#6d7d74] transition-colors hover:bg-[#fdf0ef] hover:text-[#a7433d]"
+                      className="flex h-8 w-8 items-center justify-center rounded-[8px] text-[#687c8e] transition-colors hover:bg-[#fdf0ef] hover:text-[#a7433d]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

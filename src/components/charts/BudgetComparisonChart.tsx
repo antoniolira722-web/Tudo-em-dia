@@ -64,7 +64,7 @@ export function BudgetComparisonChart({
         const statusText: BudgetRow['statusText'] =
           usagePct > 100 ? 'Acima do limite' : usagePct >= 80 ? 'Atenção' : 'No limite';
         const barColor =
-          usagePct > 100 ? '#a7433d' : usagePct >= 80 ? '#a65b25' : '#2d7255';
+          usagePct > 100 ? '#a7433d' : usagePct >= 80 ? '#a65b25' : '#52a8ea';
         return {
           category: b.category,
           label: EXPENSE_CATEGORIES[b.category]?.label ?? b.category,
@@ -82,13 +82,13 @@ export function BudgetComparisonChart({
   const warningCount = rows.filter((r) => r.usagePct >= 80 && r.usagePct <= 100).length;
 
   return (
-    <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
+    <section className="rounded-[18px] border border-[#e1eaf2] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#20352d]">
+          <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#172a3a]">
             Orçamento vs. gasto por categoria
           </h2>
-          <p className="mt-0.5 text-[13px] text-[#5a6b62]">
+          <p className="mt-0.5 text-[13px] text-[#55697b]">
             {rows.length === 0
               ? 'Defina seus próprios limites mensais quando quiser acompanhar seu orçamento'
               : overCount > 0
@@ -103,7 +103,7 @@ export function BudgetComparisonChart({
           <button
             type="button"
             onClick={onOpenBudgets}
-            className="text-[13px] font-semibold text-[#2d7255] underline-offset-4 hover:text-[#205840] hover:underline whitespace-nowrap shrink-0"
+            className="text-[13px] font-semibold text-[#1e73b8] underline-offset-4 hover:text-[#165b94] hover:underline whitespace-nowrap shrink-0"
           >
             {rows.length === 0 ? 'Definir limites' : 'Ajustar limites'}
           </button>
@@ -111,24 +111,24 @@ export function BudgetComparisonChart({
       </div>
 
       {rows.length === 0 ? (
-        <div className="mt-5 rounded-[12px] bg-[#f8faf7] px-5 py-10 text-center">
-          <p className="text-[14px] font-semibold text-[#20352d]">
+        <div className="mt-5 rounded-[12px] bg-[#f8fbfe] px-5 py-10 text-center">
+          <p className="text-[14px] font-semibold text-[#172a3a]">
             Nenhum limite mensal definido ainda
           </p>
-          <p className="mt-1 text-[13px] text-[#5a6b62]">
+          <p className="mt-1 text-[13px] text-[#55697b]">
             Quando você configurar limites na aba Metas e limites, o comparativo aparecerá aqui.
           </p>
         </div>
       ) : (
         <>
           {/* Inline legend */}
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#5a6b62]">
+          <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#55697b]">
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#dfe7e1]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#d6e2ed]" aria-hidden="true" />
               Limite planejado
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#2d7255]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#52a8ea]" aria-hidden="true" />
               No limite
             </span>
             <span className="inline-flex items-center gap-2">
@@ -149,12 +149,12 @@ export function BudgetComparisonChart({
                 margin={{ top: 4, right: 16, left: 6, bottom: 4 }}
                 barGap={3}
               >
-            <CartesianGrid strokeDasharray="3 3" stroke="#edf1ed" horizontal={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#edf3f8" horizontal={false} />
             <XAxis
               type="number"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#5a6b62', fontSize: 11 }}
+              tick={{ fill: '#55697b', fontSize: 11 }}
               tickFormatter={(v) => formatBRLCompact(Number(v))}
             />
             <YAxis
@@ -162,46 +162,46 @@ export function BudgetComparisonChart({
               dataKey="label"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#20352d', fontSize: 12, fontWeight: 500 }}
+              tick={{ fill: '#172a3a', fontSize: 12, fontWeight: 500 }}
               width={92}
             />
             <Tooltip
-              cursor={{ fill: '#f4f8f5' }}
+              cursor={{ fill: '#eff6fd' }}
               content={({ active, payload }) => {
                 if (!active || !payload || !payload.length) return null;
                 const r = payload[0].payload as BudgetRow;
                 const diff = r.limit - r.spent;
                 return (
-                  <div className="rounded-[12px] border border-[#dce5dd] bg-white px-3.5 py-2.5 text-[12px] shadow-[0_10px_28px_rgba(32,53,45,0.12)]">
+                  <div className="rounded-[12px] border border-[#d6e2ed] bg-white px-3.5 py-2.5 text-[12px] shadow-[0_10px_28px_rgba(23,42,58,0.12)]">
                     <div className="flex items-center justify-between gap-5">
-                      <span className="font-bold text-[#20352d]">{r.label}</span>
+                      <span className="font-bold text-[#172a3a]">{r.label}</span>
                       <span
                         className="font-semibold"
-                        style={{ color: r.barColor }}
+                        style={{ color: r.barColor === '#52a8ea' ? '#1e73b8' : r.barColor }}
                       >
                         {r.statusText} · {formatPercent(r.usagePct)}
                       </span>
                     </div>
                     <div className="mt-2 space-y-1">
                       <div className="flex justify-between gap-6">
-                        <span className="text-[#5a6b62]">Gasto no mês</span>
-                        <span className="font-mono font-semibold tabular-nums text-[#20352d]">
+                        <span className="text-[#55697b]">Gasto no mês</span>
+                        <span className="font-mono font-semibold tabular-nums text-[#172a3a]">
                           {formatBRL(r.spent)}
                         </span>
                       </div>
                       <div className="flex justify-between gap-6">
-                        <span className="text-[#5a6b62]">Limite planejado</span>
-                        <span className="font-mono font-medium tabular-nums text-[#5a6b62]">
+                        <span className="text-[#55697b]">Limite planejado</span>
+                        <span className="font-mono font-medium tabular-nums text-[#55697b]">
                           {formatBRL(r.limit)}
                         </span>
                       </div>
-                      <div className="border-t border-[#eef2ee] pt-1 flex justify-between gap-6">
-                        <span className="text-[#5a6b62]">
+                      <div className="border-t border-[#edf3f8] pt-1 flex justify-between gap-6">
+                        <span className="text-[#55697b]">
                           {diff >= 0 ? 'Disponível' : 'Excedente'}
                         </span>
                         <span
                           className={`font-mono font-semibold tabular-nums ${
-                            diff >= 0 ? 'text-[#205840]' : 'text-[#a7433d]'
+                            diff >= 0 ? 'text-[#165b94]' : 'text-[#a7433d]'
                           }`}
                         >
                           {formatBRL(Math.abs(diff))}
@@ -215,7 +215,7 @@ export function BudgetComparisonChart({
             <Bar
               dataKey="limit"
               name="Limite"
-              fill="#dfe7e1"
+              fill="#d6e2ed"
               radius={[0, 4, 4, 0]}
               barSize={9}
             />

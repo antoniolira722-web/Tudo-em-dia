@@ -107,7 +107,7 @@ export function TransactionForm({
     <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
       {/* Type segmented control */}
       <div
-        className="grid grid-cols-2 gap-1 rounded-[10px] bg-[#f1f5f1] p-1"
+        className="grid grid-cols-2 gap-1 rounded-[10px] bg-[#edf3f8] p-1"
         role="tablist"
         aria-label="Tipo de lançamento"
       >
@@ -118,8 +118,8 @@ export function TransactionForm({
           onClick={() => handleTypeChange('expense')}
           className={`rounded-[7px] py-2 text-[13px] font-semibold transition-colors ${
             type === 'expense'
-              ? 'bg-white text-[#a7433d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-              : 'text-[#5a6b62] hover:text-[#20352d]'
+              ? 'bg-white text-[#a7433d] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+              : 'text-[#55697b] hover:text-[#172a3a]'
           }`}
         >
           Despesa
@@ -131,8 +131,8 @@ export function TransactionForm({
           onClick={() => handleTypeChange('income')}
           className={`rounded-[7px] py-2 text-[13px] font-semibold transition-colors ${
             type === 'income'
-              ? 'bg-white text-[#205840] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
-              : 'text-[#5a6b62] hover:text-[#20352d]'
+              ? 'bg-white text-[#165b94] shadow-[0_1px_2px_rgba(23,42,58,0.08)]'
+              : 'text-[#55697b] hover:text-[#172a3a]'
           }`}
         >
           Receita
@@ -142,7 +142,7 @@ export function TransactionForm({
       <div>
         <label
           htmlFor={compact ? 'quick-title' : 'modal-title'}
-          className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+          className="mb-1.5 block text-[12px] font-semibold text-[#425668]"
         >
           Descrição
         </label>
@@ -157,7 +157,7 @@ export function TransactionForm({
             if (error) setError('');
           }}
           placeholder={type === 'income' ? 'Ex.: salário, projeto freelance' : 'Ex.: conta de luz, mercado'}
-          className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
+          className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2.5 text-[14px] text-[#172a3a] placeholder:text-[#8fa2b2] focus:border-[#52a8ea] focus:outline-none"
         />
       </div>
 
@@ -165,7 +165,7 @@ export function TransactionForm({
         <div>
           <label
             htmlFor={compact ? 'quick-amount' : 'modal-amount'}
-            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+            className="mb-1.5 block text-[12px] font-semibold text-[#425668]"
           >
             Valor (R$)
           </label>
@@ -180,14 +180,14 @@ export function TransactionForm({
               if (error) setError('');
             }}
             placeholder="0,00"
-            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2.5 font-mono text-[14px] tabular-nums text-[#172a3a] placeholder:text-[#8fa2b2] focus:border-[#52a8ea] focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor={compact ? 'quick-date' : 'modal-date'}
-            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+            className="mb-1.5 block text-[12px] font-semibold text-[#425668]"
           >
             {status === 'pending' ? 'Vencimento' : 'Data'}
           </label>
@@ -197,7 +197,7 @@ export function TransactionForm({
             required
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2.5 text-[14px] tabular-nums text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
           />
         </div>
       </div>
@@ -206,7 +206,7 @@ export function TransactionForm({
         <div>
           <label
             htmlFor={compact ? 'quick-category' : 'modal-category'}
-            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+            className="mb-1.5 block text-[12px] font-semibold text-[#425668]"
           >
             Categoria
           </label>
@@ -214,7 +214,7 @@ export function TransactionForm({
             id={compact ? 'quick-category' : 'modal-category'}
             value={category}
             onChange={(e) => setCategory(e.target.value as CategoryId)}
-            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
           >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
@@ -227,7 +227,7 @@ export function TransactionForm({
         <div>
           <label
             htmlFor={compact ? 'quick-method' : 'modal-method'}
-            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+            className="mb-1.5 block text-[12px] font-semibold text-[#425668]"
           >
             Forma
           </label>
@@ -235,7 +235,7 @@ export function TransactionForm({
             id={compact ? 'quick-method' : 'modal-method'}
             value={paymentMethod}
             onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+            className="w-full rounded-[10px] border border-[#d6e2ed] bg-white px-3 py-2.5 text-[14px] text-[#172a3a] focus:border-[#52a8ea] focus:outline-none"
           >
             {(Object.keys(PAYMENT_METHOD_LABELS) as PaymentMethod[]).map((method) => (
               <option key={method} value={method}>
@@ -247,14 +247,14 @@ export function TransactionForm({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
-        <div className="flex items-center gap-4 text-[13px] text-[#20352d]">
+        <div className="flex items-center gap-4 text-[13px] text-[#172a3a]">
           <label className="inline-flex cursor-pointer items-center gap-2">
             <input
               type="radio"
               name={compact ? 'quick-status' : 'modal-status'}
               checked={status === 'paid'}
               onChange={() => setStatus('paid')}
-              className="h-4 w-4 accent-[#2d7255]"
+              className="h-4 w-4 accent-[#52a8ea]"
             />
             <span>{type === 'income' ? 'Recebido' : 'Pago'}</span>
           </label>
@@ -264,18 +264,18 @@ export function TransactionForm({
               name={compact ? 'quick-status' : 'modal-status'}
               checked={status === 'pending'}
               onChange={() => setStatus('pending')}
-              className="h-4 w-4 accent-[#2d7255]"
+              className="h-4 w-4 accent-[#52a8ea]"
             />
             <span>Pendente</span>
           </label>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#5a6b62]">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#55697b]">
           <input
             type="checkbox"
             checked={recurring}
             onChange={(e) => setRecurring(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#2d7255]"
+            className="h-4 w-4 rounded accent-[#52a8ea]"
           />
           <span>Fixo mensal</span>
         </label>
@@ -292,14 +292,14 @@ export function TransactionForm({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 rounded-[10px] border border-[#dce4dc] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3]"
+            className="flex-1 rounded-[10px] border border-[#d6e2ed] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#172a3a] transition-colors hover:bg-[#f4f8fc]"
           >
             Cancelar
           </button>
         )}
         <button
           type="submit"
-          className="flex-1 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840]"
+          className="flex-1 rounded-[10px] bg-[#52a8ea] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#3791d6]"
         >
           {initialData ? 'Salvar alterações' : 'Adicionar lançamento'}
         </button>
