@@ -1,11 +1,21 @@
 import { Camera, Check, FileText, Loader2, Pencil, RotateCcw, Upload, X } from 'lucide-react';
 import { ChangeEvent, DragEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { ALL_CATEGORIES, PAYMENT_METHOD_LABELS, Transaction } from '../types/finance';
+import {
+  CategoryMeta,
+  PAYMENT_METHOD_LABELS,
+  Transaction,
+  TransactionType,
+  resolveCategoryMeta,
+} from '../types/finance';
 import { formatBRL, formatDateLong, getDaysInMonth, getTodayISO, shiftMonthKey } from '../utils/format';
 import { TransactionForm } from './TransactionForm';
 
 interface BillScannerModalProps {
   open: boolean;
+  expenseCategories: CategoryMeta[];
+  incomeCategories: CategoryMeta[];
+  categoryMap: Record<string, CategoryMeta>;
+  onManageCategories: (type: TransactionType) => void;
   onClose: () => void;
   onAutoRegister: (tx: Omit<Transaction, 'id'>, extraInstallments?: Omit<Transaction, 'id'>[]) => Transaction;
   onUpdateRegistered: (id: string, patch: Omit<Transaction, 'id'>) => void;
@@ -100,6 +110,10 @@ async function compressImageFile(file: File): Promise<{
 
 export function BillScannerModal({
   open,
+  expenseCategories,
+  incomeCategories,
+  categoryMap,
+  onManageCategories,
   onClose,
   onAutoRegister,
   onUpdateRegistered,
@@ -530,7 +544,7 @@ export function BillScannerModal({
                 <div>
                   <span className="text-[#5a6b62]">Categoria</span>
                   <p className="font-semibold text-[#20352d]">
-                    {ALL_CATEGORIES[savedTx.category]?.label ?? savedTx.category}
+                    {resolveCategoryMeta(savedTx.category, categoryMap, savedTx.type).label}
                   </p>
                 </div>
                 <div>
@@ -641,6 +655,9 @@ export function BillScannerModal({
                 id: savedTx?.id ?? 'preview',
                 ...(savedTx ?? extracted),
               }}
+              expenseCategories={expenseCategories}
+              incomeCategories={incomeCategories}
+              onManageCategories={onManageCategories}
               onSubmit={(data) => {
                 if (savedTx) {
                   onUpdateRegistered(savedTx.id, data);

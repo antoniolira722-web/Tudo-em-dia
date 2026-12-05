@@ -1,6 +1,6 @@
 import { Camera, X } from 'lucide-react';
 import { useEffect } from 'react';
-import { Transaction, TransactionStatus, TransactionType } from '../types/finance';
+import { CategoryMeta, Transaction, TransactionStatus, TransactionType } from '../types/finance';
 import { TransactionForm } from './TransactionForm';
 
 interface TransactionModalProps {
@@ -8,6 +8,9 @@ interface TransactionModalProps {
   editingTransaction: Transaction | null;
   defaultType?: TransactionType;
   defaultStatus?: TransactionStatus;
+  expenseCategories: CategoryMeta[];
+  incomeCategories: CategoryMeta[];
+  onManageCategories: (type: TransactionType) => void;
   onClose: () => void;
   onSave: (tx: Omit<Transaction, 'id'>) => void;
   onSwitchToScanner?: () => void;
@@ -18,6 +21,9 @@ export function TransactionModal({
   editingTransaction,
   defaultType = 'expense',
   defaultStatus = 'paid',
+  expenseCategories,
+  incomeCategories,
+  onManageCategories,
   onClose,
   onSave,
   onSwitchToScanner,
@@ -87,6 +93,9 @@ export function TransactionModal({
           initialData={editingTransaction}
           defaultType={defaultType}
           defaultStatus={defaultStatus}
+          expenseCategories={expenseCategories}
+          incomeCategories={incomeCategories}
+          onManageCategories={onManageCategories}
           onSubmit={(data) => {
             onSave(data);
             onClose();

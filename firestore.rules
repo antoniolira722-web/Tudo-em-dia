@@ -54,6 +54,14 @@ service cloud.firestore {
       return val is string && val.size() >= 3 && val.size() <= 150 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
     }
 
+    function isValidCategoryId(val) {
+      return val is string && val.size() >= 1 && val.size() <= 48 && val.matches('^[a-z0-9_\\-]+$');
+    }
+
+    function isValidHexColor(val) {
+      return val is string && val.size() == 7 && val.matches('^#[0-9a-fA-F]{6}$');
+    }
+
     function userProfileExists(userId) {
       return exists(/databases/$(database)/documents/users/$(userId));
     }
@@ -205,22 +213,33 @@ service cloud.firestore {
         && data.amount is number
         && data.amount > 0
         && data.amount <= 100000000
-        && data.category is string
-        && (
-          (data.type == 'expense' && data.category in [
-            'moradia', 'alimentacao', 'transporte', 'saude',
-            'lazer', 'educacao', 'assinaturas', 'outros'
-          ]) ||
-          (data.type == 'income' && data.category in [
-            'salario', 'freelance', 'investimentos', 'outros_ganhos'
-          ])
-        )
+        && isValidCategoryId(data.category)
         && isValidDateString(data.date)
         && data.status is string
         && data.status in ['paid', 'pending']
         && data.paymentMethod is string
         && data.paymentMethod in ['pix', 'credit', 'debit', 'boleto', 'transfer', 'cash']
         && data.recurring is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: CustomCategory
+    function isValidCustomCategory(data, userId, categoryId) {
+      return data.keys().hasAll(['userId', 'id', 'label', 'type', 'color', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'id', 'label', 'type', 'color', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && isValidCategoryId(data.id)
+        && data.id == categoryId
+        && data.label is string
+        && data.label.size() >= 1
+        && data.label.size() <= 40
+        && data.type is string
+        && data.type in ['income', 'expense']
+        && isValidHexColor(data.color)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -233,12 +252,8 @@ service cloud.firestore {
         && isValidId(data.userId)
         && data.userId == request.auth.uid
         && data.userId == userId
-        && data.category is string
+        && isValidCategoryId(data.category)
         && data.category == categoryId
-        && data.category in [
-          'moradia', 'alimentacao', 'transporte', 'saude',
-          'lazer', 'educacao', 'assinaturas', 'outros'
-        ]
         && data.limit is number
         && data.limit >= 0
         && data.limit <= 100000000
@@ -467,6 +482,48 @@ service cloud.firestore {
         allow delete: if isVerifiedUser()
           && isValidId(userId)
           && isValidId(transactionId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid
+          && userProfileExists(userId);
+      }
+
+      // Subcollection: /users/{userId}/categories/{categoryId}
+      match /categories/{categoryId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidCategoryId(categoryId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidCategoryId(categoryId)
+          && isOwner(userId)
+          && isValidCustomCategory(incoming(), userId, categoryId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidCategoryId(categoryId)
+          && isOwner(userId)
+          && isValidCustomCategory(incoming(), userId, categoryId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().type == existing().type
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['label', 'color', 'updatedAt']);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidCategoryId(categoryId)
           && isOwner(userId)
           && existing().userId == request.auth.uid
           && userProfileExists(userId);

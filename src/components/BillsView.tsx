@@ -1,6 +1,11 @@
 import { Camera, Check, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { ALL_CATEGORIES, PAYMENT_METHOD_LABELS, Transaction } from '../types/finance';
+import {
+  CategoryMeta,
+  PAYMENT_METHOD_LABELS,
+  Transaction,
+  resolveCategoryMeta,
+} from '../types/finance';
 import {
   formatBRL,
   formatDateLong,
@@ -10,6 +15,7 @@ import {
 
 interface BillsViewProps {
   transactions: Transaction[];
+  categoryMap: Record<string, CategoryMeta>;
   selectedMonth: string;
   onTogglePaid: (id: string) => void;
   onDelete: (id: string) => void;
@@ -21,6 +27,7 @@ type BillTab = 'open' | 'late' | 'week' | 'paid';
 
 export function BillsView({
   transactions,
+  categoryMap,
   selectedMonth,
   onTogglePaid,
   onDelete,
@@ -177,7 +184,7 @@ export function BillsView({
           <div className="divide-y divide-[#eff3ef]">
             {displayed.map((bill) => {
               const due = getRelativeDueLabel(bill.date);
-              const cat = ALL_CATEGORIES[bill.category];
+              const cat = resolveCategoryMeta(bill.category, categoryMap, bill.type);
               const isPaid = bill.status === 'paid';
 
               return (

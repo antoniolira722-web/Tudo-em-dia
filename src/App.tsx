@@ -8,6 +8,7 @@ import { BudgetsGoalsView } from './components/BudgetsGoalsView';
 import { BudgetComparisonChart } from './components/charts/BudgetComparisonChart';
 import { CashFlowChart } from './components/charts/CashFlowChart';
 import { CategoryDonutChart } from './components/charts/CategoryDonutChart';
+import { CategoryManagerModal } from './components/CategoryManagerModal';
 import { LandingPage } from './components/LandingPage';
 import { OfflineBanner } from './components/OfflineBanner';
 import { PlansView } from './components/PlansView';
@@ -19,14 +20,15 @@ import { TransactionsView } from './components/TransactionsView';
 import { useAuth } from './hooks/useAuth';
 import { useFinanceStore } from './hooks/useFinanceStore';
 import {
-  ALL_CATEGORIES,
   AppView,
   CategoryId,
+  DEFAULT_CATEGORY_IDS,
   ExpenseCategoryId,
   FinanceState,
   Transaction,
   TransactionStatus,
   TransactionType,
+  resolveCategoryMeta,
 } from './types/finance';
 import {
   formatBRL,
@@ -53,10 +55,17 @@ export default function App() {
 
   const {
     state,
+    expenseCategories,
+    incomeCategories,
+    categoryMap,
+    customizedDefaultIds,
     isCloudMode,
     cloudLoading,
     syncError,
     hasLocalData,
+    addCategory,
+    updateCategory,
+    deleteCategory,
     addTransaction,
     updateTransaction,
     toggleTransactionStatus,
@@ -91,11 +100,18 @@ export default function App() {
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
+  const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+  const [categoryModalType, setCategoryModalType] = useState<TransactionType>('expense');
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [modalDefaults, setModalDefaults] = useState<{
     type: TransactionType;
     status: TransactionStatus;
   }>({ type: 'expense', status: 'paid' });
+
+  const openCategoryManager = (type: TransactionType = 'expense') => {
+    setCategoryModalType(type);
+    setCategoryModalOpen(true);
+  };
 
   // Inline confirmation for clearing data (no window.confirm)
   const [confirmClear, setConfirmClear] = useState(false);
@@ -334,6 +350,9 @@ export default function App() {
 
       <TransactionForm
         compact
+        expenseCategories={expenseCategories}
+        incomeCategories={incomeCategories}
+        onManageCategories={openCategoryManager}
         onSubmit={(data) => {
           if (!canCreateTransaction()) return;
           addTransaction(data);
@@ -640,6 +659,7 @@ export default function App() {
 
                 <CategoryDonutChart
                   transactions={state.transactions}
+                  categoryMap={categoryMap}
                   selectedMonth={selectedMonth}
                   includePending={includePending}
                   onSelectCategory={handleCategoryDrilldown}
@@ -648,6 +668,7 @@ export default function App() {
                 <BudgetComparisonChart
                   transactions={state.transactions}
                   budgets={state.budgets}
+                  categoryMap={categoryMap}
                   selectedMonth={selectedMonth}
                   includePending={includePending}
                   onOpenBudgets={() => setView('budgets')}
@@ -712,7 +733,7 @@ export default function App() {
                                 {bill.title}
                               </p>
                               <p className="mt-0.5 text-[12px] text-[#5a6b62]">
-                                <span>{ALL_CATEGORIES[bill.category]?.label}</span>
+                                <span>{resolveCategoryMeta(bill.category, categoryMap, bill.type).label}</span>
                                 <span aria-hidden="true"> · </span>
                                 <span
                                   className={
@@ -830,6 +851,9 @@ export default function App() {
         {view === 'transactions' && (
           <TransactionsView
             transactions={state.transactions}
+            expenseCategories={expenseCategories}
+            incomeCategories={incomeCategories}
+            categoryMap={categoryMap}
             selectedMonth={selectedMonth}
             initialCategoryFilter={categoryJump}
             onClearCategoryFilter={() => setCategoryJump('all')}
@@ -843,12 +867,14 @@ export default function App() {
               showFeedback('Lançamento excluído.');
             }}
             onOpenNew={() => openNewModal('expense', 'paid')}
+            onManageCategories={openCategoryManager}
           />
         )}
 
         {view === 'bills' && (
           <BillsView
             transactions={state.transactions}
+            categoryMap={categoryMap}
             selectedMonth={selectedMonth}
             onTogglePaid={(id) => {
               toggleTransactionStatus(id);
@@ -867,6 +893,7 @@ export default function App() {
           <BudgetsGoalsView
             transactions={state.transactions}
             budgets={state.budgets}
+            expenseCategories={expenseCategories}
             goals={state.goals}
             selectedMonth={selectedMonth}
             includePending={includePending}
@@ -874,6 +901,7 @@ export default function App() {
               updateBudgetLimit(cat, limit);
               showFeedback('Limite mensal atualizado.');
             }}
+            onManageCategories={openCategoryManager}
             onAddGoal={(goal) => {
               addGoal(goal);
               showFeedback('Nova meta criada.');
@@ -934,6 +962,9 @@ export default function App() {
         editingTransaction={editingTx}
         defaultType={modalDefaults.type}
         defaultStatus={modalDefaults.status}
+        expenseCategories={expenseCategories}
+        incomeCategories={incomeCategories}
+        onManageCategories={openCategoryManager}
         onClose={() => setModalOpen(false)}
         onSave={handleSaveModal}
         onSwitchToScanner={() => {
@@ -944,6 +975,10 @@ export default function App() {
 
       <BillScannerModal
         open={scannerOpen}
+        expenseCategories={expenseCategories}
+        incomeCategories={incomeCategories}
+        categoryMap={categoryMap}
+        onManageCategories={openCategoryManager}
         onClose={() => setScannerOpen(false)}
         onAutoRegister={(data, extraInstallments) => {
           incrementScanCount();
@@ -976,6 +1011,29 @@ export default function App() {
             setSelectedMonth(txMonth);
           }
           showFeedback(`"${created.title}" registrada.`);
+        }}
+      />
+
+      <CategoryManagerModal
+        open={categoryModalOpen}
+        initialType={categoryModalType}
+        expenseCategories={expenseCategories}
+        incomeCategories={incomeCategories}
+        customizedDefaultIds={customizedDefaultIds}
+        onClose={() => setCategoryModalOpen(false)}
+        onAddCategory={(input) => {
+          const created = addCategory(input);
+          showFeedback(`Categoria "${created.label}" adicionada.`);
+          return created;
+        }}
+        onUpdateCategory={(id, patch) => {
+          updateCategory(id, patch);
+          showFeedback(`Categoria "${patch.label}" atualizada.`);
+        }}
+        onDeleteCategory={(id) => {
+          const isDef = DEFAULT_CATEGORY_IDS.has(id);
+          deleteCategory(id);
+          showFeedback(isDef ? 'Categoria restaurada para o padrão.' : 'Categoria excluída.');
         }}
       />
     </div>

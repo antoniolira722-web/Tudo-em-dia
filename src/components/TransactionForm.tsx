@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import {
   CategoryId,
+  CategoryMeta,
   EXPENSE_CATEGORY_LIST,
   INCOME_CATEGORY_LIST,
   PAYMENT_METHOD_LABELS,
@@ -15,6 +16,9 @@ interface TransactionFormProps {
   initialData?: Transaction | null;
   defaultType?: TransactionType;
   defaultStatus?: TransactionStatus;
+  expenseCategories?: CategoryMeta[];
+  incomeCategories?: CategoryMeta[];
+  onManageCategories?: (type: TransactionType) => void;
   onSubmit: (tx: Omit<Transaction, 'id'>) => void;
   onCancel?: () => void;
   compact?: boolean;
@@ -24,6 +28,9 @@ export function TransactionForm({
   initialData,
   defaultType = 'expense',
   defaultStatus = 'paid',
+  expenseCategories = EXPENSE_CATEGORY_LIST,
+  incomeCategories = INCOME_CATEGORY_LIST,
+  onManageCategories,
   onSubmit,
   onCancel,
   compact = false,
@@ -34,7 +41,10 @@ export function TransactionForm({
     initialData ? initialData.amount.toFixed(2).replace('.', ',') : '',
   );
   const [category, setCategory] = useState<CategoryId>(
-    initialData?.category ?? (defaultType === 'income' ? 'salario' : 'alimentacao'),
+    initialData?.category ??
+      (defaultType === 'income'
+        ? (incomeCategories[0]?.id ?? 'salario')
+        : (expenseCategories[1]?.id ?? expenseCategories[0]?.id ?? 'alimentacao')),
   );
   const [date, setDate] = useState(initialData?.date ?? getTodayISO());
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
@@ -58,15 +68,22 @@ export function TransactionForm({
     }
   }, [initialData]);
 
-  const categories = type === 'income' ? INCOME_CATEGORY_LIST : EXPENSE_CATEGORY_LIST;
+  const categories = type === 'income' ? incomeCategories : expenseCategories;
+
+  // Ensure selected category stays valid if a custom category was deleted
+  useEffect(() => {
+    const validIds = categories.map((c) => c.id);
+    if (validIds.length > 0 && !validIds.includes(category)) {
+      setCategory(validIds[0]);
+    }
+  }, [categories, category]);
 
   const handleTypeChange = (nextType: TransactionType) => {
     setType(nextType);
-    const validIds = (nextType === 'income' ? INCOME_CATEGORY_LIST : EXPENSE_CATEGORY_LIST).map(
-      (c) => c.id,
-    );
+    const nextList = nextType === 'income' ? incomeCategories : expenseCategories;
+    const validIds = nextList.map((c) => c.id);
     if (!validIds.includes(category)) {
-      setCategory(nextType === 'income' ? 'salario' : 'alimentacao');
+      setCategory(nextList[0]?.id ?? (nextType === 'income' ? 'salario' : 'alimentacao'));
     }
   };
 
@@ -204,12 +221,23 @@ export function TransactionForm({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label
-            htmlFor={compact ? 'quick-category' : 'modal-category'}
-            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
-          >
-            Categoria
-          </label>
+          <div className="mb-1.5 flex items-center justify-between gap-2">
+            <label
+              htmlFor={compact ? 'quick-category' : 'modal-category'}
+              className="block text-[12px] font-semibold text-[#4c5e54]"
+            >
+              Categoria
+            </label>
+            {onManageCategories && (
+              <button
+                type="button"
+                onClick={() => onManageCategories(type)}
+                className="text-[11px] font-semibold text-[#2d7255] hover:text-[#205840] hover:underline whitespace-nowrap"
+              >
+                + Editar
+              </button>
+            )}
+          </div>
           <select
             id={compact ? 'quick-category' : 'modal-category'}
             value={category}

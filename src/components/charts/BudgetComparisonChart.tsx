@@ -11,15 +11,17 @@ import {
 } from 'recharts';
 import {
   CategoryBudget,
-  EXPENSE_CATEGORIES,
+  CategoryMeta,
   ExpenseCategoryId,
   Transaction,
+  resolveCategoryMeta,
 } from '../../types/finance';
 import { formatBRL, formatBRLCompact, formatPercent } from '../../utils/format';
 
 interface BudgetComparisonChartProps {
   transactions: Transaction[];
   budgets: CategoryBudget[];
+  categoryMap: Record<string, CategoryMeta>;
   selectedMonth: string;
   includePending: boolean;
   onOpenBudgets?: () => void;
@@ -38,6 +40,7 @@ interface BudgetRow {
 export function BudgetComparisonChart({
   transactions,
   budgets,
+  categoryMap,
   selectedMonth,
   includePending,
   onOpenBudgets,
@@ -67,7 +70,7 @@ export function BudgetComparisonChart({
           usagePct > 100 ? '#a7433d' : usagePct >= 80 ? '#a65b25' : '#2d7255';
         return {
           category: b.category,
-          label: EXPENSE_CATEGORIES[b.category]?.label ?? b.category,
+          label: resolveCategoryMeta(b.category, categoryMap, 'expense').label,
           spent,
           limit: b.limit,
           usagePct,
@@ -76,7 +79,7 @@ export function BudgetComparisonChart({
         };
       })
       .sort((a, b) => b.usagePct - a.usagePct);
-  }, [transactions, budgets, selectedMonth, includePending]);
+  }, [transactions, budgets, categoryMap, selectedMonth, includePending]);
 
   const overCount = rows.filter((r) => r.usagePct > 100).length;
   const warningCount = rows.filter((r) => r.usagePct >= 80 && r.usagePct <= 100).length;

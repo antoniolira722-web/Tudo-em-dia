@@ -277,20 +277,9 @@
         },
         "category": {
           "type": "string",
-          "enum": [
-            "moradia",
-            "alimentacao",
-            "transporte",
-            "saude",
-            "lazer",
-            "educacao",
-            "assinaturas",
-            "outros",
-            "salario",
-            "freelance",
-            "investimentos",
-            "outros_ganhos"
-          ]
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_\\-]+$"
         },
         "date": {
           "type": "string",
@@ -332,6 +321,49 @@
         "updatedAt"
       ]
     },
+    "CustomCategory": {
+      "title": "CustomCategory",
+      "description": "User-created or customized expense/income category label and color.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"]
+        },
+        "color": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "id", "label", "type", "color", "createdAt", "updatedAt"]
+    },
     "CategoryBudget": {
       "title": "CategoryBudget",
       "description": "Monthly spending limit for a single expense category.",
@@ -345,16 +377,9 @@
         },
         "category": {
           "type": "string",
-          "enum": [
-            "moradia",
-            "alimentacao",
-            "transporte",
-            "saude",
-            "lazer",
-            "educacao",
-            "assinaturas",
-            "outros"
-          ]
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_\\-]+$"
         },
         "limit": {
           "type": "number"
@@ -442,6 +467,10 @@
     "/users/{userId}/transactions/{transactionId}": {
       "schema": { "$ref": "#/entities/Transaction" },
       "description": "User-owned financial transactions (incomes, expenses, and bills)."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CustomCategory" },
+      "description": "User-owned custom or renamed expense and income categories."
     },
     "/users/{userId}/budgets/{categoryId}": {
       "schema": { "$ref": "#/entities/CategoryBudget" },

@@ -1,12 +1,12 @@
-import { Check, Download, Pencil, Search, Trash2, X } from 'lucide-react';
+import { Check, Download, Pencil, Search, Tags, Trash2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
-  ALL_CATEGORIES,
   CategoryId,
-  EXPENSE_CATEGORY_LIST,
-  INCOME_CATEGORY_LIST,
+  CategoryMeta,
   PAYMENT_METHOD_LABELS,
   Transaction,
+  TransactionType,
+  resolveCategoryMeta,
 } from '../types/finance';
 import {
   exportTransactionsCSV,
@@ -17,6 +17,9 @@ import {
 
 interface TransactionsViewProps {
   transactions: Transaction[];
+  expenseCategories: CategoryMeta[];
+  incomeCategories: CategoryMeta[];
+  categoryMap: Record<string, CategoryMeta>;
   selectedMonth: string;
   initialCategoryFilter: CategoryId | 'all';
   onClearCategoryFilter: () => void;
@@ -24,12 +27,16 @@ interface TransactionsViewProps {
   onEdit: (tx: Transaction) => void;
   onDelete: (id: string) => void;
   onOpenNew: () => void;
+  onManageCategories: (type: TransactionType) => void;
 }
 
 type TypeFilter = 'all' | 'expense' | 'income' | 'pending';
 
 export function TransactionsView({
   transactions,
+  expenseCategories,
+  incomeCategories,
+  categoryMap,
   selectedMonth,
   initialCategoryFilter,
   onClearCategoryFilter,
@@ -37,6 +44,7 @@ export function TransactionsView({
   onEdit,
   onDelete,
   onOpenNew,
+  onManageCategories,
 }: TransactionsViewProps) {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
@@ -59,7 +67,7 @@ export function TransactionsView({
       .filter((t) => (effectiveCategory === 'all' ? true : t.category === effectiveCategory))
       .filter((t) => {
         if (!q) return true;
-        const catLabel = ALL_CATEGORIES[t.category]?.label.toLowerCase() ?? '';
+        const catLabel = resolveCategoryMeta(t.category, categoryMap, t.type).label.toLowerCase();
         const methodLabel = PAYMENT_METHOD_LABELS[t.paymentMethod].toLowerCase();
         return (
           t.title.toLowerCase().includes(q) ||
@@ -68,7 +76,7 @@ export function TransactionsView({
         );
       })
       .sort((a, b) => b.date.localeCompare(a.date));
-  }, [transactions, selectedMonth, scopeAllMonths, typeFilter, effectiveCategory, search]);
+  }, [transactions, selectedMonth, scopeAllMonths, typeFilter, effectiveCategory, search, categoryMap]);
 
   const totals = useMemo(() => {
     let income = 0;
@@ -97,6 +105,14 @@ export function TransactionsView({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
+            onClick={() => onManageCategories(typeFilter === 'income' ? 'income' : 'expense')}
+            className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3] whitespace-nowrap"
+          >
+            <Tags className="h-3.5 w-3.5 text-[#2d7255]" aria-hidden="true" />
+            Categorias
+          </button>
+          <button
+            type="button"
             onClick={() => setScopeAllMonths((v) => !v)}
             className="rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3] whitespace-nowrap"
           >
@@ -109,6 +125,7 @@ export function TransactionsView({
               exportTransactionsCSV(
                 filtered,
                 `tudo-em-dia-${scopeAllMonths ? 'completo' : selectedMonth}.csv`,
+                categoryMap,
               )
             }
             className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#dce4dc] bg-white px-3 py-2 text-[12px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3] disabled:opacity-45 whitespace-nowrap"
@@ -180,14 +197,14 @@ export function TransactionsView({
             >
               <option value="all">Todas as categorias</option>
               <optgroup label="Despesas">
-                {EXPENSE_CATEGORY_LIST.map((c) => (
+                {expenseCategories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.label}
                   </option>
                 ))}
               </optgroup>
               <optgroup label="Receitas">
-                {INCOME_CATEGORY_LIST.map((c) => (
+                {incomeCategories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.label}
                   </option>
@@ -261,7 +278,7 @@ export function TransactionsView({
       ) : (
         <div className="divide-y divide-[#eff3ef]">
           {filtered.map((tx) => {
-            const cat = ALL_CATEGORIES[tx.category];
+            const cat = resolveCategoryMeta(tx.category, categoryMap, tx.type);
             const isIncome = tx.type === 'income';
             const isPending = tx.status === 'pending';
 

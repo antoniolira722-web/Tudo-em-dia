@@ -1,4 +1,9 @@
-import { ALL_CATEGORIES, PAYMENT_METHOD_LABELS, Transaction } from '../types/finance';
+import {
+  ALL_CATEGORIES,
+  CategoryMeta,
+  PAYMENT_METHOD_LABELS,
+  Transaction,
+} from '../types/finance';
 
 const brlFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -141,7 +146,11 @@ export function getDaysInMonth(monthKey: string): number {
   return new Date(y, m, 0).getDate();
 }
 
-export function exportTransactionsCSV(transactions: Transaction[], filename: string): void {
+export function exportTransactionsCSV(
+  transactions: Transaction[],
+  filename: string,
+  categoryMap?: Record<string, CategoryMeta>,
+): void {
   const headers = ['Data', 'Descrição', 'Tipo', 'Categoria', 'Pagamento', 'Situação', 'Valor (R$)'];
   const rows = transactions
     .slice()
@@ -150,7 +159,7 @@ export function exportTransactionsCSV(transactions: Transaction[], filename: str
       t.date,
       `"${t.title.replace(/"/g, '""')}"`,
       t.type === 'income' ? 'Receita' : 'Despesa',
-      ALL_CATEGORIES[t.category]?.label ?? t.category,
+      categoryMap?.[t.category]?.label ?? ALL_CATEGORIES[t.category]?.label ?? t.category,
       PAYMENT_METHOD_LABELS[t.paymentMethod],
       t.status === 'paid' ? (t.type === 'income' ? 'Recebido' : 'Pago') : 'Pendente',
       (t.type === 'income' ? t.amount : -t.amount).toFixed(2).replace('.', ','),

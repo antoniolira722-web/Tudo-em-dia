@@ -1,22 +1,24 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Tags, Trash2 } from 'lucide-react';
 import { FormEvent, useMemo, useState } from 'react';
 import {
   CategoryBudget,
-  EXPENSE_CATEGORIES,
-  EXPENSE_CATEGORY_LIST,
+  CategoryMeta,
   ExpenseCategoryId,
   SavingsGoal,
   Transaction,
+  TransactionType,
 } from '../types/finance';
 import { formatBRL, formatDateShort, formatPercent, getTodayISO } from '../utils/format';
 
 interface BudgetsGoalsViewProps {
   transactions: Transaction[];
   budgets: CategoryBudget[];
+  expenseCategories: CategoryMeta[];
   goals: SavingsGoal[];
   selectedMonth: string;
   includePending: boolean;
   onUpdateBudget: (category: ExpenseCategoryId, limit: number) => void;
+  onManageCategories: (type: TransactionType) => void;
   onAddGoal: (goal: Omit<SavingsGoal, 'id'>) => void;
   onContributeGoal: (id: string, delta: number) => void;
   onDeleteGoal: (id: string) => void;
@@ -25,10 +27,12 @@ interface BudgetsGoalsViewProps {
 export function BudgetsGoalsView({
   transactions,
   budgets,
+  expenseCategories,
   goals,
   selectedMonth,
   includePending,
   onUpdateBudget,
+  onManageCategories,
   onAddGoal,
   onContributeGoal,
   onDeleteGoal,
@@ -58,7 +62,7 @@ export function BudgetsGoalsView({
   }, [transactions, selectedMonth, includePending]);
 
   const budgetRows = useMemo(() => {
-    return EXPENSE_CATEGORY_LIST.map((meta) => {
+    return expenseCategories.map((meta) => {
       const cat = meta.id as ExpenseCategoryId;
       const found = budgets.find((b) => b.category === cat);
       const limit = found?.limit ?? 0;
@@ -66,7 +70,7 @@ export function BudgetsGoalsView({
       const pct = limit > 0 ? (spent / limit) * 100 : 0;
       return { cat, label: meta.label, color: meta.color, limit, spent, pct };
     });
-  }, [budgets, spentByCategory]);
+  }, [expenseCategories, budgets, spentByCategory]);
 
   const totalBudget = budgetRows.reduce((acc, r) => acc + r.limit, 0);
   const totalSpent = budgetRows.reduce((acc, r) => acc + r.spent, 0);
@@ -108,7 +112,7 @@ export function BudgetsGoalsView({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] lg:items-start">
       {/* Category monthly limits */}
       <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#20352d]">
               Limites mensais por categoria
@@ -124,6 +128,14 @@ export function BudgetsGoalsView({
               </span>
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => onManageCategories('expense')}
+            className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#e8f2eb] px-3 py-1.5 text-[12px] font-semibold text-[#205840] transition-colors hover:bg-[#2d7255] hover:text-white whitespace-nowrap shrink-0"
+          >
+            <Tags className="h-3.5 w-3.5" aria-hidden="true" />
+            Gerenciar categorias
+          </button>
         </div>
 
         <div className="mt-5 divide-y divide-[#eff3ef]">
@@ -147,7 +159,7 @@ export function BudgetsGoalsView({
                   <div className="flex items-center gap-2.5">
                     <span
                       className="h-2.5 w-2.5 rounded-[3px]"
-                      style={{ backgroundColor: EXPENSE_CATEGORIES[row.cat].color }}
+                      style={{ backgroundColor: row.color }}
                       aria-hidden="true"
                     />
                     <span className="text-[14px] font-semibold text-[#20352d]">{row.label}</span>

@@ -1,10 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
-import { EXPENSE_CATEGORIES, ExpenseCategoryId, Transaction } from '../../types/finance';
+import {
+  CategoryMeta,
+  ExpenseCategoryId,
+  Transaction,
+  resolveCategoryMeta,
+} from '../../types/finance';
 import { formatBRL, formatPercent } from '../../utils/format';
 
 interface CategoryDonutChartProps {
   transactions: Transaction[];
+  categoryMap: Record<string, CategoryMeta>;
   selectedMonth: string;
   includePending: boolean;
   onSelectCategory?: (category: ExpenseCategoryId) => void;
@@ -21,6 +27,7 @@ interface SliceItem {
 
 export function CategoryDonutChart({
   transactions,
+  categoryMap,
   selectedMonth,
   includePending,
   onSelectCategory,
@@ -48,7 +55,7 @@ export function CategoryDonutChart({
 
     const items: SliceItem[] = Array.from(map.entries())
       .map(([catId, info]) => {
-        const meta = EXPENSE_CATEGORIES[catId] ?? EXPENSE_CATEGORIES.outros;
+        const meta = resolveCategoryMeta(catId, categoryMap, 'expense');
         return {
           id: catId,
           label: meta.label,
@@ -61,7 +68,7 @@ export function CategoryDonutChart({
       .sort((a, b) => b.value - a.value);
 
     return { slices: items, totalExpense: total };
-  }, [transactions, selectedMonth, includePending]);
+  }, [transactions, categoryMap, selectedMonth, includePending]);
 
   const activeSlice = slices.find((s) => s.id === hoveredId) ?? null;
 
