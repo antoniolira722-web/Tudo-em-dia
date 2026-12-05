@@ -146,8 +146,8 @@ export function LandingPage({
 
       <main id="inicio">
         {/* HERO SECTION: Proposition + Single Dominant Editorial Visual */}
-        <section className="mx-auto max-w-[1200px] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:pb-16 lg:pt-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-12">
+        <section className="mx-auto max-w-[1200px] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:pb-16 lg:pt-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-12">
             {/* Hero copy & CTA */}
             <div className="flex flex-col justify-center">
               <p className="text-[13px] font-semibold text-[#2d7255]">
@@ -208,18 +208,20 @@ export function LandingPage({
               </p>
             </div>
 
-            {/* Dominant Hero Visual */}
-            <div className="relative overflow-hidden rounded-[22px] border border-[#dce4dc] bg-[#e9efe9] min-h-[280px] lg:min-h-[380px]">
+            {/* Dominant Hero Visual — Real Mobile App Screen */}
+            <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-[24px] border border-[#dce4dc] bg-gradient-to-br from-[#e8f2eb] via-[#f2f7f3] to-[#dceae0] px-6 py-8 sm:px-10 sm:py-10">
               {!heroImgFailed ? (
-                <img
-                  src="/src/assets/images/hero_finance_calm_1796482011398.jpg"
-                  alt="Mesa iluminada com celular, caderno e café representando tranquilidade financeira no Tudo em Dia"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="h-full w-full object-cover"
-                />
+                <div className="w-full max-w-[272px] overflow-hidden rounded-[22px] border border-[#c8d6cb] bg-[#f5f7f3] shadow-[0_24px_56px_rgba(32,53,45,0.16)] sm:max-w-[296px]">
+                  <img
+                    src="/assets/aistudio/image_b24d135d.png"
+                    alt="Tela real do aplicativo Tudo em Dia no celular exibindo lançamento rápido com leitura de conta por foto, categorias editáveis e visão geral das finanças"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgFailed(true)}
+                    className="-mb-[6.5%] block h-auto w-full"
+                  />
+                </div>
               ) : (
-                <div className="flex h-full min-h-[320px] flex-col items-center justify-center bg-[#e8f2eb] p-8 text-center">
+                <div className="flex min-h-[340px] w-full flex-col items-center justify-center p-8 text-center">
                   <img
                     src="/assets/aistudio/image_d09b9079.png"
                     alt="Tudo em Dia — Controle financeiro"
@@ -228,14 +230,9 @@ export function LandingPage({
                   />
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#162620]/80 via-[#162620]/30 to-transparent px-6 pb-5 pt-16 text-white">
-                <p className="text-[13px] font-semibold tracking-wide text-white/95">
-                  Tudo em Dia · Seu controle financeiro sem planilhas
-                </p>
-                <p className="mt-0.5 text-[12px] text-white/80">
-                  Acompanhe saldo do mês, contas a vencer e gastos no cartão em um único lugar.
-                </p>
-              </div>
+              <p className="mt-4 text-center text-[12px] font-medium text-[#4c5e54]">
+                Tela real do Tudo em Dia no celular · Leitura de contas por foto e sincronização na nuvem
+              </p>
             </div>
           </div>
 
