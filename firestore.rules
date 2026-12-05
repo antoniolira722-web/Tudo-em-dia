@@ -1,0 +1,319 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function userProfileExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'plan', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'plan', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.plan is string
+        && data.plan in ['free', 'pro']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Transaction
+    function isValidTransaction(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'title', 'type', 'amount', 'category',
+          'date', 'status', 'paymentMethod', 'recurring',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'title', 'type', 'amount', 'category',
+          'date', 'status', 'paymentMethod', 'recurring',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.type is string
+        && data.type in ['income', 'expense']
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 100000000
+        && data.category is string
+        && (
+          (data.type == 'expense' && data.category in [
+            'moradia', 'alimentacao', 'transporte', 'saude',
+            'lazer', 'educacao', 'assinaturas', 'outros'
+          ]) ||
+          (data.type == 'income' && data.category in [
+            'salario', 'freelance', 'investimentos', 'outros_ganhos'
+          ])
+        )
+        && isValidDateString(data.date)
+        && data.status is string
+        && data.status in ['paid', 'pending']
+        && data.paymentMethod is string
+        && data.paymentMethod in ['pix', 'credit', 'debit', 'boleto', 'transfer', 'cash']
+        && data.recurring is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: CategoryBudget
+    function isValidCategoryBudget(data, userId, categoryId) {
+      return data.keys().hasAll(['userId', 'category', 'limit', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'category', 'limit', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.category is string
+        && data.category == categoryId
+        && data.category in [
+          'moradia', 'alimentacao', 'transporte', 'saude',
+          'lazer', 'educacao', 'assinaturas', 'outros'
+        ]
+        && data.limit is number
+        && data.limit >= 0
+        && data.limit <= 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SavingsGoal
+    function isValidSavingsGoal(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'title', 'targetAmount', 'currentAmount',
+          'targetDate', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'title', 'targetAmount', 'currentAmount',
+          'targetDate', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.targetAmount is number
+        && data.targetAmount > 0
+        && data.targetAmount <= 100000000
+        && data.currentAmount is number
+        && data.currentAmount >= 0
+        && data.currentAmount <= 100000000
+        && isValidDateString(data.targetDate)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection: /users/{userId}
+    match /users/{userId} {
+      allow list: if false;
+
+      allow get: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId);
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().plan == 'free'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().plan == existing().plan
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      allow delete: if false;
+
+      // Subcollection: /users/{userId}/transactions/{transactionId}
+      match /transactions/{transactionId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && (
+            // Action: Toggle paid/pending status
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+            // Action: Edit transaction details
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'type', 'amount', 'category', 'date',
+              'status', 'paymentMethod', 'recurring', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid
+          && userProfileExists(userId);
+      }
+
+      // Subcollection: /users/{userId}/budgets/{categoryId}
+      match /budgets/{categoryId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(categoryId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(categoryId)
+          && isOwner(userId)
+          && isValidCategoryBudget(incoming(), userId, categoryId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(categoryId)
+          && isOwner(userId)
+          && isValidCategoryBudget(incoming(), userId, categoryId)
+          && incoming().userId == existing().userId
+          && incoming().category == existing().category
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['limit', 'updatedAt']);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(categoryId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid
+          && userProfileExists(userId);
+      }
+
+      // Subcollection: /users/{userId}/goals/{goalId}
+      match /goals/{goalId} {
+        allow get: if isSignedIn()
+          && isValidId(userId)
+          && isValidId(goalId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && isOwner(userId)
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(goalId)
+          && isOwner(userId)
+          && isValidSavingsGoal(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(goalId)
+          && isOwner(userId)
+          && isValidSavingsGoal(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && (
+            // Action: Contribute or adjust saved amount
+            incoming().diff(existing()).affectedKeys().hasOnly(['currentAmount', 'updatedAt']) ||
+            // Action: Edit goal details
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'targetAmount', 'currentAmount', 'targetDate', 'updatedAt'
+            ])
+          );
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(goalId)
+          && isOwner(userId)
+          && existing().userId == request.auth.uid
+          && userProfileExists(userId);
+      }
+    }
+  }
+}

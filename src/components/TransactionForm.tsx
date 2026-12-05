@@ -1,0 +1,309 @@
+import { FormEvent, useEffect, useState } from 'react';
+import {
+  CategoryId,
+  EXPENSE_CATEGORY_LIST,
+  INCOME_CATEGORY_LIST,
+  PAYMENT_METHOD_LABELS,
+  PaymentMethod,
+  Transaction,
+  TransactionStatus,
+  TransactionType,
+} from '../types/finance';
+import { getTodayISO } from '../utils/format';
+
+interface TransactionFormProps {
+  initialData?: Transaction | null;
+  defaultType?: TransactionType;
+  defaultStatus?: TransactionStatus;
+  onSubmit: (tx: Omit<Transaction, 'id'>) => void;
+  onCancel?: () => void;
+  compact?: boolean;
+}
+
+export function TransactionForm({
+  initialData,
+  defaultType = 'expense',
+  defaultStatus = 'paid',
+  onSubmit,
+  onCancel,
+  compact = false,
+}: TransactionFormProps) {
+  const [type, setType] = useState<TransactionType>(initialData?.type ?? defaultType);
+  const [title, setTitle] = useState(initialData?.title ?? '');
+  const [amountRaw, setAmountRaw] = useState(
+    initialData ? initialData.amount.toFixed(2).replace('.', ',') : '',
+  );
+  const [category, setCategory] = useState<CategoryId>(
+    initialData?.category ?? (defaultType === 'income' ? 'salario' : 'alimentacao'),
+  );
+  const [date, setDate] = useState(initialData?.date ?? getTodayISO());
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
+    initialData?.paymentMethod ?? 'pix',
+  );
+  const [status, setStatus] = useState<TransactionStatus>(initialData?.status ?? defaultStatus);
+  const [recurring, setRecurring] = useState(Boolean(initialData?.recurring));
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (initialData) {
+      setType(initialData.type);
+      setTitle(initialData.title);
+      setAmountRaw(initialData.amount.toFixed(2).replace('.', ','));
+      setCategory(initialData.category);
+      setDate(initialData.date);
+      setPaymentMethod(initialData.paymentMethod);
+      setStatus(initialData.status);
+      setRecurring(Boolean(initialData.recurring));
+      setError('');
+    }
+  }, [initialData]);
+
+  const categories = type === 'income' ? INCOME_CATEGORY_LIST : EXPENSE_CATEGORY_LIST;
+
+  const handleTypeChange = (nextType: TransactionType) => {
+    setType(nextType);
+    const validIds = (nextType === 'income' ? INCOME_CATEGORY_LIST : EXPENSE_CATEGORY_LIST).map(
+      (c) => c.id,
+    );
+    if (!validIds.includes(category)) {
+      setCategory(nextType === 'income' ? 'salario' : 'alimentacao');
+    }
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const cleanedTitle = title.trim();
+    if (!cleanedTitle) {
+      setError('Informe uma descrição para o lançamento.');
+      return;
+    }
+
+    const normalized = amountRaw.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '');
+    const parsedAmount = Number.parseFloat(normalized);
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      setError('Informe um valor válido maior que zero.');
+      return;
+    }
+
+    onSubmit({
+      title: cleanedTitle,
+      type,
+      amount: Math.round(parsedAmount * 100) / 100,
+      category,
+      date,
+      paymentMethod,
+      status,
+      recurring,
+    });
+
+    if (!initialData) {
+      setTitle('');
+      setAmountRaw('');
+      setError('');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+      {/* Type segmented control */}
+      <div
+        className="grid grid-cols-2 gap-1 rounded-[10px] bg-[#f1f5f1] p-1"
+        role="tablist"
+        aria-label="Tipo de lançamento"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={type === 'expense'}
+          onClick={() => handleTypeChange('expense')}
+          className={`rounded-[7px] py-2 text-[13px] font-semibold transition-colors ${
+            type === 'expense'
+              ? 'bg-white text-[#a7433d] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+              : 'text-[#5a6b62] hover:text-[#20352d]'
+          }`}
+        >
+          Despesa
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={type === 'income'}
+          onClick={() => handleTypeChange('income')}
+          className={`rounded-[7px] py-2 text-[13px] font-semibold transition-colors ${
+            type === 'income'
+              ? 'bg-white text-[#205840] shadow-[0_1px_2px_rgba(32,53,45,0.08)]'
+              : 'text-[#5a6b62] hover:text-[#20352d]'
+          }`}
+        >
+          Receita
+        </button>
+      </div>
+
+      <div>
+        <label
+          htmlFor={compact ? 'quick-title' : 'modal-title'}
+          className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+        >
+          Descrição
+        </label>
+        <input
+          id={compact ? 'quick-title' : 'modal-title'}
+          type="text"
+          maxLength={80}
+          required
+          value={title}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            if (error) setError('');
+          }}
+          placeholder={type === 'income' ? 'Ex.: salário, projeto freelance' : 'Ex.: conta de luz, mercado'}
+          className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
+        />
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label
+            htmlFor={compact ? 'quick-amount' : 'modal-amount'}
+            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+          >
+            Valor (R$)
+          </label>
+          <input
+            id={compact ? 'quick-amount' : 'modal-amount'}
+            type="text"
+            inputMode="decimal"
+            required
+            value={amountRaw}
+            onChange={(e) => {
+              setAmountRaw(e.target.value);
+              if (error) setError('');
+            }}
+            placeholder="0,00"
+            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 font-mono text-[14px] tabular-nums text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor={compact ? 'quick-date' : 'modal-date'}
+            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+          >
+            {status === 'pending' ? 'Vencimento' : 'Data'}
+          </label>
+          <input
+            id={compact ? 'quick-date' : 'modal-date'}
+            type="date"
+            required
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] tabular-nums text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <label
+            htmlFor={compact ? 'quick-category' : 'modal-category'}
+            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+          >
+            Categoria
+          </label>
+          <select
+            id={compact ? 'quick-category' : 'modal-category'}
+            value={category}
+            onChange={(e) => setCategory(e.target.value as CategoryId)}
+            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+          >
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor={compact ? 'quick-method' : 'modal-method'}
+            className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
+          >
+            Forma
+          </label>
+          <select
+            id={compact ? 'quick-method' : 'modal-method'}
+            value={paymentMethod}
+            onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
+            className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+          >
+            {(Object.keys(PAYMENT_METHOD_LABELS) as PaymentMethod[]).map((method) => (
+              <option key={method} value={method}>
+                {PAYMENT_METHOD_LABELS[method]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
+        <div className="flex items-center gap-4 text-[13px] text-[#20352d]">
+          <label className="inline-flex cursor-pointer items-center gap-2">
+            <input
+              type="radio"
+              name={compact ? 'quick-status' : 'modal-status'}
+              checked={status === 'paid'}
+              onChange={() => setStatus('paid')}
+              className="h-4 w-4 accent-[#2d7255]"
+            />
+            <span>{type === 'income' ? 'Recebido' : 'Pago'}</span>
+          </label>
+          <label className="inline-flex cursor-pointer items-center gap-2">
+            <input
+              type="radio"
+              name={compact ? 'quick-status' : 'modal-status'}
+              checked={status === 'pending'}
+              onChange={() => setStatus('pending')}
+              className="h-4 w-4 accent-[#2d7255]"
+            />
+            <span>Pendente</span>
+          </label>
+        </div>
+
+        <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#5a6b62]">
+          <input
+            type="checkbox"
+            checked={recurring}
+            onChange={(e) => setRecurring(e.target.checked)}
+            className="h-4 w-4 rounded accent-[#2d7255]"
+          />
+          <span>Fixo mensal</span>
+        </label>
+      </div>
+
+      {error && (
+        <p role="alert" className="text-[12px] font-medium text-[#a7433d]">
+          {error}
+        </p>
+      )}
+
+      <div className="flex items-center gap-2.5 pt-1">
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="flex-1 rounded-[10px] border border-[#dce4dc] bg-white px-4 py-2.5 text-[14px] font-semibold text-[#20352d] transition-colors hover:bg-[#f5f7f3]"
+          >
+            Cancelar
+          </button>
+        )}
+        <button
+          type="submit"
+          className="flex-1 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840]"
+        >
+          {initialData ? 'Salvar alterações' : 'Adicionar lançamento'}
+        </button>
+      </div>
+    </form>
+  );
+}

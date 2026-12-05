@@ -1,0 +1,8 @@
+{
+  "name": "Tudo em Dia — Controle Financeiro Pessoal",
+  "description": "Aplicativo de controle financeiro pessoal com gráficos intuitivos, fluxo de caixa, contas a pagar e metas mensais salvos no navegador.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
