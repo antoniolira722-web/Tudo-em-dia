@@ -32,10 +32,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#f5f7f3] p-6 text-[#20352d]">
           <div className="w-full max-w-md rounded-[18px] border border-[#dce4dc] bg-white p-6 text-center">
-            <div className="mx-auto grid h-11 w-11 place-items-center rounded-[12px] bg-[#2d7255] text-[18px] font-bold text-white">
-              ✓
-            </div>
-            <h1 className="mt-4 text-[18px] font-bold">
+            <img
+              src="/assets/aistudio/image_d09b9079.png"
+              alt="Logo Tudo em Dia"
+              referrerPolicy="no-referrer"
+              className="mx-auto h-24 w-24 object-contain mix-blend-multiply"
+            />
+            <h1 className="mt-3 text-[18px] font-bold">
               {this.state.isQuotaError
                 ? 'Limite diário de sincronização atingido'
                 : 'Algo inesperado aconteceu'}

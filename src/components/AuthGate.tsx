@@ -18,11 +18,13 @@ export function AuthGate({
     <div className="flex min-h-screen flex-col justify-between bg-[#f5f7f3] px-4 py-8 text-[#20352d] sm:px-8">
       <header className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <span
-            className="grid h-9 w-9 place-items-center rounded-[12px] bg-[#2d7255] text-[17px] font-bold text-white"
-            aria-hidden="true"
-          >
-            ✓
+          <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-[10px]">
+            <img
+              src="/assets/aistudio/image_d09b9079.png"
+              alt="Logo Tudo em Dia"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute -left-[93%] -top-[58%] h-[276%] w-[276%] max-w-none mix-blend-multiply"
+            />
           </span>
           <span className="font-display text-[18px] font-extrabold tracking-[-0.03em]">
             Tudo em Dia
@@ -72,6 +74,14 @@ export function AuthGate({
         </div>
 
         <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-6 sm:p-7">
+          <div className="mx-auto mb-4 flex h-28 w-44 items-center justify-center overflow-hidden">
+            <img
+              src="/assets/aistudio/image_d09b9079.png"
+              alt="Tudo em Dia — Controle financeiro"
+              referrerPolicy="no-referrer"
+              className="h-48 w-48 max-w-none object-contain mix-blend-multiply"
+            />
+          </div>
           <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[#20352d]">
             Acesse sua conta
           </h2>

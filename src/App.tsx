@@ -210,8 +210,14 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f5f7f3] text-[14px] font-medium text-[#5a6b62]">
-        Carregando Tudo em Dia...
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#f5f7f3] text-[14px] font-medium text-[#5a6b62]">
+        <img
+          src="/assets/aistudio/image_d09b9079.png"
+          alt="Logo Tudo em Dia"
+          referrerPolicy="no-referrer"
+          className="h-28 w-28 object-contain mix-blend-multiply"
+        />
+        <span>Carregando Tudo em Dia...</span>
       </div>
     );
   }
@@ -243,11 +249,13 @@ export default function App() {
             onClick={() => setView('overview')}
             className="flex shrink-0 items-center gap-2.5 text-left whitespace-nowrap"
           >
-            <span
-              className="grid h-9 w-9 place-items-center rounded-[12px] bg-[#2d7255] text-[17px] font-bold text-white"
-              aria-hidden="true"
-            >
-              ✓
+            <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-[10px]">
+              <img
+                src="/assets/aistudio/image_d09b9079.png"
+                alt="Logo Tudo em Dia"
+                referrerPolicy="no-referrer"
+                className="pointer-events-none absolute -left-[93%] -top-[58%] h-[276%] w-[276%] max-w-none mix-blend-multiply"
+              />
             </span>
             <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#20352d]">
               Tudo em Dia
