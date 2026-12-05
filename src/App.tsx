@@ -208,6 +208,38 @@ export default function App() {
     { id: 'budgets', label: 'Metas e limites' },
   ];
 
+  const renderQuickAddCard = (extraClassName: string) => (
+    <section
+      className={`rounded-[18px] border border-[#e4ebe4] bg-white p-5 ${extraClassName}`}
+    >
+      <div className="mb-4">
+        <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#20352d]">
+          Lançamento rápido
+        </h2>
+        <p className="mt-0.5 text-[12px] text-[#5a6b62]">
+          Fotografe uma conta ou preencha em segundos.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setScannerOpen(true)}
+        className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#cde0d3] bg-[#f2f8f4] px-3.5 py-2.5 text-[13px] font-semibold text-[#205840] transition-colors hover:bg-[#e8f2eb]"
+      >
+        <Camera className="h-4 w-4" aria-hidden="true" />
+        Tirar foto da conta
+      </button>
+
+      <TransactionForm
+        compact
+        onSubmit={(data) => {
+          addTransaction(data);
+          showFeedback('Lançamento registrado e gráficos atualizados.');
+        }}
+      />
+    </section>
+  );
+
   if (!authReady) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#f5f7f3] text-[14px] font-medium text-[#5a6b62]">
@@ -330,7 +362,34 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-4 pb-16 pt-7 sm:px-8 sm:pt-9">
+      <main className="mx-auto max-w-[1200px] px-4 pb-16 pt-5 sm:px-8 sm:pt-9">
+        {/* Transient action confirmation or sync alert */}
+        {(feedback || syncError) && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`mb-5 flex items-center justify-between rounded-[12px] border px-4 py-2.5 text-[13px] font-medium ${
+              syncError
+                ? 'border-[#efd2cf] bg-[#fdf0ef] text-[#a7433d]'
+                : 'border-[#cde0d3] bg-[#e8f2eb] text-[#205840]'
+            }`}
+          >
+            <span>{syncError ?? feedback}</span>
+            {feedback && (
+              <button
+                type="button"
+                onClick={() => setFeedback(null)}
+                className="text-[12px] font-semibold hover:underline"
+              >
+                Fechar
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Mobile-first Quick Add & Bill Photo card at the top of the app */}
+        {view === 'overview' && renderQuickAddCard('mb-6 lg:hidden')}
+
         {/* Welcome + Period Controls */}
         <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -429,30 +488,6 @@ export default function App() {
             </div>
           </div>
         </div>
-
-        {/* Transient action confirmation or sync alert */}
-        {(feedback || syncError) && (
-          <div
-            role="status"
-            aria-live="polite"
-            className={`mb-5 flex items-center justify-between rounded-[12px] border px-4 py-2.5 text-[13px] font-medium ${
-              syncError
-                ? 'border-[#efd2cf] bg-[#fdf0ef] text-[#a7433d]'
-                : 'border-[#cde0d3] bg-[#e8f2eb] text-[#205840]'
-            }`}
-          >
-            <span>{syncError ?? feedback}</span>
-            {feedback && (
-              <button
-                type="button"
-                onClick={() => setFeedback(null)}
-                className="text-[12px] font-semibold hover:underline"
-              >
-                Fechar
-              </button>
-            )}
-          </div>
-        )}
 
         {cloudLoading && (
           <div className="mb-5 rounded-[12px] border border-[#dce4dc] bg-white px-4 py-3 text-[13px] text-[#5a6b62]">
@@ -595,34 +630,8 @@ export default function App() {
                   )}
                 </section>
 
-                {/* Quick-add card (classic Tudo em Dia ergonomics + camera bill scan) */}
-                <section className="rounded-[18px] border border-[#e4ebe4] bg-white p-5">
-                  <div className="mb-4">
-                    <h2 className="text-[16px] font-bold tracking-[-0.02em] text-[#20352d]">
-                      Lançamento rápido
-                    </h2>
-                    <p className="mt-0.5 text-[12px] text-[#5a6b62]">
-                      Fotografe uma conta ou preencha em segundos.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setScannerOpen(true)}
-                    className="mb-4 flex w-full items-center justify-center gap-2 rounded-[10px] border border-[#cde0d3] bg-[#f2f8f4] px-3.5 py-2.5 text-[13px] font-semibold text-[#205840] transition-colors hover:bg-[#e8f2eb]"
-                  >
-                    <Camera className="h-4 w-4" aria-hidden="true" />
-                    Tirar foto da conta
-                  </button>
-
-                  <TransactionForm
-                    compact
-                    onSubmit={(data) => {
-                      addTransaction(data);
-                      showFeedback('Lançamento registrado e gráficos atualizados.');
-                    }}
-                  />
-                </section>
+                {/* Quick-add card (desktop sidebar; shown at top on smartphones) */}
+                {renderQuickAddCard('hidden lg:block')}
 
                 {/* Privacy & data management tip */}
                 <section className="rounded-[16px] bg-[#edf4ee] px-5 py-4 text-[12px] text-[#455c4f]">
