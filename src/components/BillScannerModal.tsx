@@ -7,7 +7,8 @@ import {
   TransactionType,
   resolveCategoryMeta,
 } from '../types/finance';
-import { formatBRL, formatDateLong, getDaysInMonth, getTodayISO, shiftMonthKey } from '../utils/format';
+import { formatBRL, formatDateLong, getTodayISO } from '../utils/format';
+import { buildInstallmentTransactions } from '../utils/installments';
 import { TransactionForm } from './TransactionForm';
 
 interface BillScannerModalProps {
@@ -19,7 +20,7 @@ interface BillScannerModalProps {
   onClose: () => void;
   onAutoRegister: (tx: Omit<Transaction, 'id'>, extraInstallments?: Omit<Transaction, 'id'>[]) => Transaction;
   onUpdateRegistered: (id: string, patch: Omit<Transaction, 'id'>) => void;
-  onManualConfirm: (tx: Omit<Transaction, 'id'>) => void;
+  onManualConfirm: (tx: Omit<Transaction, 'id'>, extraInstallments?: Omit<Transaction, 'id'>[]) => void;
 }
 
 type ScannerStage = 'choose' | 'camera' | 'analyzing' | 'review' | 'registered';
@@ -30,31 +31,6 @@ interface ScanApiResponse {
   confidence: 'high' | 'medium' | 'low';
   summary: string;
   error?: string;
-}
-
-function buildInstallments(
-  base: Omit<Transaction, 'id'>,
-  count: number,
-): { first: Omit<Transaction, 'id'>; rest: Omit<Transaction, 'id'>[] } {
-  const perInstallment = Math.round((base.amount / count) * 100) / 100;
-  const remainder = Math.round((base.amount - perInstallment * count) * 100) / 100;
-  const baseMonth = base.date.slice(0, 7);
-  const baseDay = Number(base.date.slice(8, 10)) || 1;
-
-  const list: Omit<Transaction, 'id'>[] = [];
-  for (let i = 0; i < count; i++) {
-    const mk = shiftMonthKey(baseMonth, i);
-    const safeDay = Math.min(baseDay, getDaysInMonth(mk));
-    const amount = i === 0 ? Math.round((perInstallment + remainder) * 100) / 100 : perInstallment;
-    list.push({
-      ...base,
-      title: `${base.title} (${i + 1}/${count})`,
-      amount,
-      date: `${mk}-${String(safeDay).padStart(2, '0')}`,
-      status: i === 0 ? base.status : 'pending',
-    });
-  }
-  return { first: list[0], rest: list.slice(1) };
 }
 
 function readBlobAsDataUrl(blob: Blob): Promise<string> {
@@ -212,7 +188,7 @@ export function BillScannerModal({
 
       if (canAutoSave) {
         if (installments > 1) {
-          const { first, rest } = buildInstallments(payload.transaction, installments);
+          const { first, rest } = buildInstallmentTransactions(payload.transaction, installments);
           const created = onAutoRegister(first, rest);
           setSavedTx(created);
         } else {
@@ -655,14 +631,16 @@ export function BillScannerModal({
                 id: savedTx?.id ?? 'preview',
                 ...(savedTx ?? extracted),
               }}
+              allowInstallments={!savedTx}
+              initialInstallments={!savedTx ? installmentCount : 1}
               expenseCategories={expenseCategories}
               incomeCategories={incomeCategories}
               onManageCategories={onManageCategories}
-              onSubmit={(data) => {
+              onSubmit={(data, extraInstallments) => {
                 if (savedTx) {
                   onUpdateRegistered(savedTx.id, data);
                 } else {
-                  onManualConfirm(data);
+                  onManualConfirm(data, extraInstallments);
                 }
                 onClose();
               }}

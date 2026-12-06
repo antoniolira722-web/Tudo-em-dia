@@ -67,6 +67,7 @@ export default function App() {
     updateCategory,
     deleteCategory,
     addTransaction,
+    addTransactionsBatch,
     updateTransaction,
     toggleTransactionStatus,
     deleteTransaction,
@@ -227,14 +228,25 @@ export default function App() {
     setModalOpen(true);
   };
 
-  const handleSaveModal = (data: Omit<Transaction, 'id'>) => {
+  const handleSaveModal = (
+    data: Omit<Transaction, 'id'>,
+    extraInstallments?: Omit<Transaction, 'id'>[],
+  ) => {
     if (editingTx) {
       updateTransaction(editingTx.id, data);
       showFeedback('Lançamento atualizado.');
     } else {
       if (!canCreateTransaction()) return;
-      addTransaction(data);
-      showFeedback('Lançamento adicionado.');
+      if (extraInstallments && extraInstallments.length > 0) {
+        addTransactionsBatch([data, ...extraInstallments]);
+        const totalCount = 1 + extraInstallments.length;
+        showFeedback(
+          `"${data.title.replace(/\s*\(1\/\d+\)$/, '')}" lançada em ${totalCount} parcelas.`,
+        );
+      } else {
+        addTransaction(data);
+        showFeedback('Lançamento adicionado.');
+      }
     }
   };
 
@@ -353,10 +365,18 @@ export default function App() {
         expenseCategories={expenseCategories}
         incomeCategories={incomeCategories}
         onManageCategories={openCategoryManager}
-        onSubmit={(data) => {
+        onSubmit={(data, extraInstallments) => {
           if (!canCreateTransaction()) return;
-          addTransaction(data);
-          showFeedback('Lançamento registrado e gráficos atualizados.');
+          if (extraInstallments && extraInstallments.length > 0) {
+            addTransactionsBatch([data, ...extraInstallments]);
+            const totalCount = 1 + extraInstallments.length;
+            showFeedback(
+              `"${data.title.replace(/\s*\(1\/\d+\)$/, '')}" lançada em ${totalCount} parcelas.`,
+            );
+          } else {
+            addTransaction(data);
+            showFeedback('Lançamento registrado e gráficos atualizados.');
+          }
         }}
       />
     </section>
@@ -982,12 +1002,10 @@ export default function App() {
         onClose={() => setScannerOpen(false)}
         onAutoRegister={(data, extraInstallments) => {
           incrementScanCount();
-          const created = addTransaction(data);
-          if (extraInstallments && extraInstallments.length > 0) {
-            for (const inst of extraInstallments) {
-              addTransaction(inst);
-            }
-          }
+          const created =
+            extraInstallments && extraInstallments.length > 0
+              ? addTransactionsBatch([data, ...extraInstallments])[0]
+              : addTransaction(data);
           const txMonth = data.date.slice(0, 7);
           if (txMonth && /^\d{4}-\d{2}$/.test(txMonth)) {
             setSelectedMonth(txMonth);
@@ -1004,13 +1022,21 @@ export default function App() {
           updateTransaction(id, patch);
           showFeedback('Dados da conta atualizados.');
         }}
-        onManualConfirm={(data) => {
-          const created = addTransaction(data);
+        onManualConfirm={(data, extraInstallments) => {
+          const created =
+            extraInstallments && extraInstallments.length > 0
+              ? addTransactionsBatch([data, ...extraInstallments])[0]
+              : addTransaction(data);
           const txMonth = data.date.slice(0, 7);
           if (txMonth && /^\d{4}-\d{2}$/.test(txMonth)) {
             setSelectedMonth(txMonth);
           }
-          showFeedback(`"${created.title}" registrada.`);
+          const totalCount = 1 + (extraInstallments?.length ?? 0);
+          showFeedback(
+            totalCount > 1
+              ? `"${data.title.replace(/\s*\(1\/\d+\)$/, '')}" registrada em ${totalCount} parcelas.`
+              : `"${created.title}" registrada.`,
+          );
         }}
       />
 

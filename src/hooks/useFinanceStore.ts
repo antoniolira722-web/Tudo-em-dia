@@ -556,6 +556,54 @@ export function useFinanceStore({ userId, cloudReady }: UseFinanceStoreOptions) 
     [isCloudMode, userId, categoryMap],
   );
 
+  const addTransactionsBatch = useCallback(
+    (txList: Omit<Transaction, 'id'>[]): Transaction[] => {
+      if (txList.length === 0) return [];
+      const created: Transaction[] = txList.map((tx) => ({
+        id: generateSafeId('tx'),
+        title: tx.title.trim().slice(0, 80) || 'Lançamento',
+        type: tx.type,
+        amount: sanitizeAmount(tx.amount),
+        category: sanitizeCategory(tx.type, tx.category, categoryMap),
+        date: sanitizeDateString(tx.date),
+        status: tx.status,
+        paymentMethod: sanitizePaymentMethod(tx.paymentMethod),
+        recurring: Boolean(tx.recurring),
+      }));
+
+      if (isCloudMode && userId) {
+        const batch = writeBatch(db);
+        for (const cleanTx of created) {
+          batch.set(doc(db, 'users', userId, 'transactions', cleanTx.id), {
+            userId,
+            title: cleanTx.title,
+            type: cleanTx.type,
+            amount: cleanTx.amount,
+            category: cleanTx.category,
+            date: cleanTx.date,
+            status: cleanTx.status,
+            paymentMethod: cleanTx.paymentMethod,
+            recurring: Boolean(cleanTx.recurring),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+        void batch.commit().catch((error) => {
+          setSyncError('Erro ao salvar parcelas na nuvem.');
+          handleFirestoreError(error, OperationType.WRITE, `users/${userId}/transactions`);
+        });
+      } else {
+        setLocalState((prev) => ({
+          ...prev,
+          transactions: [...created, ...prev.transactions],
+        }));
+      }
+
+      return created;
+    },
+    [isCloudMode, userId, categoryMap],
+  );
+
   const updateTransaction = useCallback(
     (id: string, patch: Partial<Omit<Transaction, 'id'>>) => {
       if (isCloudMode && userId) {
@@ -915,6 +963,7 @@ export function useFinanceStore({ userId, cloudReady }: UseFinanceStoreOptions) 
     updateCategory,
     deleteCategory,
     addTransaction,
+    addTransactionsBatch,
     updateTransaction,
     toggleTransactionStatus,
     deleteTransaction,

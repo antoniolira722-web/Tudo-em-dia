@@ -12,7 +12,7 @@ interface TransactionModalProps {
   incomeCategories: CategoryMeta[];
   onManageCategories: (type: TransactionType) => void;
   onClose: () => void;
-  onSave: (tx: Omit<Transaction, 'id'>) => void;
+  onSave: (tx: Omit<Transaction, 'id'>, extraInstallments?: Omit<Transaction, 'id'>[]) => void;
   onSwitchToScanner?: () => void;
 }
 
@@ -96,8 +96,8 @@ export function TransactionModal({
           expenseCategories={expenseCategories}
           incomeCategories={incomeCategories}
           onManageCategories={onManageCategories}
-          onSubmit={(data) => {
-            onSave(data);
+          onSubmit={(data, extraInstallments) => {
+            onSave(data, extraInstallments);
             onClose();
           }}
           onCancel={onClose}

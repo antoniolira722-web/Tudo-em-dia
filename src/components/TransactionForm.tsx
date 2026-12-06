@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   CategoryId,
   CategoryMeta,
@@ -10,16 +10,24 @@ import {
   TransactionStatus,
   TransactionType,
 } from '../types/finance';
-import { getTodayISO } from '../utils/format';
+import { formatBRL, formatMonthShort, getTodayISO, shiftMonthKey } from '../utils/format';
+import {
+  InstallmentAmountMode,
+  buildInstallmentTransactions,
+} from '../utils/installments';
+
+const INSTALLMENT_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 18, 24];
 
 interface TransactionFormProps {
   initialData?: Transaction | null;
   defaultType?: TransactionType;
   defaultStatus?: TransactionStatus;
+  allowInstallments?: boolean;
+  initialInstallments?: number;
   expenseCategories?: CategoryMeta[];
   incomeCategories?: CategoryMeta[];
   onManageCategories?: (type: TransactionType) => void;
-  onSubmit: (tx: Omit<Transaction, 'id'>) => void;
+  onSubmit: (tx: Omit<Transaction, 'id'>, extraInstallments?: Omit<Transaction, 'id'>[]) => void;
   onCancel?: () => void;
   compact?: boolean;
 }
@@ -28,6 +36,8 @@ export function TransactionForm({
   initialData,
   defaultType = 'expense',
   defaultStatus = 'paid',
+  allowInstallments,
+  initialInstallments = 1,
   expenseCategories = EXPENSE_CATEGORY_LIST,
   incomeCategories = INCOME_CATEGORY_LIST,
   onManageCategories,
@@ -35,6 +45,8 @@ export function TransactionForm({
   onCancel,
   compact = false,
 }: TransactionFormProps) {
+  const canSplitInstallments = allowInstallments ?? !initialData;
+
   const [type, setType] = useState<TransactionType>(initialData?.type ?? defaultType);
   const [title, setTitle] = useState(initialData?.title ?? '');
   const [amountRaw, setAmountRaw] = useState(
@@ -52,6 +64,10 @@ export function TransactionForm({
   );
   const [status, setStatus] = useState<TransactionStatus>(initialData?.status ?? defaultStatus);
   const [recurring, setRecurring] = useState(Boolean(initialData?.recurring));
+  const [installments, setInstallments] = useState<number>(
+    canSplitInstallments ? Math.max(1, Math.min(24, initialInstallments)) : 1,
+  );
+  const [amountMode, setAmountMode] = useState<InstallmentAmountMode>('total');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -64,9 +80,11 @@ export function TransactionForm({
       setPaymentMethod(initialData.paymentMethod);
       setStatus(initialData.status);
       setRecurring(Boolean(initialData.recurring));
+      setInstallments(canSplitInstallments ? Math.max(1, Math.min(24, initialInstallments)) : 1);
+      setAmountMode('total');
       setError('');
     }
-  }, [initialData]);
+  }, [initialData, canSplitInstallments, initialInstallments]);
 
   const categories = type === 'income' ? incomeCategories : expenseCategories;
 
@@ -80,12 +98,47 @@ export function TransactionForm({
 
   const handleTypeChange = (nextType: TransactionType) => {
     setType(nextType);
+    if (nextType === 'income') {
+      setInstallments(1);
+    }
     const nextList = nextType === 'income' ? incomeCategories : expenseCategories;
     const validIds = nextList.map((c) => c.id);
     if (!validIds.includes(category)) {
       setCategory(nextList[0]?.id ?? (nextType === 'income' ? 'salario' : 'alimentacao'));
     }
   };
+
+  const parsedAmountPreview = useMemo(() => {
+    const normalized = amountRaw.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '');
+    const parsed = Number.parseFloat(normalized);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+  }, [amountRaw]);
+
+  const installmentPreview = useMemo(() => {
+    if (!canSplitInstallments || type !== 'expense' || installments <= 1) return null;
+    const startMonth = date.slice(0, 7);
+    const endMonth = /^\d{4}-\d{2}$/.test(startMonth)
+      ? shiftMonthKey(startMonth, installments - 1)
+      : startMonth;
+    const perParcel =
+      parsedAmountPreview > 0
+        ? amountMode === 'per_installment'
+          ? Math.round(parsedAmountPreview * 100) / 100
+          : Math.round((parsedAmountPreview / installments) * 100) / 100
+        : 0;
+    const total =
+      parsedAmountPreview > 0
+        ? amountMode === 'per_installment'
+          ? Math.round(perParcel * installments * 100) / 100
+          : Math.round(parsedAmountPreview * 100) / 100
+        : 0;
+    return {
+      startLabel: /^\d{4}-\d{2}$/.test(startMonth) ? formatMonthShort(startMonth) : '',
+      endLabel: /^\d{4}-\d{2}$/.test(endMonth) ? formatMonthShort(endMonth) : '',
+      perParcel,
+      total,
+    };
+  }, [canSplitInstallments, type, installments, date, parsedAmountPreview, amountMode]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -102,7 +155,7 @@ export function TransactionForm({
       return;
     }
 
-    onSubmit({
+    const baseTx: Omit<Transaction, 'id'> = {
       title: cleanedTitle,
       type,
       amount: Math.round(parsedAmount * 100) / 100,
@@ -110,15 +163,30 @@ export function TransactionForm({
       date,
       paymentMethod,
       status,
-      recurring,
-    });
+      recurring: installments > 1 ? false : recurring,
+    };
+
+    if (canSplitInstallments && type === 'expense' && installments > 1) {
+      const { first, rest } = buildInstallmentTransactions(baseTx, installments, amountMode);
+      onSubmit(first, rest);
+    } else {
+      onSubmit(baseTx);
+    }
 
     if (!initialData) {
       setTitle('');
       setAmountRaw('');
+      setInstallments(1);
+      setAmountMode('total');
       setError('');
     }
   };
+
+  const showInstallmentRow = canSplitInstallments && type === 'expense';
+  const isSplit = showInstallmentRow && installments > 1;
+  const installmentOptions = INSTALLMENT_OPTIONS.includes(installments)
+    ? INSTALLMENT_OPTIONS
+    : [...INSTALLMENT_OPTIONS, installments].sort((a, b) => a - b);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
@@ -173,7 +241,7 @@ export function TransactionForm({
             setTitle(e.target.value);
             if (error) setError('');
           }}
-          placeholder={type === 'income' ? 'Ex.: salário, projeto freelance' : 'Ex.: conta de luz, mercado'}
+          placeholder={type === 'income' ? 'Ex.: salário, projeto freelance' : 'Ex.: conta de luz, mercado, TV'}
           className="w-full rounded-[10px] border border-[#dce4dc] bg-white px-3 py-2.5 text-[14px] text-[#20352d] placeholder:text-[#8d9c94] focus:border-[#2d7255] focus:outline-none"
         />
       </div>
@@ -184,7 +252,11 @@ export function TransactionForm({
             htmlFor={compact ? 'quick-amount' : 'modal-amount'}
             className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
           >
-            Valor (R$)
+            {isSplit
+              ? amountMode === 'per_installment'
+                ? 'Valor da parcela (R$)'
+                : 'Valor total (R$)'
+              : 'Valor (R$)'}
           </label>
           <input
             id={compact ? 'quick-amount' : 'modal-amount'}
@@ -206,7 +278,7 @@ export function TransactionForm({
             htmlFor={compact ? 'quick-date' : 'modal-date'}
             className="mb-1.5 block text-[12px] font-semibold text-[#4c5e54]"
           >
-            {status === 'pending' ? 'Vencimento' : 'Data'}
+            {isSplit ? '1ª parcela em' : status === 'pending' ? 'Vencimento' : 'Data'}
           </label>
           <input
             id={compact ? 'quick-date' : 'modal-date'}
@@ -274,6 +346,89 @@ export function TransactionForm({
         </div>
       </div>
 
+      {/* Parcelamento selector for new expenses */}
+      {showInstallmentRow && (
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <label
+              htmlFor={compact ? 'quick-installments' : 'modal-installments'}
+              className="text-[12px] font-semibold text-[#4c5e54]"
+            >
+              Parcelamento
+            </label>
+            <select
+              id={compact ? 'quick-installments' : 'modal-installments'}
+              value={installments}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                setInstallments(next);
+                if (next > 1) {
+                  setRecurring(false);
+                }
+              }}
+              className="rounded-[9px] border border-[#dce4dc] bg-white px-2.5 py-1.5 text-[13px] font-semibold text-[#20352d] focus:border-[#2d7255] focus:outline-none"
+            >
+              {installmentOptions.map((n) => (
+                <option key={n} value={n}>
+                  {n === 1 ? 'À vista (1x)' : `${n}x parcelas`}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {isSplit && installmentPreview && (
+            <div className="rounded-[12px] border border-[#d6e4da] bg-[#f3f8f4] p-3 text-[12px]">
+              <div className="mb-2 grid grid-cols-2 gap-1 rounded-[8px] bg-white/80 p-0.5 border border-[#e0ebe3]">
+                <button
+                  type="button"
+                  onClick={() => setAmountMode('total')}
+                  className={`rounded-[6px] py-1 text-[11px] font-semibold transition-colors ${
+                    amountMode === 'total'
+                      ? 'bg-[#2d7255] text-white'
+                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                  }`}
+                >
+                  Dividir valor total
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAmountMode('per_installment')}
+                  className={`rounded-[6px] py-1 text-[11px] font-semibold transition-colors ${
+                    amountMode === 'per_installment'
+                      ? 'bg-[#2d7255] text-white'
+                      : 'text-[#5a6b62] hover:text-[#20352d]'
+                  }`}
+                >
+                  Valor de cada parcela
+                </button>
+              </div>
+
+              <p className="font-semibold text-[#20352d] tabular-nums">
+                {installmentPreview.perParcel > 0 ? (
+                  <>
+                    {installments}x de{' '}
+                    <span className="font-mono text-[#205840]">
+                      {formatBRL(installmentPreview.perParcel)}
+                    </span>{' '}
+                    <span className="font-normal text-[#5a6b62]">
+                      (total {formatBRL(installmentPreview.total)})
+                    </span>
+                  </>
+                ) : (
+                  <>Serão criadas {installments} parcelas mensais automaticamente.</>
+                )}
+              </p>
+              {installmentPreview.startLabel && installmentPreview.endLabel && (
+                <p className="mt-0.5 text-[11px] text-[#5a6b62]">
+                  De {installmentPreview.startLabel} até {installmentPreview.endLabel} · Próximas
+                  parcelas entram como Pendente.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
         <div className="flex items-center gap-4 text-[13px] text-[#20352d]">
           <label className="inline-flex cursor-pointer items-center gap-2">
@@ -284,7 +439,7 @@ export function TransactionForm({
               onChange={() => setStatus('paid')}
               className="h-4 w-4 accent-[#2d7255]"
             />
-            <span>{type === 'income' ? 'Recebido' : 'Pago'}</span>
+            <span>{type === 'income' ? 'Recebido' : isSplit ? '1ª paga' : 'Pago'}</span>
           </label>
           <label className="inline-flex cursor-pointer items-center gap-2">
             <input
@@ -294,19 +449,21 @@ export function TransactionForm({
               onChange={() => setStatus('pending')}
               className="h-4 w-4 accent-[#2d7255]"
             />
-            <span>Pendente</span>
+            <span>{isSplit ? 'Todas pendentes' : 'Pendente'}</span>
           </label>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#5a6b62]">
-          <input
-            type="checkbox"
-            checked={recurring}
-            onChange={(e) => setRecurring(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#2d7255]"
-          />
-          <span>Fixo mensal</span>
-        </label>
+        {!isSplit && (
+          <label className="inline-flex cursor-pointer items-center gap-2 text-[12px] text-[#5a6b62]">
+            <input
+              type="checkbox"
+              checked={recurring}
+              onChange={(e) => setRecurring(e.target.checked)}
+              className="h-4 w-4 rounded accent-[#2d7255]"
+            />
+            <span>Fixo mensal</span>
+          </label>
+        )}
       </div>
 
       {error && (
@@ -329,9 +486,14 @@ export function TransactionForm({
           type="submit"
           className="flex-1 rounded-[10px] bg-[#2d7255] px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#205840]"
         >
-          {initialData ? 'Salvar alterações' : 'Adicionar lançamento'}
+          {initialData && !canSplitInstallments
+            ? 'Salvar alterações'
+            : isSplit
+              ? `Lançar em ${installments}x`
+              : 'Adicionar lançamento'}
         </button>
       </div>
     </form>
   );
 }
+
